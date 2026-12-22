@@ -23,6 +23,11 @@ Refinamento em andamento. A documentação distingue decisões confirmadas, prop
 - [Infraestrutura](https://github.com/AuronForge/turma-bolao-infra)
 - [E2E](https://github.com/AuronForge/turma-bolao-e2e)
 
+## Backlog no discovery
+
+- [Jogos com mais dezenas](https://github.com/AuronForge/turma-bolao--discovery-/issues/1)
+- [Integração com plataformas de pagamento](https://github.com/AuronForge/turma-bolao--discovery-/issues/2)
+
 ## Origem do material
 
 As jornadas e os cenários foram recuperados do commit `843e22118a1840cf64bccedc3f43a253479699f9` da branch documental do repositório de infraestrutura. O [PR de origem](https://github.com/AuronForge/turma-bolao-infra/pull/1) foi fechado sem merge para concentrar o discovery neste repositório.
