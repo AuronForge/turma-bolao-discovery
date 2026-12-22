@@ -1,0 +1,30 @@
+# Turma Bolão — Discovery
+
+Repositório dedicado ao discovery, às decisões de produto e ao planejamento da solução Turma Bolão, da AuronForge.
+
+## Estado do trabalho
+
+Refinamento em andamento. A documentação distingue decisões confirmadas, propostas técnicas e pendências. Os cenários E2E são uma matriz candidata; não são testes implementados ou executados.
+
+## Documentos
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| [Jornadas do MVP](docs/jornadas-mvp.md) | Nove jornadas e regras de produto confirmadas |
+| [Cenários E2E](docs/cenarios-e2e-mvp.md) | 45 cenários funcionais candidatos e oito verificações técnicas propostas |
+| [Pendências](docs/pendencias.md) | Quatro grupos de decisões ainda abertos |
+| [Backlog de evoluções](docs/backlog-evolucoes.md) | Expansões pós-MVP e intenção de cobrança futura |
+| [Planejamento de CI/CD](docs/planejamento-ci-cd.md) | Contexto técnico confirmado e fluxos ainda propostos |
+
+## Repositórios de implementação
+
+- [Backend](https://github.com/AuronForge/turma-bolao-backend)
+- [Frontend](https://github.com/AuronForge/turma-bolao-frontend)
+- [Infraestrutura](https://github.com/AuronForge/turma-bolao-infra)
+- [E2E](https://github.com/AuronForge/turma-bolao-e2e)
+
+## Origem do material
+
+As jornadas e os cenários foram recuperados do commit `843e22118a1840cf64bccedc3f43a253479699f9` da branch documental do repositório de infraestrutura. O [PR de origem](https://github.com/AuronForge/turma-bolao-infra/pull/1) foi fechado sem merge para concentrar o discovery neste repositório.
+
+A decisão sobre alterações de modalidade, concurso e datas após a abertura segue pendente. As opções apresentadas na conversa não foram tratadas como aprovação.
