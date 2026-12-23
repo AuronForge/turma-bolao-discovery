@@ -242,9 +242,9 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 ## Contexto técnico e CI/CD
 
-**Confirmado na conversa:** React + TypeScript; Node.js + Fastify; MariaDB; hospedagem inicial no servidor local; Cloudflare Tunnel; gateway entre a entrada pública e o backend; API versionada.
+**Confirmado na conversa:** React + TypeScript; Node.js + Fastify; MariaDB; hospedagem inicial no servidor local; Cloudflare Tunnel; gateway entre a entrada pública e o backend; API versionada; cobertura mínima de 85% por métrica (linhas, instruções, funções e ramificações) separadamente para frontend e backend.
 
-**Proposto e ainda a detalhar:** Nginx; prefixo /api/v1; Playwright Test + TypeScript; GitHub Actions; imagens versionadas; coordenação de deploy no repositório de infraestrutura; suites smoke, regressão e pós-deploy; runners e limites de cobertura.
+**Proposto e ainda a detalhar:** Nginx; prefixo /api/v1; Playwright Test + TypeScript; GitHub Actions; imagens versionadas; coordenação de deploy no repositório de infraestrutura; suites smoke, regressão e pós-deploy; runners, instrumentação e escopo da cobertura.
 
 O refinamento das jornadas antecede a criação dos workflows. Este registro não cria pipelines, provisiona ambientes ou publica aplicações.
 

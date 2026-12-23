@@ -17,6 +17,7 @@ Situação: planejamento em refinamento. A política de acionamento das publica�
 | Validações em PRs | Automáticas |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
+| Cobertura de frontend e backend | Mínimo de 85% em linhas, instruções, funções e ramificações, avaliadas separadamente |
 
 ## Política de acionamento aprovada
 
@@ -26,6 +27,19 @@ Situação: planejamento em refinamento. A política de acionamento das publica�
 - O merge ou a preparação de uma versão candidata não publicam a aplicação automaticamente.
 
 O acionamento manual inicia a automação da publicação. As etapas de preparação, implantação e verificação serão executadas pelo pipeline, segundo a implementação que for aprovada. A forma concreta de acionamento será definida com a ferramenta de orquestração.
+
+## Cobertura mínima aprovada
+
+| Métrica | Frontend | Backend |
+| --- | ---: | ---: |
+| Linhas | 85% | 85% |
+| Instruções | 85% | 85% |
+| Funções | 85% | 85% |
+| Ramificações (branches) | 85% | 85% |
+
+Cada métrica será avaliada separadamente em cada repositório. O limite é inclusivo: 85% atende; qualquer métrica abaixo de 85% reprova a verificação. Uma média entre métricas ou entre repositórios não compensa um resultado abaixo do mínimo.
+
+Essa reprovação impede publicar a versão conforme a política de gates. Ferramenta de medição, escopo de arquivos e eventuais exclusões justificadas ainda serão definidos. A meta de cobertura de código se aplica ao frontend e ao backend; a matriz E2E é acompanhada por jornadas e critérios de aceite.
 
 ## Componentes propostos
 
@@ -38,7 +52,7 @@ O acionamento manual inicia a automação da publicação. As etapas de prepara�
 - Runner dedicado à publicação local, separado dos jobs de pull request.
 - Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
 
-Os nomes dos workflows, as permissões, os eventos das validações e os critérios obrigatórios ainda serão fechados. Para homologação e produção, o acionamento manual já foi escolhido.
+Os nomes dos workflows, as permissões, os eventos das validações e os demais critérios obrigatórios ainda serão fechados. O acionamento manual de homologação e produção e o mínimo de cobertura de frontend e backend já foram escolhidos.
 
 ## Fluxo proposto
 
@@ -55,7 +69,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 ## Pontos a fechar
 
 - Gates por repositório e distribuição dos testes entre integração e E2E.
-- Cobertura: a meta de 85% para frontend e backend foi proposta, sem aprovação explícita registrada.
+- Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Matriz de navegadores, paralelismo, retries, testes instáveis e retenção.
 - Registry, credenciais, acesso entre repositórios e permissões de publicação.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
