@@ -11,6 +11,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Banco | MariaDB |
 | Meta de perda máxima de dados no MVP (RPO) | Até 24 horas |
 | Evolução futura do RPO | Até 15 minutos, após o MVP |
+| Armazenamento dos backups no MVP | Somente no próprio servidor, opção C de armazenamento |
+| Estudos de custos de armazenamento externo | Próxima versão, conforme EVOL-005 |
 | Primeira hospedagem | Servidor local |
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
 | Homologação e produção iniciais | Mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos |
@@ -212,9 +214,17 @@ RPO é a meta de perda máxima de dados em caso de recuperação do banco, medid
 
 No MVP, o procedimento de backup e recuperação deverá buscar um ponto recuperável de no máximo 24 horas antes da falha. Essa meta abrange os dados persistidos, incluindo participações, confirmações de pagamento e alterações dos bolões. Deve ser validada por testes de recuperação; esta decisão não comprova sua implementação ou atendimento.
 
-A meta de 24 horas não define, isoladamente, frequência de cópia, horário, ferramenta, destino, retenção ou validação dos backups. Esses detalhes permanecem em refinamento. O tempo para restabelecer o serviço após um incidente também ainda não foi definido e é distinto da janela de perda de dados.
+A meta de 24 horas não define, isoladamente, frequência de cópia, horário, ferramenta, retenção ou validação dos backups. Esses detalhes permanecem em refinamento. O destino aprovado para o MVP é somente o próprio servidor, conforme a seção seguinte. O tempo para restabelecer o serviço após um incidente também ainda não foi definido e é distinto da janela de perda de dados.
 
 A redução para 15 minutos foi escolhida como evolução pós-MVP e está registrada em [EVOL-004](backlog-evolucoes.md). Estratégia técnica, prioridade e versão de entrega serão refinadas posteriormente.
+
+## Armazenamento dos backups no MVP aprovado
+
+Para o MVP, foi escolhida a opção C de armazenamento: os backups ficarão somente no próprio servidor. Caminhos, volumes, ferramenta, frequência, retenção e validação das cópias ainda serão definidos.
+
+Essa decisão não inclui uma segunda cópia em nuvem ou em outro equipamento. A perda do servidor pode comprometer simultaneamente o banco e os backups; a meta de RPO de até 24 horas depende da existência de uma cópia recuperável e não representa cobertura dessa perda conjunta.
+
+O estudo de custos de armazenamento externo ficará para a próxima versão, registrado em [EVOL-005](backlog-evolucoes.md). A decisão é realizar o estudo nessa etapa; destino, fornecedor e eventual contratação dependerão de avaliação posterior. A evolução do RPO para até 15 minutos permanece separada em EVOL-004.
 
 ## Verificações obrigatórias de frontend e backend
 
@@ -276,7 +286,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
-- Procedimentos de migração, frequência, destino, retenção e validação dos backups, tempo de restabelecimento do serviço e critérios de compatibilidade entre versões; RPO de até 24 horas no MVP, evolução futura para até 15 minutos e recuperação manual após falha no smoke de produção aprovados.
+- Procedimentos de migração, frequência, caminhos e volumes no servidor, retenção e validação dos backups, tempo de restabelecimento do serviço e critérios de compatibilidade entre versões; RPO de até 24 horas e armazenamento somente no servidor no MVP aprovados. Evolução do RPO para até 15 minutos em EVOL-004 e estudo de custos de armazenamento externo na próxima versão em EVOL-005. Recuperação manual após falha no smoke de produção aprovada.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.
