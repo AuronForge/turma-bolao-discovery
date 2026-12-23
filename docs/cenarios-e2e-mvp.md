@@ -12,7 +12,7 @@ Esta é uma matriz candidata para revisão. Os testes e workflows ainda não for
 - Dados sintéticos, organizadores independentes e participantes com e-mails de teste.
 - Serviço de e-mail de teste para ativação e recuperação; nenhuma mensagem real para participantes.
 - Cenários parametrizados para Mega-Sena, Lotofácil e Quina.
-- Execuções desktop e emulação móvel; a matriz de navegadores será fechada com o CI.
+- Matriz aprovada: Chromium na integração e no smoke de produção; Chromium, Firefox e WebKit em homologação. As jornadas dos participantes em homologação também incluem emulação de celular; perfis e tamanhos de tela ainda serão detalhados. Emulação não substitui validação em aparelhos físicos.
 - Comparações da imagem PNG com o registro persistido: identificador, modalidade, concurso, jogos, valor, situação inicial e instruções essenciais. A técnica de leitura/validação da imagem será definida na implementação.
 - Relatórios HTML, screenshots e traces de falhas como artefatos privados da execução.
 - Reset e limpeza restritos ao ambiente de teste. Pagamentos e comunicação por WhatsApp são simulados no teste; não haverá transação bancária nem envio real de mensagem.
@@ -112,11 +112,11 @@ A pendência P05 foi resolvida: E2E-054 a E2E-057 cobrem ausência de participan
 
 ## Uso aprovado no CI/CD
 
-| Etapa | Execução aprovada |
-| --- | --- |
-| Integração em develop | Smoke em ambiente temporário com as versões exatas dos componentes |
-| Homologação | Regressão completa das jornadas aprovadas, incluindo cenários negativos e as três modalidades |
-| Produção, após deploy | Smoke de disponibilidade e navegação não destrutivas; entrada externa pelo Tunnel e verificação interna quando aplicável |
+| Etapa | Execução aprovada | Navegadores |
+| --- | --- | --- |
+| Integração em develop | Smoke em ambiente temporário com as versões exatas dos componentes | Chromium |
+| Homologação | Regressão completa das jornadas aprovadas, incluindo cenários negativos e as três modalidades; emulação de celular nas jornadas dos participantes | Chromium, Firefox e WebKit |
+| Produção, após deploy | Smoke de disponibilidade e navegação não destrutivas; entrada externa pelo Tunnel e verificação interna quando aplicável | Chromium |
 
 A regressão de homologação reprovada bloqueia a promoção para produção. O smoke de produção terá conjunto próprio de verificações não destrutivas; as marcações S da matriz são candidatas ao smoke em ambiente isolado e não autorizam criação ou alteração de dados reais em produção.
 

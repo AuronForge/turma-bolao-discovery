@@ -23,6 +23,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Promoção para produção | Mesmas imagens aprovadas em homologação, sem novo build |
 | Repositório de infraestrutura | Prover e operar os ambientes e executar o deploy das versões elegíveis |
 | Ferramenta E2E | Playwright Test + TypeScript |
+| Navegadores E2E | Chromium na integração e produção; Chromium, Firefox e WebKit em homologação |
+| Cobertura móvel E2E | Emulação de celular nas jornadas dos participantes em homologação |
 | Execução E2E por etapa | Smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção |
 | Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
@@ -95,6 +97,18 @@ Uma falha na regressão de homologação bloqueia a promoção para produção. 
 
 O smoke de produção terá seleção própria de verificações não destrutivas, distinta dos cenários de integração que criam ou alteram dados sintéticos. O tratamento de falhas depois da implantação, incluindo a estratégia de recuperação, ainda será detalhado.
 
+## Matriz de navegadores aprovada
+
+| Etapa | Navegadores | Cobertura |
+| --- | --- | --- |
+| Integração em develop | Chromium | Smoke em ambiente temporário |
+| Homologação | Chromium, Firefox e WebKit | Regressão completa das jornadas aprovadas |
+| Produção, após deploy | Chromium | Smoke não destrutivo |
+
+Em homologação, as jornadas dos participantes também serão verificadas com emulação de celular. Perfis de dispositivo, tamanhos de tela e associação dos cenários aos projetos Playwright serão detalhados na implementação. A emulação complementa a cobertura desktop e não representa validação em aparelhos físicos.
+
+Os resultados da matriz de homologação compõem o gate já aprovado: uma falha impede promover a combinação de imagens para produção.
+
 ## Verificações obrigatórias de frontend e backend
 
 | Verificação | Critério de aprovação |
@@ -146,7 +160,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 
 - Checks de infraestrutura e validações do código do repositório E2E; ferramenta e distribuição E2E por etapa e checks de frontend/backend já estão aprovados.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
-- Matriz de navegadores, paralelismo, retries, testes instáveis e retenção.
+- Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo, retries, testes instáveis e retenção; matriz de navegadores por etapa aprovada.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
 - Migrações, backup, recuperação e compatibilidade entre versões.
