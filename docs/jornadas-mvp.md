@@ -252,6 +252,6 @@ O refinamento das jornadas antecede a criação dos workflows. Este registro nã
 
 | Item | Situação |
 | --- | --- |
-| Jogos com mais dezenas nas três modalidades | [Backlog discovery #1](https://github.com/AuronForge/turma-bolao--discovery-/issues/1), pós-MVP |
-| Integração com plataformas de pagamento | [Backlog discovery #2](https://github.com/AuronForge/turma-bolao--discovery-/issues/2), possibilidade pós-MVP |
+| Jogos com mais dezenas nas três modalidades | [Backlog discovery #1](https://github.com/AuronForge/turma-bolao-discovery/issues/1), pós-MVP |
+| Integração com plataformas de pagamento | [Backlog discovery #2](https://github.com/AuronForge/turma-bolao-discovery/issues/2), possibilidade pós-MVP |
 | Cobrança ao organizador pelo uso da plataforma | Intenção de evolução; modelo e preços a definir; MVP gratuito |
