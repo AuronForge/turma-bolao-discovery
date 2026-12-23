@@ -96,3 +96,24 @@ Este item registra uma possibilidade futura; não define fornecedor nem autoriza
 - O uso da plataforma pelo organizador será gratuito no MVP.
 - Modelo, preços, critérios e integrações serão refinados futuramente.
 - Esta cobrança de uso da plataforma deve ser distinguida do valor dos jogos e do recebimento de participações pelo organizador.
+
+
+## EVOL-004 — Reduzir a perda máxima de dados para 15 minutos
+
+- **Decisão para o MVP:** meta de perda máxima de dados (RPO) de até 24 horas, opção C.
+- **Evolução escolhida:** reduzir o RPO para até 15 minutos, opção A.
+- **Horizonte:** pós-MVP.
+- **Situação:** aguardando refinamento técnico e planejamento.
+- **Prioridade e versão de entrega:** a definir.
+
+A meta trata do ponto de dados recuperável em caso de falha; o tempo para restabelecer o serviço é uma decisão separada. A evolução não altera o escopo de recuperação de dados do MVP.
+
+### Pontos para refinamento futuro
+
+- Estratégia de cópia e recuperação compatível com a meta de 15 minutos.
+- Frequência, armazenamento, retenção e acompanhamento das cópias.
+- Testes de recuperação que comprovem o ponto recuperável.
+- Recursos necessários e impacto operacional no servidor.
+- Procedimentos de restauração e conciliação dos registros afetados.
+
+Frentes previstas: infraestrutura e backend; participação de E2E conforme o procedimento de validação escolhido. Nenhuma ferramenta, contratação ou implantação foi definida por esta decisão.
