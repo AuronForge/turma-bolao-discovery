@@ -36,4 +36,4 @@ Refinamento em andamento. A documentação distingue decisões confirmadas, prop
 
 As jornadas e os cenários foram recuperados do commit `843e22118a1840cf64bccedc3f43a253479699f9` da branch documental do repositório de infraestrutura. O [PR de origem](https://github.com/AuronForge/turma-bolao-infra/pull/1) foi fechado sem merge para concentrar o discovery neste repositório.
 
-A decisão sobre alterações de modalidade, concurso e datas após a abertura segue pendente. As opções apresentadas na conversa não foram tratadas como aprovação.
+O prazo de pagamento fica fixo após a abertura. As decisões sobre alterações de modalidade, concurso, data do sorteio, prazo de envios e contato ainda seguem pendentes; opções apresentadas sem escolha não foram tratadas como aprovação.

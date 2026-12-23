@@ -60,13 +60,13 @@ O organizador escolhe a modalidade e informa manualmente o número do concurso e
 | Regra de rateio | Escolhida pelo organizador; fixa após a abertura |
 | Limite de jogos por envio | Definido pelo organizador; fixo após a abertura |
 | Prazo de recebimento de envios | Data/hora configuradas para encerramento automático |
-| Prazo de pagamento | Data/hora próprias, definidas pelo organizador na configuração |
+| Prazo de pagamento | Data/hora próprias, definidas pelo organizador na configuração; fixas após a abertura |
 | Pagamento | Somente Pix no MVP |
 | Chave Pix e favorecido | Obrigatórios; fixos após a abertura |
 
 A apresentação mantém modalidade e número do concurso visíveis junto ao apelido. Descrição e instruções complementam as regras estruturadas. O contato de WhatsApp do organizador deverá estar disponível para o fluxo manual; o local de sua configuração será detalhado.
 
-A política de alteração de modalidade, concurso, data/hora do sorteio e prazos após a abertura ainda precisa ser fechada.
+O prazo de pagamento fica fixo após a abertura. A política de alteração de modalidade, concurso, data/hora do sorteio, prazo de envios e contato do organizador ainda precisa ser fechada.
 
 ## J04 — Abrir e compartilhar
 
@@ -129,7 +129,7 @@ O comprovante contém identificador, dados do participante, modalidade, concurso
 - O organizador decide se aceita ou recusa um pagamento efetivamente realizado fora do prazo. O atraso, por si só, não impõe recusa automática.
 - Ao aceitar, o organizador pode confirmar o recebimento integral; ao recusar, cancela o comprovante e trata eventual devolução manualmente.
 - A decisão fica no histórico e respeita o bloqueio da composição após a finalização. Correções posteriores seguem a reabertura explícita da conferência prevista em J08.
-- A decisão sobre um pagamento atrasado não altera automaticamente o prazo configurado nem reabre novos envios.
+- O prazo de pagamento permanece fixo após a abertura. Aceitar um pagamento atrasado não altera esse prazo nem reabre novos envios.
 
 ## J07 — Cancelar comprovante
 
@@ -195,7 +195,7 @@ Correções do resultado ficam no histórico e geram nova apuração. Alteraçõ
 
 | ID | Ponto a fechar |
 | --- | --- |
-| P01 | Alteração de modalidade, concurso, datas/prazos e contato do organizador após a abertura; validações de ordem entre as datas |
+| P01 | Alteração de modalidade, concurso, data/hora do sorteio, prazo de envios e contato do organizador após a abertura; validações de ordem entre as datas |
 | P03 | Procedimento para resolver divergências de nome/WhatsApp no mesmo e-mail antes de confirmar |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
@@ -206,6 +206,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 | ID | Decisão |
 | --- | --- |
+| P01 (parcial) | Prazo de pagamento fixo após a abertura; a aceitação individual de atraso não altera o prazo publicado |
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
 
 ## Refinamento técnico posterior

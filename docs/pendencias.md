@@ -4,10 +4,14 @@ Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
 | ID | Decisão em aberto |
 | --- | --- |
-| P01 | Alterações de modalidade, concurso, datas/prazos e contato após a abertura; ordenação das datas |
+| P01 | Alterações de modalidade, concurso, data/hora do sorteio, prazo de envios e contato após a abertura; ordenação das datas |
 | P03 | Procedimento para resolver divergências de nome ou WhatsApp no mesmo e-mail antes da confirmação |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Apuração com zero participantes válidos, ausência de jogos premiados ou valores inconsistentes |
+
+## P01 — Decisão parcial confirmada
+
+O prazo de pagamento divulgado fica fixo após a abertura. O organizador continua podendo aceitar ou recusar individualmente um pagamento atrasado, sem alterar o prazo configurado. Os demais itens de P01 permanecem abertos.
 
 ## P02 — Resolvida
 
