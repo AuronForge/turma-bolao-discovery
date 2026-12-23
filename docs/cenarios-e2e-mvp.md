@@ -2,17 +2,19 @@
 
 Versão de trabalho: 0.1. Derivada de [jornadas-mvp.md](jornadas-mvp.md).
 
-Esta é uma matriz candidata para revisão. Os testes e workflows ainda não foram implementados ou executados. A distribuição entre smoke, regressão e pós-deploy é proposta de QA, não gate já aprovado.
+Esta é uma matriz candidata para revisão. Os testes e workflows ainda não foram implementados ou executados. A ferramenta e as etapas de execução estão aprovadas: Playwright Test + TypeScript, smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção. A seleção individual dos casos por suíte e os detalhes de execução continuam em refinamento.
 
 ## Ambiente e dados propostos
 
-- Playwright Test + TypeScript no repositório turma-bolao-e2e.
-- Frontend, gateway, backend e MariaDB em ambiente isolado, com versões identificadas.
-- Acesso do navegador à API pelo gateway, usando o contrato versionado.
+- Desenvolvimento aprovado somente na máquina de cada desenvolvedor, com dados próprios; o ambiente temporário de integração no GitHub é distinto e descartado ao final. Não haverá desenvolvimento compartilhado publicado no servidor.
+- Homologação e produção aprovadas inicialmente no mesmo servidor, com serviços, redes, bancos MariaDB, volumes e credenciais separados e endereços distintos. Homologação terá acesso restrito via Cloudflare Access para pessoas autorizadas e credencial técnica específica para os testes automatizados, usando somente dados sintéticos. Testes e limpeza desse ambiente não atuarão no banco de produção; promover imagens não copia os dados de homologação.
+- Ferramenta aprovada: Playwright Test + TypeScript no repositório turma-bolao-e2e.
+- Docker Compose aprovado para definir serviços, redes e volumes dos ambientes locais e temporários. A configuração específica do ambiente isolado de teste, com frontend, gateway, backend e MariaDB e versões identificadas, será detalhada.
+- Nginx aprovado como gateway; acesso do frontend à API pelo gateway, com prefixo versionado `/api/v1`.
 - Dados sintéticos, organizadores independentes e participantes com e-mails de teste.
 - Serviço de e-mail de teste para ativação e recuperação; nenhuma mensagem real para participantes.
 - Cenários parametrizados para Mega-Sena, Lotofácil e Quina.
-- Execuções desktop e emulação móvel; a matriz de navegadores será fechada com o CI.
+- Matriz aprovada: Chromium na integração e no smoke de produção; Chromium, Firefox e WebKit em homologação. As jornadas dos participantes em homologação também incluem emulação de celular; perfis e tamanhos de tela ainda serão detalhados. Emulação não substitui validação em aparelhos físicos.
 - Comparações da imagem PNG com o registro persistido: identificador, modalidade, concurso, jogos, valor, situação inicial e instruções essenciais. A técnica de leitura/validação da imagem será definida na implementação.
 - Relatórios HTML, screenshots e traces de falhas como artefatos privados da execução.
 - Reset e limpeza restritos ao ambiente de teste. Pagamentos e comunicação por WhatsApp são simulados no teste; não haverá transação bancária nem envio real de mensagem.
@@ -92,7 +94,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-003 | Envios concorrentes não ultrapassam as regras de combinação repetida, nem duplicam uma requisição idempotente |
 | TEC-004 | Finalização concorrente com confirmação/cancelamento mantém uma composição consistente e identificável |
 | TEC-005 | Falha na geração/entrega da imagem preserva o identificador já gravado para recuperação sem novo envio indevido |
-| TEC-006 | Gateway roteia frontend e API versionada e mantém aplicação/banco sem publicação direta de portas externas |
+| TEC-006 | Nginx roteia frontend e API em `/api/v1` e mantém aplicação/banco sem publicação direta de portas externas |
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
 | TEC-008 | Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido |
 
@@ -110,16 +112,26 @@ A pendência P04 foi resolvida: E2E-041 cobre parcelas arredondadas para baixo e
 
 A pendência P05 foi resolvida: E2E-054 a E2E-057 cobrem ausência de participantes confirmados, Sem premiação, valor positivo quando há jogos válidos premiados e rejeição de valores negativos ou inválidos.
 
-## Uso proposto no CI/CD
+## Uso aprovado no CI/CD
 
-| Etapa | Execução candidata |
-| --- | --- |
-| Integração em develop | Smoke em ambiente temporário com as versões exatas dos componentes |
-| Preparação de release | Regressão, incluindo cenários negativos e as três modalidades |
-| Após implantação | Disponibilidade e navegação não destrutivas; entrada externa pelo Tunnel e verificação interna quando aplicável |
+| Etapa | Execução aprovada | Navegadores |
+| --- | --- | --- |
+| Integração em develop | Smoke em ambiente temporário com as versões exatas dos componentes | Chromium |
+| Homologação | Regressão completa das jornadas aprovadas, incluindo cenários negativos e as três modalidades; emulação de celular nas jornadas dos participantes | Chromium, Firefox e WebKit |
+| Produção, após deploy | Smoke de disponibilidade e navegação não destrutivas; entrada externa pelo Tunnel e verificação interna quando aplicável | Chromium |
+
+A regressão de homologação reprovada bloqueia a promoção para produção. O smoke de produção terá conjunto próprio de verificações não destrutivas; as marcações S da matriz são candidatas ao smoke em ambiente isolado e não autorizam criação ou alteração de dados reais em produção.
+
+Se o smoke após deploy em produção falhar, a implantação será marcada como reprovada e suas evidências serão preservadas. O retorno à última versão estável será acionado manualmente, após verificar a compatibilidade com o estado do banco e as migrações executadas. Uma eventual restauração do banco será uma decisão separada, considerando os dados registrados após o deploy. Os procedimentos operacionais serão detalhados no planejamento de CI/CD.
+
+A credencial técnica do Cloudflare Access permite aos testes alcançar a homologação; ela não substitui as contas de teste nem os cenários de autenticação e autorização da aplicação. A configuração e a gestão dessa credencial serão detalhadas na implementação.
 
 No CI isolado, o gateway é testado na rede temporária. A entrada real pelo Cloudflare Tunnel será verificada depois da implantação no ambiente correspondente.
 
-Retries não devem transformar falhas intermitentes em aprovação silenciosa: a política de tratamento de testes instáveis precisa ser definida antes dos gates. Os casos longos e de concorrência podem ser distribuídos entre integração de backend e E2E, mantendo rastreabilidade nesta matriz.
+Política de repetições aprovada: até uma repetição automática por teste E2E que falhar, para diagnóstico, totalizando no máximo duas tentativas. As evidências da falha original e da repetição, quando realizada, são preservadas. Um teste que falha inicialmente e passa na repetição é classificado como instável (flaky).
 
-A promoção deverá aguardar o resultado da suíte; o simples disparo de uma execução não comprova sua aprovação. Ferramentas, triggers, proteções de branch, aprovações, retenção e budgets ainda serão fechados no planejamento de CI/CD.
+Em homologação, tanto testes reprovados quanto instáveis bloqueiam a promoção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação de imagens; passar somente na repetição não qualifica a versão. A retenção e o formato das evidências continuam em refinamento.
+
+Os casos longos e de concorrência podem ser distribuídos entre integração de backend e E2E, mantendo rastreabilidade nesta matriz.
+
+A promoção deverá aguardar o resultado da suíte; o simples disparo de uma execução não comprova sua aprovação. Detalhes dos eventos, proteções de branch, aprovações, retenção e budgets ainda serão fechados no planejamento de CI/CD.

@@ -1,6 +1,6 @@
 # Planejamento de CI/CD
 
-Situação: proposta em refinamento, anterior à criação dos workflows.
+Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias de frontend/backend e a cobertura mínima estão aprovados; os workflows ainda não foram criados.
 
 ## Contexto confirmado
 
@@ -10,42 +10,228 @@ Situação: proposta em refinamento, anterior à criação dos workflows.
 | Backend | Node.js + Fastify |
 | Banco | MariaDB |
 | Primeira hospedagem | Servidor local |
+| Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
+| Homologação e produção iniciais | Mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos |
+| Acesso e dados de homologação | Cloudflare Access para pessoas autorizadas e credencial técnica específica para testes automatizados; somente dados sintéticos |
 | Entrada externa | Cloudflare Tunnel |
-| Proteção da entrada da API | Gateway |
-| Contrato HTTP | API versionada |
+| Proteção da entrada da API | Nginx como gateway |
+| Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
+| Definição dos ambientes | Docker Compose para serviços, redes e volumes dos ambientes locais e temporários |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
+| Validações em PRs | Automáticas |
+| Orquestrador | GitHub Actions |
+| Execução de CI | Runners hospedados pelo GitHub |
+| Execução da publicação | Runner local dedicado à publicação |
+| Registro de imagens | GitHub Container Registry (GHCR), com imagens privadas na AuronForge |
+| Artefatos das aplicações | Imagens Docker geradas pelo CI e baixadas pelo servidor local na versão selecionada |
+| Promoção para produção | Mesmas imagens aprovadas em homologação, sem novo build |
+| Repositório de infraestrutura | Prover e operar os ambientes e executar o deploy das versões elegíveis |
+| Ferramenta E2E | Playwright Test + TypeScript |
+| Repetições E2E | Até uma repetição automática por teste que falhar, para diagnóstico, preservando as evidências |
+| Testes instáveis em homologação | Bloqueiam a promoção até investigação e nova execução aprovada |
+| Falha no smoke de produção | Implantação reprovada, evidências preservadas e recuperação acionada manualmente |
+| Retorno à versão estável | Condicionado à compatibilidade com as migrações; restauração do banco tratada separadamente |
+| Navegadores E2E | Chromium na integração e produção; Chromium, Firefox e WebKit em homologação |
+| Cobertura móvel E2E | Emulação de celular nas jornadas dos participantes em homologação |
+| Execução E2E por etapa | Smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção |
+| Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
+| Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
+| Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
+| Cobertura de frontend e backend | Mínimo de 85% em linhas, instruções, funções e ramificações, avaliadas separadamente |
 
-## Componentes propostos
+## Desenvolvimento local aprovado
 
-- Nginx como gateway e prefixo `/api/v1` na API.
-- GitHub Actions para orquestração.
-- Playwright Test + TypeScript para E2E.
-- Docker Compose para os ambientes locais e temporários.
-- Build de imagens identificadas por commit e promoção dos mesmos artefatos homologados.
-- Manifesto de entrega no repositório de infraestrutura para vincular versões de frontend, backend, configuração e suíte E2E.
-- Runner dedicado à publicação local, separado dos jobs de pull request.
-- Homologação isolada e produção com acionamento manual.
+O desenvolvimento acontecerá somente na máquina de cada desenvolvedor. Não haverá ambiente de desenvolvimento compartilhado publicado no servidor.
 
-Os nomes, as permissões, os triggers e os critérios obrigatórios ainda serão fechados.
+O ambiente local terá banco, configurações e dados de teste próprios. A infraestrutura necessária ao trabalho local será definida no repositório de infraestrutura com Docker Compose, conforme a escolha já aprovada; os comandos de execução e recarga das aplicações ainda serão detalhados.
+
+O ambiente temporário do CI é distinto do desenvolvimento local: executa nos runners do GitHub para validar a integração e é descartado ao final. A branch `develop` integra o código e não implica criar um ambiente de desenvolvimento hospedado.
+
+## Organização dos ambientes aprovada
+
+| Ambiente | Local de execução | Finalidade e dados |
+| --- | --- | --- |
+| Desenvolvimento | Máquina de cada desenvolvedor | Programação e depuração, com banco, configurações e dados de teste próprios |
+| Integração temporária | Runners do GitHub | Smoke de integração em ambiente descartado ao final |
+| Homologação | Servidor local inicial | Regressão da versão candidata, com somente dados sintéticos e acesso restrito |
+| Produção | Mesmo servidor local inicial | Uso público da plataforma e dados reais |
+
+Homologação e produção serão instalações separadas, com projetos Compose, serviços, redes, bancos MariaDB, volumes e credenciais próprios. Cada ambiente terá seu endereço e seu gateway Nginx; a entrada externa permanece pelo Cloudflare Tunnel. O acesso à homologação será controlado pelo Cloudflare Access, permitindo pessoas autorizadas e testes automatizados com credencial técnica específica.
+
+O backend de cada ambiente utilizará somente seu banco correspondente. Os testes e a limpeza de homologação atuarão somente nesse ambiente. A promoção leva para produção as imagens aprovadas, sem copiar o banco ou os dados fictícios de homologação.
+
+Os dois ambientes compartilham CPU, memória, disco e disponibilidade do servidor. Limites de recursos, endereços e parâmetros de provisionamento serão detalhados, preservando a possibilidade de hospedá-los em máquinas diferentes no futuro.
+
+## Controle de acesso à homologação aprovado
+
+O Cloudflare Access protegerá a entrada de homologação, com autorização para pessoas e uma credencial técnica específica para os testes automatizados.
+
+A autorização para alcançar o ambiente é distinta da autenticação da aplicação: os testes continuam exercitando os fluxos de cadastro, ativação, login e permissões definidos para o MVP.
+
+A lista de pessoas autorizadas, o método de autenticação humana, as políticas de acesso, o armazenamento e a rotação da credencial técnica serão detalhados na implementação. Esta decisão não cria contas, políticas ou credenciais nesta etapa.
+
+## Política de acionamento aprovada
+
+- PRs executam as verificações de integração contínua automaticamente. Os checks de frontend e backend e o limite de cobertura estão aprovados abaixo; os demais repositórios seguem em refinamento.
+- Homologação e produção exigem acionamento manual explícito para a versão selecionada.
+- Uma falha nas verificações impede publicar em qualquer um desses ambientes. O acionamento manual não dispensa os gates.
+- O merge ou a preparação de uma versão candidata não publicam a aplicação automaticamente.
+
+O acionamento manual inicia a automação da publicação. As etapas de preparação, implantação e verificação serão executadas pelo pipeline, segundo a implementação que for aprovada. O acionamento ocorrerá em um workflow manual do GitHub Actions; nomes, entradas e permissões serão detalhados.
+
+## Orquestração e execução aprovadas
+
+| Trabalho | Executor |
+| --- | --- |
+| Lint, checagem de tipos, testes unitários e de integração, cobertura e build | Runners hospedados pelo GitHub |
+| Publicação manual em homologação e produção, após os gates | Runner local dedicado à publicação |
+
+O GitHub Actions orquestra os dois grupos. O runner local será destinado aos jobs de publicação das versões validadas; jobs de pull request e builds de aplicação executarão nos runners hospedados pelo GitHub.
+
+Sistema operacional, registro, labels, permissões, acesso ao servidor e configuração do runner local ainda serão detalhados. Essa escolha não instala ou registra um runner nesta etapa.
+
+## Responsabilidades dos repositórios aprovadas
+
+| Repositório | Responsabilidade |
+| --- | --- |
+| Frontend e backend | Manter seus checks, gerar e publicar suas próprias imagens |
+| E2E | Validar a combinação selecionada de versões e produzir evidências dos testes |
+| Infraestrutura | Prover e operar ambientes, redes, volumes, banco, gateway e túnel; implantar as imagens selecionadas e verificar sua disponibilidade |
+
+O workflow de deploy fica no repositório de infraestrutura e recebe o ambiente e as referências exatas das imagens. Para homologação, a versão candidata precisa ter os checks de CI aprovados; para produção, as imagens precisam ter aprovação em homologação.
+
+O infra mantém o registro das versões e configurações implantadas como estado do ambiente. Ele aplica uma entrega elegível; builds, testes da aplicação e produção de imagens permanecem nos respectivos repositórios, e a validação da combinação permanece no E2E.
+
+O formato do registro de implantação e das referências às evidências, as entradas do workflow e o mecanismo de consulta dos resultados ainda serão detalhados.
+
+## Registro de imagens aprovado
+
+O GitHub Container Registry (GHCR) será usado para armazenar as imagens Docker privadas da AuronForge. As imagens de frontend e backend serão geradas e publicadas pelo CI nos runners do GitHub.
+
+O servidor local baixará a versão selecionada para implantação pelo runner dedicado à publicação. A disponibilidade de uma imagem no registro não publica a aplicação automaticamente: continuam valendo o acionamento manual e os gates aprovados.
+
+Nomes dos pacotes, credenciais de publicação e download, acesso entre repositórios, retenção e convenções de tags ainda serão detalhados. A política de promoção das mesmas imagens está aprovada abaixo. Esta decisão registra o desenho; não cria pacotes ou credenciais nesta etapa.
+
+## Promoção das mesmas imagens aprovada
+
+1. O CI gera e publica as imagens da versão candidata no GHCR.
+2. A homologação utiliza essa versão e registra a identificação exata das imagens e os resultados das verificações.
+3. A produção recebe exatamente as imagens aprovadas em homologação, sem executar novo build durante a promoção.
+
+A implantação deve referenciar a identidade imutável da imagem pelo digest, mantendo a rastreabilidade da versão homologada. Tags e nomes amigáveis poderão auxiliar a seleção, mas não substituirão a identificação exata do artefato aprovado.
+
+Uma mudança no código exige novas imagens e nova validação em homologação. A parametrização de cada ambiente será detalhada de modo a preservar o uso do mesmo artefato. A disponibilização de imagens no GHCR continua independente do acionamento manual da publicação.
+
+## Distribuição E2E aprovada
+
+A suíte será implementada com Playwright Test + TypeScript no repositório de E2E.
+
+| Etapa | Suíte | Objetivo |
+| --- | --- | --- |
+| Integração em develop | Smoke em ambiente temporário | Validar as jornadas essenciais da combinação selecionada |
+| Homologação | Regressão completa das jornadas aprovadas | Qualificar a combinação de imagens para produção |
+| Produção, após deploy | Smoke não destrutivo | Verificar disponibilidade e navegação sem alterar dados reais |
+
+Uma falha na regressão de homologação bloqueia a promoção para produção. A evidência da aprovação deve corresponder à combinação exata das imagens selecionadas. Disparar a suíte sem aguardar seu resultado não libera a promoção.
+
+O smoke de produção terá seleção própria de verificações não destrutivas, distinta dos cenários de integração que criam ou alteram dados sintéticos. A política de falha após a implantação e recuperação manual está aprovada abaixo; os procedimentos operacionais ainda serão detalhados.
+
+## Matriz de navegadores aprovada
+
+| Etapa | Navegadores | Cobertura |
+| --- | --- | --- |
+| Integração em develop | Chromium | Smoke em ambiente temporário |
+| Homologação | Chromium, Firefox e WebKit | Regressão completa das jornadas aprovadas |
+| Produção, após deploy | Chromium | Smoke não destrutivo |
+
+Em homologação, as jornadas dos participantes também serão verificadas com emulação de celular. Perfis de dispositivo, tamanhos de tela e associação dos cenários aos projetos Playwright serão detalhados na implementação. A emulação complementa a cobertura desktop e não representa validação em aparelhos físicos.
+
+Os resultados da matriz de homologação compõem o gate já aprovado: uma falha impede promover a combinação de imagens para produção.
+
+## Repetições e testes instáveis — política aprovada
+
+Nas execuções E2E automatizadas, cada teste que falhar poderá ter até uma repetição automática para diagnóstico: no máximo duas tentativas no total. A repetição não apaga o resultado nem as evidências da tentativa original.
+
+| Resultado do teste | Classificação | Consequência em homologação |
+| --- | --- | --- |
+| Passa na primeira tentativa | Aprovado | Atende a esse critério do gate |
+| Falha inicialmente e passa na repetição | Instável (flaky) | Bloqueia a promoção para produção |
+| Continua falhando após a repetição, ou não é repetido | Reprovado | Bloqueia a promoção para produção |
+
+Uma execução de homologação com teste instável não qualifica a combinação de imagens para produção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação; o sucesso isolado da repetição não substitui essa validação.
+
+As evidências da falha original e da repetição, quando realizada, devem ser preservadas e vinculadas à execução. Formato, prazo de retenção e controle de acesso aos artefatos ainda serão detalhados. A recuperação após falha no smoke de produção segue a política manual abaixo.
+
+## Recuperação manual após falha em produção — política aprovada
+
+Se o smoke após o deploy em produção falhar, a implantação será marcada como reprovada e suas evidências serão preservadas. O retorno à última versão estável será acionado manualmente.
+
+Antes do retorno, deverá ser verificada a compatibilidade da versão anterior com o estado atual do banco e com as migrações executadas. Sem compatibilidade confirmada, o retorno não deverá ser executado; o caminho de recuperação dependerá da análise do incidente.
+
+Uma eventual restauração do banco será tratada como decisão e procedimento separados, considerando os dados registrados após a implantação e o ponto de recuperação disponível. O retorno das imagens da aplicação não implica restaurar automaticamente o banco.
+
+A implementação do procedimento, os critérios técnicos de compatibilidade e a política de backups ainda serão detalhados. Esta decisão registra a política para o MVP e não executa rollback nem restauração.
+
+## Verificações obrigatórias de frontend e backend
+
+| Verificação | Critério de aprovação |
+| --- | --- |
+| Lint | Análise de lint aprovada |
+| Tipos | Checagem de tipos aprovada, quando aplicável ao projeto |
+| Testes | Testes unitários e de integração aprovados |
+| Cobertura | Cada uma das quatro métricas atende ao mínimo de 85%, separadamente por repositório |
+| Build | Build do projeto concluído com sucesso |
+
+Esses checks são obrigatórios nos PRs dos repositórios de frontend e backend. Qualquer falha aplicável reprova o CI e impede publicar a versão. A escolha das ferramentas, dos comandos e dos ambientes de execução será detalhada na implementação aprovada.
+
+## Cobertura mínima aprovada
+
+| Métrica | Frontend | Backend |
+| --- | ---: | ---: |
+| Linhas | 85% | 85% |
+| Instruções | 85% | 85% |
+| Funções | 85% | 85% |
+| Ramificações (branches) | 85% | 85% |
+
+Cada métrica será avaliada separadamente em cada repositório. O limite é inclusivo: 85% atende; qualquer métrica abaixo de 85% reprova a verificação. Uma média entre métricas ou entre repositórios não compensa um resultado abaixo do mínimo.
+
+Essa reprovação impede publicar a versão conforme a política de gates. Ferramenta de medição, escopo de arquivos e eventuais exclusões justificadas ainda serão definidos. A meta de cobertura de código se aplica ao frontend e ao backend; a matriz E2E é acompanhada por jornadas e critérios de aceite.
+
+## Base de infraestrutura aprovada
+
+- Docker Compose definirá os serviços, redes e volumes dos ambientes locais e temporários.
+- Nginx será o gateway, encaminhando ao backend as chamadas da API.
+- O contrato público da API terá o prefixo `/api/v1`; o frontend acessará a API através do gateway.
+
+A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a configuração do gateway pertencem ao repositório de infraestrutura, conforme a responsabilidade já aprovada. Configurações específicas de cada ambiente e regras detalhadas do gateway serão refinadas antes da implementação.
+
+## Componentes e detalhes propostos
+- Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
+- Formato do registro de implantação no infra para referenciar imagens, configurações e evidências da versão selecionada; a responsabilidade do infra por provisionamento/operação e deploy já está aprovada.
+- Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e configuração das políticas do Cloudflare Access ainda serão definidos.
+
+Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
 
 ## Fluxo proposto
 
 | Etapa | Gatilho candidato | Resultado |
 | --- | --- | --- |
-| Validação de alteração | PR de feature para develop | Lint, tipos quando aplicável, testes, cobertura e build |
+| Validação de alteração | PRs de frontend e backend; política detalhada de branches em refinamento | Checks obrigatórios: lint, tipos quando aplicável, testes unitários e integração, cobertura e build |
 | Integração | Merge em develop | Artefatos por commit e smoke em ambiente temporário |
-| Homologação | Preparação de release | Combinação de versões fixada e regressão E2E |
-| Produção | Entrega incorporada à main e acionamento manual | Promoção dos artefatos homologados e smoke |
+| Homologação | Acionamento manual para uma versão candidata com verificações aprovadas | Combinação de versões fixada e regressão E2E |
+| Produção | Acionamento manual após incorporação à main e verificações aprovadas | Promoção dos artefatos homologados e smoke |
 | Correção urgente | Fluxo de hotfix | Validações e retorno da correção para develop |
+
+A forma de acionamento de homologação e produção está confirmada. Os demais detalhes da tabela continuam em refinamento.
 
 ## Pontos a fechar
 
-- Gates por repositório e distribuição dos testes entre integração e E2E.
-- Cobertura: a meta de 85% para frontend e backend foi proposta, sem aprovação explícita registrada.
-- Matriz de navegadores, paralelismo, retries, testes instáveis e retenção.
-- Registry, credenciais, acesso entre repositórios e permissões de publicação.
+- Checks de infraestrutura e validações do código do repositório E2E; ferramenta e distribuição E2E por etapa e checks de frontend/backend já estão aprovados.
+- Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
+- Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
+- Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
-- Migrações, backup, recuperação e compatibilidade entre versões.
-- Detalhamento da implantação no servidor e futura migração de hospedagem.
+- Procedimentos de migração, backup e recuperação, critérios de compatibilidade entre versões e tratamento de dados; recuperação manual após falha no smoke de produção aprovada.
+- Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.
