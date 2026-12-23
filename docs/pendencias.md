@@ -2,9 +2,7 @@
 
 Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
-| ID | Decisão em aberto |
-| --- | --- |
-| P05 | Apuração com zero participantes válidos, ausência de jogos premiados ou valores inconsistentes |
+P01 a P05 estão resolvidas no refinamento de produto. As decisões estão registradas abaixo para rastreabilidade; o refinamento técnico continua em andamento.
 
 ## P01 — Resolvida
 
@@ -36,7 +34,14 @@ Cada parcela é calculada pela regra de rateio do bolão e arredondada para baix
 
 A soma das parcelas mais o resíduo deve reconciliar exatamente o total informado. Se o organizador também for participante elegível, sua parcela regular e o resíduo são apresentados separadamente, sem duplicação da participação.
 
-O tratamento de ausência de participantes elegíveis permanece em P05; não se atribui automaticamente o total do prêmio ao organizador nessa situação.
+Sem participantes elegíveis, o cálculo do rateio fica bloqueado; não se atribui automaticamente o total do prêmio ao organizador.
+
+## P05 — Resolvida
+
+- Sem participantes confirmados na composição finalizada, bloquear o cálculo do rateio.
+- Sem jogos válidos premiados, registrar Sem premiação com valores zerados, inclusive parcelas e resíduo.
+- Com jogos válidos premiados e participantes elegíveis, exigir um valor positivo para calcular o rateio.
+- Valores negativos ou inválidos impedem concluir a apuração financeira.
 
 ## Refinamento técnico
 

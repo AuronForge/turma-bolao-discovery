@@ -76,6 +76,10 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-051 | J03/J08 | Prorrogação dos envios ou correção da data/hora do sorteio que viole envios <= pagamento < sorteio é recusada, preservando a configuração anterior e sem ajustar outros prazos automaticamente | R |
 | E2E-052 | J05/J06 | Comprovante com divergência sinalizada não permite confirmar pagamento sem conferência manual registrada e observação preenchida | R |
 | E2E-053 | J05/J06 | Organizador registra a conferência e a observação e pode confirmar o pagamento integral; histórico identifica ação, responsável e data/hora, mantendo dados originais e agrupamento por e-mail | R |
+| E2E-054 | J08/J09 | Composição finalizada sem participantes confirmados bloqueia o cálculo do rateio e não atribui automaticamente o total ao organizador | R |
+| E2E-055 | J09 | Ausência de jogos válidos premiados registra Sem premiação, com parcelas e resíduo zerados | R |
+| E2E-056 | J09 | Jogos válidos premiados e participantes elegíveis exigem valor positivo para calcular o rateio; zero ou ausência de valor impedem concluir o cálculo | R |
+| E2E-057 | J09 | Valor negativo ou inválido impede concluir a apuração financeira | R |
 
 ## Verificações técnicas propostas
 
@@ -92,13 +96,9 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
 | TEC-008 | Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido |
 
-## Casos aguardando decisões
+## Decisões de produto consolidadas
 
-| Pendência | Casos a fechar |
-| --- | --- |
-| P05 | Finalizar/apurar sem participantes válidos, sem jogos premiados ou com valor total inconsistente |
-
-Os resultados esperados desses casos só serão fixados após a decisão de produto correspondente.
+P01 a P05 possuem decisão de produto registrada. Os resultados esperados abaixo são candidatos a implementação e revisão; os testes ainda não foram executados.
 
 A pendência P01 foi resolvida: as regras de edição estão registradas em J03 e a sequência configurada envios <= pagamento < sorteio é coberta por E2E-050 e E2E-051.
 
@@ -107,6 +107,8 @@ A pendência P02 foi resolvida: aceitar ou recusar o pagamento fora do prazo é 
 A pendência P03 foi resolvida: E2E-052 e E2E-053 cobrem a conferência manual da divergência com observação e preservação dos dados originais, antes da confirmação do pagamento.
 
 A pendência P04 foi resolvida: E2E-041 cobre parcelas arredondadas para baixo em centavos e resíduo destinado ao organizador, destacado no demonstrativo e conciliado com o total.
+
+A pendência P05 foi resolvida: E2E-054 a E2E-057 cobrem ausência de participantes confirmados, Sem premiação, valor positivo quando há jogos válidos premiados e rejeição de valores negativos ou inválidos.
 
 ## Uso proposto no CI/CD
 

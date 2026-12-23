@@ -187,11 +187,18 @@ São duas etapas distintas.
 2. Revisar e confirmar as dezenas.
 3. Comparar o resultado com os jogos e identificar os acertos e as faixas premiadas conforme a modalidade.
 4. Identificar os jogos premiados válidos e seus comprovantes.
-5. Informar o valor total destinado ao rateio.
+5. Se houver jogos válidos premiados, informar um valor positivo destinado ao rateio; caso contrário, registrar Sem premiação com valores zerados.
 6. Calcular as proporções e os valores individuais sobre a composição congelada.
 7. O organizador comunica o resultado e o rateio pelo WhatsApp.
 
 O total destinado ao rateio é informado pelo organizador; sua obtenção automática a partir de um provedor não foi definida. O pagamento do prêmio aos participantes não é automatizado por esta jornada.
+
+**Condições de apuração e cálculo:**
+
+- Sem participantes confirmados na composição finalizada, bloquear o cálculo do rateio, sem atribuir automaticamente o total ao organizador.
+- Sem jogos válidos premiados, registrar Sem premiação com valores zerados, inclusive resíduo.
+- Com jogos válidos premiados e participantes elegíveis, exigir valor positivo para calcular o rateio.
+- Valores negativos ou inválidos impedem concluir a apuração financeira.
 
 | Regra escolhida no bolão | Base do cálculo |
 | --- | --- |
@@ -204,15 +211,13 @@ O prêmio compartilhado segue a regra do bolão para todos os participantes eleg
 
 A soma das parcelas individuais mais o resíduo do organizador deve ser exatamente igual ao total destinado ao rateio. A regra vale para os dois modelos de rateio. Se o organizador também for participante elegível, sua parcela regular e o resíduo aparecem separados, sem contar sua participação duas vezes.
 
-Exemplo: R$ 100,00 divididos igualmente entre três pessoas resultam em R$ 33,33 para cada uma e R$ 0,01 de resíduo para o organizador. Essa regra pressupõe um rateio válido; ausência de participantes elegíveis continua em P05.
+Exemplo: R$ 100,00 divididos igualmente entre três pessoas resultam em R$ 33,33 para cada uma e R$ 0,01 de resíduo para o organizador. Essa regra pressupõe um rateio válido; sem participantes elegíveis, o cálculo fica bloqueado.
 
 Correções do resultado ficam no histórico e geram nova apuração. Alterações da composição seguem a reabertura de conferência de J08.
 
 ## Pendências de produto
 
-| ID | Ponto a fechar |
-| --- | --- |
-| P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
+As pendências P01 a P05 foram resolvidas no refinamento de produto. As decisões estão consolidadas abaixo e seguem o processo de revisão por PR. O refinamento técnico permanece em andamento.
 
 Essas pendências não têm opção escolhida neste documento. Não devem ser convertidas em critérios aprovados ou em checks obrigatórios que presumam uma decisão.
 
@@ -224,6 +229,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
 | P03 | Divergência conferida manualmente com observação e histórico antes da confirmação do pagamento; dados originais e agrupamento por e-mail preservados |
 | P04 | Parcelas arredondadas para baixo em centavos; resíduo destinado ao organizador e destacado separadamente, com conciliação exata do total |
+| P05 | Sem participantes confirmados: cálculo bloqueado; sem jogos válidos premiados: Sem premiação e valores zero; com jogos válidos premiados: valor positivo; valores negativos ou inválidos impedem concluir |
 
 ## Refinamento técnico posterior
 
