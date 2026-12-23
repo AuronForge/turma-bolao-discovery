@@ -12,6 +12,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Meta de perda máxima de dados no MVP (RPO) | Até 24 horas |
 | Evolução futura do RPO | Até 15 minutos, após o MVP |
 | Armazenamento dos backups no MVP | Somente no próprio servidor, opção C de armazenamento |
+| Frequência dos backups no MVP | Backup automático diário e cópia adicional antes de migrações que alterem o banco |
+| Retenção dos backups no MVP | 7 dias |
 | Estudos de custos de armazenamento externo | Próxima versão, conforme EVOL-005 |
 | Primeira hospedagem | Servidor local |
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
@@ -201,7 +203,7 @@ Antes do retorno, deverá ser verificada a compatibilidade da versão anterior c
 
 Uma eventual restauração do banco será tratada como decisão e procedimento separados, considerando os dados registrados após a implantação e o ponto de recuperação disponível. O retorno das imagens da aplicação não implica restaurar automaticamente o banco.
 
-A implementação do procedimento, os critérios técnicos de compatibilidade e a política de backups ainda serão detalhados. Esta decisão registra a política para o MVP e não executa rollback nem restauração.
+A implementação do procedimento e os critérios técnicos de compatibilidade ainda serão detalhados. As decisões de RPO, armazenamento, frequência e retenção dos backups estão registradas nas seções seguintes. Esta decisão registra a política para o MVP e não executa rollback nem restauração.
 
 ## Meta de recuperação de dados aprovada
 
@@ -214,17 +216,32 @@ RPO é a meta de perda máxima de dados em caso de recuperação do banco, medid
 
 No MVP, o procedimento de backup e recuperação deverá buscar um ponto recuperável de no máximo 24 horas antes da falha. Essa meta abrange os dados persistidos, incluindo participações, confirmações de pagamento e alterações dos bolões. Deve ser validada por testes de recuperação; esta decisão não comprova sua implementação ou atendimento.
 
-A meta de 24 horas não define, isoladamente, frequência de cópia, horário, ferramenta, retenção ou validação dos backups. Esses detalhes permanecem em refinamento. O destino aprovado para o MVP é somente o próprio servidor, conforme a seção seguinte. O tempo para restabelecer o serviço após um incidente também ainda não foi definido e é distinto da janela de perda de dados.
+A meta de 24 horas será buscada com backup automático diário e cópia adicional antes de migrações que alterem o banco, com retenção de 7 dias. O destino aprovado para o MVP é somente o próprio servidor. Horário, ferramenta e procedimentos de validação e recuperação permanecem em refinamento. O tempo para restabelecer o serviço após um incidente também ainda não foi definido e é distinto da janela de perda de dados.
 
 A redução para 15 minutos foi escolhida como evolução pós-MVP e está registrada em [EVOL-004](backlog-evolucoes.md). Estratégia técnica, prioridade e versão de entrega serão refinadas posteriormente.
 
 ## Armazenamento dos backups no MVP aprovado
 
-Para o MVP, foi escolhida a opção C de armazenamento: os backups ficarão somente no próprio servidor. Caminhos, volumes, ferramenta, frequência, retenção e validação das cópias ainda serão definidos.
+Para o MVP, foi escolhida a opção C de armazenamento: os backups ficarão somente no próprio servidor. A rotina diária, a cópia adicional antes de migrações e a retenção de 7 dias estão aprovadas na seção seguinte. Caminhos, volumes, ferramenta e procedimentos de validação das cópias ainda serão definidos.
 
 Essa decisão não inclui uma segunda cópia em nuvem ou em outro equipamento. A perda do servidor pode comprometer simultaneamente o banco e os backups; a meta de RPO de até 24 horas depende da existência de uma cópia recuperável e não representa cobertura dessa perda conjunta.
 
 O estudo de custos de armazenamento externo ficará para a próxima versão, registrado em [EVOL-005](backlog-evolucoes.md). A decisão é realizar o estudo nessa etapa; destino, fornecedor e eventual contratação dependerão de avaliação posterior. A evolução do RPO para até 15 minutos permanece separada em EVOL-004.
+
+## Rotina de backups do MVP aprovada
+
+| Item | Decisão aprovada |
+| --- | --- |
+| Cópia periódica | Backup automático diário, visando a meta de perda máxima de dados de até 24 horas |
+| Cópia adicional | Backup antes de migrações que alterem o banco |
+| Retenção | Manter as cópias por 7 dias no próprio servidor |
+| Validação | Validar a recuperação por testes |
+
+A retenção de 7 dias se aplica às cópias diárias e às adicionais antes de migrações. O horário, a ferramenta, os caminhos e a implementação da expiração serão definidos posteriormente.
+
+O agendamento de uma cópia não comprova que ela pode ser restaurada nem que a meta de recuperação foi atendida. Os testes deverão validar o procedimento de recuperação e o ponto recuperável. A frequência desses testes, a detecção e o tratamento de falhas de backup e o tempo para restabelecer o serviço continuam em refinamento.
+
+Essa política de 7 dias se refere aos backups do banco. A retenção das evidências de CI/CD é tratada separadamente no planejamento correspondente. Esta decisão registra a rotina; não configura ou executa backups nem restaurações.
 
 ## Verificações obrigatórias de frontend e backend
 
@@ -286,7 +303,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
-- Procedimentos de migração, frequência, caminhos e volumes no servidor, retenção e validação dos backups, tempo de restabelecimento do serviço e critérios de compatibilidade entre versões; RPO de até 24 horas e armazenamento somente no servidor no MVP aprovados. Evolução do RPO para até 15 minutos em EVOL-004 e estudo de custos de armazenamento externo na próxima versão em EVOL-005. Recuperação manual após falha no smoke de produção aprovada.
+- Procedimentos de migração, horário e ferramenta das cópias, caminhos e volumes no servidor, implementação da expiração, validação e tratamento de falhas dos backups, tempo de restabelecimento do serviço e critérios de compatibilidade entre versões. Aprovados para o MVP: RPO de até 24 horas, armazenamento somente no servidor, backup automático diário, cópia adicional antes de migrações que alterem o banco, retenção de 7 dias e validação da recuperação por testes. Evolução do RPO para até 15 minutos em EVOL-004 e estudo de custos de armazenamento externo na próxima versão em EVOL-005. Recuperação manual após falha no smoke de produção aprovada.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.
