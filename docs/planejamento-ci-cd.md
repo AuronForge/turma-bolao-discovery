@@ -27,6 +27,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
 | Definição dos ambientes | Docker Compose para serviços, redes e volumes dos ambientes locais e temporários |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
+| Fluxo de branches dos repositórios de implementação | feature → develop → release → main, com hotfix a partir de main |
+| Nomes das branches de história | `feature/<ID>-<nome-da-historia>` |
 | Validações em PRs | Automáticas |
 | Orquestrador | GitHub Actions |
 | Execução de CI | Runners hospedados pelo GitHub |
@@ -89,6 +91,28 @@ A lista de pessoas autorizadas, o método de autenticação humana, as política
 - O merge ou a preparação de uma versão candidata não publicam a aplicação automaticamente.
 
 O acionamento manual inicia a automação da publicação. As etapas de preparação, implantação e verificação serão executadas pelo pipeline, segundo a implementação que for aprovada. O acionamento ocorrerá em um workflow manual do GitHub Actions; nomes, entradas e permissões serão detalhados.
+
+## Fluxo de branches aprovado
+
+A política abaixo aplica-se aos repositórios de backend, frontend, infraestrutura e E2E.
+
+| Branch | Finalidade e destino |
+| --- | --- |
+| `feature/<ID>-<nome-da-historia>` | Implementar uma história a partir de `develop`, com PR para `develop` |
+| `develop` | Integrar as alterações aprovadas e servir de base à preparação da release |
+| `release/<versao>` | Preparar e corrigir a versão candidata à homologação, com PR de liberação para `main` |
+| `main` | Manter o código das versões liberadas para produção |
+| `hotfix/<ID>-<descricao>` | Corrigir um problema urgente a partir de `main`, com PR para `main` e incorporação da correção também em `develop` e nas releases em andamento |
+
+O fluxo normal é **feature → develop → release → main**, com revisão por PR nas incorporações. O identificador e o nome da história compõem a branch de implementação; releases usam a versão, e hotfixes usam o identificador e a descrição da correção.
+
+A homologação qualifica a versão candidata preparada na release. A liberação para `main` mantém o acionamento manual da publicação em produção e os gates já aprovados. O fluxo de hotfix também preserva as verificações e o acionamento manual das publicações.
+
+A promoção continua utilizando as mesmas imagens aprovadas em homologação, por digest e sem novo build. O merge entre branches não publica automaticamente as aplicações.
+
+O repositório de discovery mantém seu processo de documentação em branch própria com PR para `main`, conforme [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+Métodos de merge, proteções, permissões e nomes dos checks serão detalhados na implementação. Esta decisão registra a política; não cria branches ou configura proteções nos repositórios de implementação nesta etapa.
 
 ## Orquestração e execução aprovadas
 
@@ -322,17 +346,17 @@ A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a co
 
 Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
 
-## Fluxo proposto
+## Relação entre branches e CI/CD
 
 | Etapa | Gatilho candidato | Resultado |
 | --- | --- | --- |
-| Validação de alteração | PRs de frontend e backend; política detalhada de branches em refinamento | Checks obrigatórios: lint, tipos quando aplicável, testes unitários e integração, cobertura e build |
+| Validação de alteração | PRs conforme o fluxo de branches aprovado | Frontend/backend: lint, tipos quando aplicável, testes unitários e integração, cobertura e build; checks de infraestrutura e E2E em refinamento |
 | Integração | Merge em develop | Artefatos por commit e smoke em ambiente temporário |
 | Homologação | Acionamento manual para uma versão candidata com verificações aprovadas | Combinação de versões fixada e regressão E2E |
 | Produção | Acionamento manual após incorporação à main e verificações aprovadas | Promoção dos artefatos homologados e smoke |
-| Correção urgente | Fluxo de hotfix | Validações e retorno da correção para develop |
+| Correção urgente | `hotfix/<ID>-<descricao>` a partir de `main`, com PR para `main` | Validações e incorporação da correção também em `develop` e nas releases em andamento |
 
-A forma de acionamento de homologação e produção está confirmada. Os demais detalhes da tabela continuam em refinamento.
+O fluxo de branches e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, os métodos de merge, as proteções, as permissões e os checks de infraestrutura e E2E continuam em refinamento.
 
 ## Pontos a fechar
 
