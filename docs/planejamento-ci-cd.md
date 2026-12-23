@@ -23,6 +23,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Promoção para produção | Mesmas imagens aprovadas em homologação, sem novo build |
 | Repositório de infraestrutura | Prover e operar os ambientes e executar o deploy das versões elegíveis |
 | Ferramenta E2E | Playwright Test + TypeScript |
+| Repetições E2E | Até uma repetição automática por teste que falhar, para diagnóstico, preservando as evidências |
+| Testes instáveis em homologação | Bloqueiam a promoção até investigação e nova execução aprovada |
 | Navegadores E2E | Chromium na integração e produção; Chromium, Firefox e WebKit em homologação |
 | Cobertura móvel E2E | Emulação de celular nas jornadas dos participantes em homologação |
 | Execução E2E por etapa | Smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção |
@@ -109,6 +111,20 @@ Em homologação, as jornadas dos participantes também serão verificadas com e
 
 Os resultados da matriz de homologação compõem o gate já aprovado: uma falha impede promover a combinação de imagens para produção.
 
+## Repetições e testes instáveis — política aprovada
+
+Nas execuções E2E automatizadas, cada teste que falhar poderá ter até uma repetição automática para diagnóstico: no máximo duas tentativas no total. A repetição não apaga o resultado nem as evidências da tentativa original.
+
+| Resultado do teste | Classificação | Consequência em homologação |
+| --- | --- | --- |
+| Passa na primeira tentativa | Aprovado | Atende a esse critério do gate |
+| Falha inicialmente e passa na repetição | Instável (flaky) | Bloqueia a promoção para produção |
+| Continua falhando após a repetição, ou não é repetido | Reprovado | Bloqueia a promoção para produção |
+
+Uma execução de homologação com teste instável não qualifica a combinação de imagens para produção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação; o sucesso isolado da repetição não substitui essa validação.
+
+As evidências da falha original e da repetição, quando realizada, devem ser preservadas e vinculadas à execução. Formato, prazo de retenção e controle de acesso aos artefatos ainda serão detalhados. O tratamento operacional de falhas após o deploy em produção permanece em refinamento.
+
 ## Verificações obrigatórias de frontend e backend
 
 | Verificação | Critério de aprovação |
@@ -160,7 +176,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 
 - Checks de infraestrutura e validações do código do repositório E2E; ferramenta e distribuição E2E por etapa e checks de frontend/backend já estão aprovados.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
-- Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo, retries, testes instáveis e retenção; matriz de navegadores por etapa aprovada.
+- Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
 - Migrações, backup, recuperação e compatibilidade entre versões.
