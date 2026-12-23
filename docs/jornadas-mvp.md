@@ -53,6 +53,9 @@ O organizador escolhe a modalidade e informa manualmente o número do concurso e
 
 | Configuração | Decisão |
 | --- | --- |
+| Modalidade | Escolhida pelo organizador; fixa após a abertura |
+| Número do concurso | Informado pelo organizador; fixo após a abertura |
+| Data/hora prevista do sorteio | Pode ser corrigida após a abertura, com histórico e aviso na página, mantendo modalidade e número do concurso |
 | Apelido do concurso naquele bolão | Opcional; fixo após a abertura |
 | Descrição | Opcional; editável após a abertura, com histórico |
 | Instruções adicionais | Opcionais; editáveis após a abertura, com histórico |
@@ -63,10 +66,11 @@ O organizador escolhe a modalidade e informa manualmente o número do concurso e
 | Prazo de pagamento | Data/hora próprias, definidas pelo organizador na configuração; fixas após a abertura |
 | Pagamento | Somente Pix no MVP |
 | Chave Pix e favorecido | Obrigatórios; fixos após a abertura |
+| WhatsApp do organizador | Pode ser atualizado após a abertura, com histórico e aviso na página |
 
 A apresentação mantém modalidade e número do concurso visíveis junto ao apelido. Descrição e instruções complementam as regras estruturadas. O contato de WhatsApp do organizador deverá estar disponível para o fluxo manual; o local de sua configuração será detalhado.
 
-O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser prorrogado enquanto o bolão estiver aberto. A política de alteração de modalidade, concurso, data/hora do sorteio e contato do organizador ainda precisa ser fechada.
+O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser prorrogado enquanto o bolão estiver aberto. Modalidade e número do concurso ficam fixos após a abertura; para mudar esses campos, o organizador cria outro bolão. A data/hora do sorteio pode ser corrigida após a abertura, com histórico e aviso na página, mantendo modalidade e número do concurso. Essa correção não altera automaticamente os prazos de envio ou pagamento e não reabre envios encerrados. O WhatsApp do organizador pode ser atualizado após a abertura, com histórico e aviso na página.
 
 ## J04 — Abrir e compartilhar
 
@@ -74,7 +78,11 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 O organizador abre o bolão e compartilha seu link. A página permite consultar suas informações, condições, prazos, regra de rateio e dados de pagamento antes do envio.
 
-Os campos explicitamente fixos em J03 passam a ser bloqueados para edição. A abertura exige configuração consistente; as regras completas de ordenação das datas ainda serão refinadas.
+Os campos explicitamente fixos em J03 passam a ser bloqueados para edição.
+
+A abertura exige a sequência: **prazo de envios <= prazo de pagamento < data/hora do sorteio**. Envios e pagamentos podem ter o mesmo limite; o sorteio deve ser posterior a ambos.
+
+A prorrogação dos envios e a correção da data/hora do sorteio também devem respeitar essa sequência. Configurações incompatíveis são recusadas, sem alterar automaticamente outros prazos. A regra trata das datas configuradas; a aceitação individual de pagamentos atrasados continua a critério do organizador, conforme J06.
 
 ## J05 — Registrar participação e obter imagem
 
@@ -97,7 +105,9 @@ O comprovante contém identificador, dados do participante, modalidade, concurso
 - O agrupamento de participantes usa o e-mail dentro de cada bolão.
 - E-mail e telefone têm validação de formato; o e-mail do participante não exige confirmação.
 - Um novo envio com o mesmo e-mail e nome ou WhatsApp divergentes é aceito e sinalizado ao organizador.
-- Cada comprovante preserva os dados daquele envio. A divergência deve ser conferida antes da confirmação; o procedimento de resolução será detalhado.
+- Cada comprovante preserva os dados daquele envio.
+- Quando houver divergência sinalizada, o organizador deve registrar a conferência manual e uma observação antes de confirmar o pagamento do comprovante.
+- A conferência fica no histórico, com identificação do organizador, data/hora e observação. Ela não altera os dados originais dos comprovantes nem o agrupamento por e-mail.
 - A página pública não apresenta os dados de envios anteriores.
 
 **Combinações repetidas:**
@@ -177,11 +187,18 @@ São duas etapas distintas.
 2. Revisar e confirmar as dezenas.
 3. Comparar o resultado com os jogos e identificar os acertos e as faixas premiadas conforme a modalidade.
 4. Identificar os jogos premiados válidos e seus comprovantes.
-5. Informar o valor total destinado ao rateio.
+5. Se houver jogos válidos premiados, informar um valor positivo destinado ao rateio; caso contrário, registrar Sem premiação com valores zerados.
 6. Calcular as proporções e os valores individuais sobre a composição congelada.
 7. O organizador comunica o resultado e o rateio pelo WhatsApp.
 
 O total destinado ao rateio é informado pelo organizador; sua obtenção automática a partir de um provedor não foi definida. O pagamento do prêmio aos participantes não é automatizado por esta jornada.
+
+**Condições de apuração e cálculo:**
+
+- Sem participantes confirmados na composição finalizada, bloquear o cálculo do rateio, sem atribuir automaticamente o total ao organizador.
+- Sem jogos válidos premiados, registrar Sem premiação com valores zerados, inclusive resíduo.
+- Com jogos válidos premiados e participantes elegíveis, exigir valor positivo para calcular o rateio.
+- Valores negativos ou inválidos impedem concluir a apuração financeira.
 
 | Regra escolhida no bolão | Base do cálculo |
 | --- | --- |
@@ -190,18 +207,17 @@ O total destinado ao rateio é informado pelo organizador; sua obtenção autom�
 
 O prêmio compartilhado segue a regra do bolão para todos os participantes elegíveis, não apenas para quem enviou o jogo premiado.
 
-**Centavos:** distribuir todo o valor informado usando as maiores sobras fracionárias. Empates seguem um critério fixo e documentado, ainda a definir. A soma dos valores individuais deve ser exatamente igual ao total destinado ao rateio.
+**Centavos:** calcular a parcela de cada participante conforme a regra do bolão e arredondá-la para baixo em centavos. O resíduo, igual ao total informado menos a soma das parcelas, fica com o organizador e é destacado separadamente no demonstrativo.
+
+A soma das parcelas individuais mais o resíduo do organizador deve ser exatamente igual ao total destinado ao rateio. A regra vale para os dois modelos de rateio. Se o organizador também for participante elegível, sua parcela regular e o resíduo aparecem separados, sem contar sua participação duas vezes.
+
+Exemplo: R$ 100,00 divididos igualmente entre três pessoas resultam em R$ 33,33 para cada uma e R$ 0,01 de resíduo para o organizador. Essa regra pressupõe um rateio válido; sem participantes elegíveis, o cálculo fica bloqueado.
 
 Correções do resultado ficam no histórico e geram nova apuração. Alterações da composição seguem a reabertura de conferência de J08.
 
 ## Pendências de produto
 
-| ID | Ponto a fechar |
-| --- | --- |
-| P01 | Alteração de modalidade, concurso, data/hora do sorteio e contato do organizador após a abertura; validações de ordem entre as datas |
-| P03 | Procedimento para resolver divergências de nome/WhatsApp no mesmo e-mail antes de confirmar |
-| P04 | Critério fixo de desempate na distribuição dos centavos |
-| P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
+As pendências P01 a P05 foram resolvidas no refinamento de produto. As decisões estão consolidadas abaixo e seguem o processo de revisão por PR. O refinamento técnico permanece em andamento.
 
 Essas pendências não têm opção escolhida neste documento. Não devem ser convertidas em critérios aprovados ou em checks obrigatórios que presumam uma decisão.
 
@@ -209,8 +225,11 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 | ID | Decisão |
 | --- | --- |
-| P01 (parcial) | Pagamento com prazo fixo; envios com prazo prorrogável enquanto o bolão estiver aberto, com histórico e aviso na página, sem reabrir recebimentos encerrados |
+| P01 | Modalidade, número do concurso e prazo de pagamento fixos; sorteio e WhatsApp atualizáveis com histórico e aviso; envios prorrogáveis apenas enquanto abertos; sequência obrigatória de envios <= pagamento < sorteio |
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
+| P03 | Divergência conferida manualmente com observação e histórico antes da confirmação do pagamento; dados originais e agrupamento por e-mail preservados |
+| P04 | Parcelas arredondadas para baixo em centavos; resíduo destinado ao organizador e destacado separadamente, com conciliação exata do total |
+| P05 | Sem participantes confirmados: cálculo bloqueado; sem jogos válidos premiados: Sem premiação e valores zero; com jogos válidos premiados: valor positivo; valores negativos ou inválidos impedem concluir |
 
 ## Refinamento técnico posterior
 

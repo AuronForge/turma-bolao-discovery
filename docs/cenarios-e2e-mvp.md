@@ -29,7 +29,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-004 | J02 | Link de recuperação expirado ou já usado não permite redefinir a senha | R |
 | E2E-005 | J02 | Sair encerra o acesso autenticado à gestão | R |
 | E2E-006 | J03/J04 | Organizador configura modalidade, concurso manual, datas, preço, rateio, limite e Pix; abre e compartilha o bolão | S |
-| E2E-007 | J03/J04 | Após abrir, preço, rateio, limite por envio, apelido, chave Pix, favorecido e prazo de pagamento ficam fixos | R |
+| E2E-007 | J03/J04 | Após abrir, modalidade, número do concurso, preço, rateio, limite por envio, apelido, chave Pix, favorecido e prazo de pagamento ficam fixos | R |
 | E2E-008 | J03 | Descrição e instruções podem ser alteradas após a abertura; o histórico registra a edição | R |
 | E2E-009 | J05 | Envio válido para cada modalidade cria comprovante pendente com a quantidade simples de dezenas correta | S |
 | E2E-010 | J05 | Quantidade incorreta de dezenas, repetição dentro do jogo ou número fora da modalidade bloqueiam o envio | R |
@@ -63,13 +63,23 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-038 | J09 | Resultado manual válido apura acertos e jogos premiados conforme a modalidade e a composição finalizada | S |
 | E2E-039 | J09 | Rateio igual considera cada e-mail elegível uma vez, mesmo com vários comprovantes confirmados | S |
 | E2E-040 | J09 | Rateio proporcional soma apenas os jogos dos comprovantes confirmados de cada e-mail | S |
-| E2E-041 | J09 | Distribuição por maiores sobras soma exatamente o total informado; a atribuição de centavos empatados aguarda P04 | R |
+| E2E-041 | J09 | Nos dois modelos de rateio, parcelas são arredondadas para baixo em centavos; o resíduo fica destacado para o organizador e, somado às parcelas, reconcilia o total. Cobrir resíduo zero e positivo e organizador com ou sem participação elegível, sem duplicar sua cota regular | R |
 | E2E-042 | J09 | Correção do resultado preserva histórico e gera nova apuração | R |
 | E2E-043 | J05/J06/J09 | Instruções de comunicação apontam para o WhatsApp do organizador; o teste não envia mensagem real | R |
 | E2E-044 | J06 | Organizador aceita recebimento integral realizado fora do prazo, confirma o comprovante e registra a decisão; permanecem inalterados o prazo configurado e o bloqueio de novos envios | R |
 | E2E-045 | J06/J07 | Organizador recusa pagamento realizado fora do prazo e cancela o comprovante com motivo e histórico; eventual devolução segue manual | R |
 | E2E-046 | J03/J08 | Organizador prorroga o prazo de envios com o bolão aberto, antes do vencimento vigente; registra histórico, exibe aviso, mantém o prazo de pagamento e passa a usar o novo limite para aceitar envios e encerrar automaticamente | R |
 | E2E-047 | J08 | Bolão encerrado manualmente ou por vencimento não permite prorrogação que reabra envios; reabrir conferência também mantém o recebimento encerrado | R |
+| E2E-048 | J03/J04 | Organizador corrige data/hora do sorteio após a abertura; mantém modalidade e número do concurso, registra histórico, exibe aviso e preserva os prazos de envio e pagamento e o encerramento já ocorrido | R |
+| E2E-049 | J03/J04/J05 | Organizador atualiza seu WhatsApp após a abertura; a alteração fica no histórico, há aviso na página e os links de contato públicos passam a usar o número atualizado | R |
+| E2E-050 | J03/J04 | Abertura aceita prazo de envios menor ou igual ao de pagamento e pagamento anterior ao sorteio; bloqueia envios após pagamento e pagamento no mesmo instante ou depois do sorteio | R |
+| E2E-051 | J03/J08 | Prorrogação dos envios ou correção da data/hora do sorteio que viole envios <= pagamento < sorteio é recusada, preservando a configuração anterior e sem ajustar outros prazos automaticamente | R |
+| E2E-052 | J05/J06 | Comprovante com divergência sinalizada não permite confirmar pagamento sem conferência manual registrada e observação preenchida | R |
+| E2E-053 | J05/J06 | Organizador registra a conferência e a observação e pode confirmar o pagamento integral; histórico identifica ação, responsável e data/hora, mantendo dados originais e agrupamento por e-mail | R |
+| E2E-054 | J08/J09 | Composição finalizada sem participantes confirmados bloqueia o cálculo do rateio e não atribui automaticamente o total ao organizador | R |
+| E2E-055 | J09 | Ausência de jogos válidos premiados registra Sem premiação, com parcelas e resíduo zerados | R |
+| E2E-056 | J09 | Jogos válidos premiados e participantes elegíveis exigem valor positivo para calcular o rateio; zero ou ausência de valor impedem concluir o cálculo | R |
+| E2E-057 | J09 | Valor negativo ou inválido impede concluir a apuração financeira | R |
 
 ## Verificações técnicas propostas
 
@@ -86,18 +96,19 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
 | TEC-008 | Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido |
 
-## Casos aguardando decisões
+## Decisões de produto consolidadas
 
-| Pendência | Casos a fechar |
-| --- | --- |
-| P01 | Editar modalidade/concurso, data do sorteio e contato após abertura; validar ordenação dos prazos |
-| P03 | Resolver divergência cadastral e concluir confirmação com rastreabilidade |
-| P04 | Empate de sobras fracionárias e identificação de quem recebe cada centavo residual |
-| P05 | Finalizar/apurar sem participantes válidos, sem jogos premiados ou com valor total inconsistente |
+P01 a P05 possuem decisão de produto registrada. Os resultados esperados abaixo são candidatos a implementação e revisão; os testes ainda não foram executados.
 
-Os resultados esperados desses casos só serão fixados após a decisão de produto correspondente.
+A pendência P01 foi resolvida: as regras de edição estão registradas em J03 e a sequência configurada envios <= pagamento < sorteio é coberta por E2E-050 e E2E-051.
 
 A pendência P02 foi resolvida: aceitar ou recusar o pagamento fora do prazo é decisão do organizador, coberta por E2E-044 e E2E-045. Mantém-se a exigência de reabertura explícita para alterações da composição após a finalização, conforme E2E-037.
+
+A pendência P03 foi resolvida: E2E-052 e E2E-053 cobrem a conferência manual da divergência com observação e preservação dos dados originais, antes da confirmação do pagamento.
+
+A pendência P04 foi resolvida: E2E-041 cobre parcelas arredondadas para baixo em centavos e resíduo destinado ao organizador, destacado no demonstrativo e conciliado com o total.
+
+A pendência P05 foi resolvida: E2E-054 a E2E-057 cobrem ausência de participantes confirmados, Sem premiação, valor positivo quando há jogos válidos premiados e rejeição de valores negativos ou inválidos.
 
 ## Uso proposto no CI/CD
 
