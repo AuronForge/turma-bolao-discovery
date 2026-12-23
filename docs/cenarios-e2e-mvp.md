@@ -53,7 +53,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-028 | J06 | Conferência posterior ao prazo aceita pagamento realizado dentro do prazo configurado | R |
 | E2E-029 | J07 | Cancelar comprovante pendente ou confirmado exige motivo e mantém histórico | S |
 | E2E-030 | J07/J09 | Cancelar um comprovante não cancela os demais da pessoa; só os confirmados restantes compõem o rateio | R |
-| E2E-031 | J08 | Prazo de envio vencido bloqueia novo registro mesmo com formulário aberto anteriormente | S |
+| E2E-031 | J08 | Prazo de envio vigente vencido bloqueia novo registro mesmo com formulário aberto anteriormente, considerando a última prorrogação válida | S |
 | E2E-032 | J08 | Encerramento manual antecipado bloqueia novos envios e preserva a data de pagamento configurada | R |
 | E2E-033 | J08 | Após encerramento, conferência e cancelamento dos registros existentes continuam disponíveis | R |
 | E2E-034 | J08 | Finalizar conferência com pendências é bloqueado e apresenta os comprovantes a resolver | S |
@@ -68,6 +68,8 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-043 | J05/J06/J09 | Instruções de comunicação apontam para o WhatsApp do organizador; o teste não envia mensagem real | R |
 | E2E-044 | J06 | Organizador aceita recebimento integral realizado fora do prazo, confirma o comprovante e registra a decisão; permanecem inalterados o prazo configurado e o bloqueio de novos envios | R |
 | E2E-045 | J06/J07 | Organizador recusa pagamento realizado fora do prazo e cancela o comprovante com motivo e histórico; eventual devolução segue manual | R |
+| E2E-046 | J03/J08 | Organizador prorroga o prazo de envios com o bolão aberto, antes do vencimento vigente; registra histórico, exibe aviso, mantém o prazo de pagamento e passa a usar o novo limite para aceitar envios e encerrar automaticamente | R |
+| E2E-047 | J08 | Bolão encerrado manualmente ou por vencimento não permite prorrogação que reabra envios; reabrir conferência também mantém o recebimento encerrado | R |
 
 ## Verificações técnicas propostas
 
@@ -88,7 +90,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 
 | Pendência | Casos a fechar |
 | --- | --- |
-| P01 | Editar modalidade/concurso, data do sorteio, prazo de envios e contato após abertura; validar ordenação dos prazos |
+| P01 | Editar modalidade/concurso, data do sorteio e contato após abertura; validar ordenação dos prazos |
 | P03 | Resolver divergência cadastral e concluir confirmação com rastreabilidade |
 | P04 | Empate de sobras fracionárias e identificação de quem recebe cada centavo residual |
 | P05 | Finalizar/apurar sem participantes válidos, sem jogos premiados ou com valor total inconsistente |

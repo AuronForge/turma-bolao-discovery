@@ -59,14 +59,14 @@ O organizador escolhe a modalidade e informa manualmente o número do concurso e
 | Preço por jogo | Definido pelo organizador; fixo após a abertura |
 | Regra de rateio | Escolhida pelo organizador; fixa após a abertura |
 | Limite de jogos por envio | Definido pelo organizador; fixo após a abertura |
-| Prazo de recebimento de envios | Data/hora configuradas para encerramento automático |
+| Prazo de recebimento de envios | Data/hora de encerramento automático; pode ser prorrogado enquanto o bolão estiver aberto, com histórico e aviso na página |
 | Prazo de pagamento | Data/hora próprias, definidas pelo organizador na configuração; fixas após a abertura |
 | Pagamento | Somente Pix no MVP |
 | Chave Pix e favorecido | Obrigatórios; fixos após a abertura |
 
 A apresentação mantém modalidade e número do concurso visíveis junto ao apelido. Descrição e instruções complementam as regras estruturadas. O contato de WhatsApp do organizador deverá estar disponível para o fluxo manual; o local de sua configuração será detalhado.
 
-O prazo de pagamento fica fixo após a abertura. A política de alteração de modalidade, concurso, data/hora do sorteio, prazo de envios e contato do organizador ainda precisa ser fechada.
+O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser prorrogado enquanto o bolão estiver aberto. A política de alteração de modalidade, concurso, data/hora do sorteio e contato do organizador ainda precisa ser fechada.
 
 ## J04 — Abrir e compartilhar
 
@@ -149,7 +149,10 @@ São duas etapas distintas.
 
 **Encerrar envios:**
 
-- Acontece automaticamente na data/hora configuradas ou por ação manual antecipada.
+- Acontece automaticamente na data/hora vigente, considerando as prorrogações registradas, ou por ação manual antecipada.
+- Enquanto o bolão estiver aberto e o prazo vigente não tiver vencido, o organizador pode prorrogá-lo para uma data/hora posterior, com histórico e aviso na página.
+- A prorrogação dos envios preserva o prazo de pagamento configurado, que permanece fixo após a abertura.
+- Depois do encerramento manual ou do vencimento do prazo vigente, uma alteração de data não permite reabrir o recebimento de envios.
 - Bloqueia novos envios de forma definitiva no MVP.
 - Não impede a conferência dos pagamentos e os cancelamentos dos registros existentes.
 
@@ -195,7 +198,7 @@ Correções do resultado ficam no histórico e geram nova apuração. Alteraçõ
 
 | ID | Ponto a fechar |
 | --- | --- |
-| P01 | Alteração de modalidade, concurso, data/hora do sorteio, prazo de envios e contato do organizador após a abertura; validações de ordem entre as datas |
+| P01 | Alteração de modalidade, concurso, data/hora do sorteio e contato do organizador após a abertura; validações de ordem entre as datas |
 | P03 | Procedimento para resolver divergências de nome/WhatsApp no mesmo e-mail antes de confirmar |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
@@ -206,7 +209,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 | ID | Decisão |
 | --- | --- |
-| P01 (parcial) | Prazo de pagamento fixo após a abertura; a aceitação individual de atraso não altera o prazo publicado |
+| P01 (parcial) | Pagamento com prazo fixo; envios com prazo prorrogável enquanto o bolão estiver aberto, com histórico e aviso na página, sem reabrir recebimentos encerrados |
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
 
 ## Refinamento técnico posterior
