@@ -29,8 +29,8 @@ Refinamento em andamento. A documentação distingue decisões confirmadas, prop
 
 ## Backlog no discovery
 
-- [Jogos com mais dezenas](https://github.com/AuronForge/turma-bolao--discovery-/issues/1)
-- [Integração com plataformas de pagamento](https://github.com/AuronForge/turma-bolao--discovery-/issues/2)
+- [Jogos com mais dezenas](https://github.com/AuronForge/turma-bolao-discovery/issues/1)
+- [Integração com plataformas de pagamento](https://github.com/AuronForge/turma-bolao-discovery/issues/2)
 
 ## Origem do material
 
