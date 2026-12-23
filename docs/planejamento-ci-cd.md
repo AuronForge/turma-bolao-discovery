@@ -9,6 +9,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Frontend | React + TypeScript |
 | Backend | Node.js + Fastify |
 | Banco | MariaDB |
+| Meta de perda máxima de dados no MVP (RPO) | Até 24 horas |
+| Evolução futura do RPO | Até 15 minutos, após o MVP |
 | Primeira hospedagem | Servidor local |
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
 | Homologação e produção iniciais | Mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos |
@@ -199,6 +201,21 @@ Uma eventual restauração do banco será tratada como decisão e procedimento s
 
 A implementação do procedimento, os critérios técnicos de compatibilidade e a política de backups ainda serão detalhados. Esta decisão registra a política para o MVP e não executa rollback nem restauração.
 
+## Meta de recuperação de dados aprovada
+
+RPO é a meta de perda máxima de dados em caso de recuperação do banco, medida pela distância entre a falha e o ponto de dados recuperável.
+
+| Horizonte | Meta aprovada |
+| --- | --- |
+| MVP — opção C | Perda máxima de até 24 horas de registros de produção |
+| Evolução futura — opção A | Reduzir a perda máxima para até 15 minutos |
+
+No MVP, o procedimento de backup e recuperação deverá buscar um ponto recuperável de no máximo 24 horas antes da falha. Essa meta abrange os dados persistidos, incluindo participações, confirmações de pagamento e alterações dos bolões. Deve ser validada por testes de recuperação; esta decisão não comprova sua implementação ou atendimento.
+
+A meta de 24 horas não define, isoladamente, frequência de cópia, horário, ferramenta, destino, retenção ou validação dos backups. Esses detalhes permanecem em refinamento. O tempo para restabelecer o serviço após um incidente também ainda não foi definido e é distinto da janela de perda de dados.
+
+A redução para 15 minutos foi escolhida como evolução pós-MVP e está registrada em [EVOL-004](backlog-evolucoes.md). Estratégia técnica, prioridade e versão de entrega serão refinadas posteriormente.
+
 ## Verificações obrigatórias de frontend e backend
 
 | Verificação | Critério de aprovação |
@@ -259,7 +276,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
-- Procedimentos de migração, backup e recuperação, critérios de compatibilidade entre versões e tratamento de dados; recuperação manual após falha no smoke de produção aprovada.
+- Procedimentos de migração, frequência, destino, retenção e validação dos backups, tempo de restabelecimento do serviço e critérios de compatibilidade entre versões; RPO de até 24 horas no MVP, evolução futura para até 15 minutos e recuperação manual após falha no smoke de produção aprovados.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.
