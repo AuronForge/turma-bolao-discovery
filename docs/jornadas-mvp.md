@@ -78,7 +78,11 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 O organizador abre o bolão e compartilha seu link. A página permite consultar suas informações, condições, prazos, regra de rateio e dados de pagamento antes do envio.
 
-Os campos explicitamente fixos em J03 passam a ser bloqueados para edição. A abertura exige configuração consistente; as regras completas de ordenação das datas ainda serão refinadas.
+Os campos explicitamente fixos em J03 passam a ser bloqueados para edição.
+
+A abertura exige a sequência: **prazo de envios <= prazo de pagamento < data/hora do sorteio**. Envios e pagamentos podem ter o mesmo limite; o sorteio deve ser posterior a ambos.
+
+A prorrogação dos envios e a correção da data/hora do sorteio também devem respeitar essa sequência. Configurações incompatíveis são recusadas, sem alterar automaticamente outros prazos. A regra trata das datas configuradas; a aceitação individual de pagamentos atrasados continua a critério do organizador, conforme J06.
 
 ## J05 — Registrar participação e obter imagem
 
@@ -202,7 +206,6 @@ Correções do resultado ficam no histórico e geram nova apuração. Alteraçõ
 
 | ID | Ponto a fechar |
 | --- | --- |
-| P01 | Validações de ordem entre as datas e prazos configurados |
 | P03 | Procedimento para resolver divergências de nome/WhatsApp no mesmo e-mail antes de confirmar |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
@@ -213,7 +216,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 | ID | Decisão |
 | --- | --- |
-| P01 (parcial) | Modalidade, número do concurso e prazo de pagamento fixos; data/hora do sorteio e WhatsApp atualizáveis com histórico e aviso na página; envios com prazo prorrogável enquanto abertos, sem reabrir recebimentos encerrados |
+| P01 | Modalidade, número do concurso e prazo de pagamento fixos; sorteio e WhatsApp atualizáveis com histórico e aviso; envios prorrogáveis apenas enquanto abertos; sequência obrigatória de envios <= pagamento < sorteio |
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
 
 ## Refinamento técnico posterior
