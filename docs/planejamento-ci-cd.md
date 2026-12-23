@@ -21,6 +21,7 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Registro de imagens | GitHub Container Registry (GHCR), com imagens privadas na AuronForge |
 | Artefatos das aplicações | Imagens Docker geradas pelo CI e baixadas pelo servidor local na versão selecionada |
 | Promoção para produção | Mesmas imagens aprovadas em homologação, sem novo build |
+| Repositório de infraestrutura | Prover e operar os ambientes e executar o deploy das versões elegíveis |
 | Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
@@ -45,6 +46,20 @@ O acionamento manual inicia a automação da publicação. As etapas de prepara�
 O GitHub Actions orquestra os dois grupos. O runner local será destinado aos jobs de publicação das versões validadas; jobs de pull request e builds de aplicação executarão nos runners hospedados pelo GitHub.
 
 Sistema operacional, registro, labels, permissões, acesso ao servidor e configuração do runner local ainda serão detalhados. Essa escolha não instala ou registra um runner nesta etapa.
+
+## Responsabilidades dos repositórios aprovadas
+
+| Repositório | Responsabilidade |
+| --- | --- |
+| Frontend e backend | Manter seus checks, gerar e publicar suas próprias imagens |
+| E2E | Validar a combinação selecionada de versões e produzir evidências dos testes |
+| Infraestrutura | Prover e operar ambientes, redes, volumes, banco, gateway e túnel; implantar as imagens selecionadas e verificar sua disponibilidade |
+
+O workflow de deploy fica no repositório de infraestrutura e recebe o ambiente e as referências exatas das imagens. Para homologação, a versão candidata precisa ter os checks de CI aprovados; para produção, as imagens precisam ter aprovação em homologação.
+
+O infra mantém o registro das versões e configurações implantadas como estado do ambiente. Ele aplica uma entrega elegível; builds, testes da aplicação e produção de imagens permanecem nos respectivos repositórios, e a validação da combinação permanece no E2E.
+
+O formato do registro de implantação e das referências às evidências, as entradas do workflow e o mecanismo de consulta dos resultados ainda serão detalhados.
 
 ## Registro de imagens aprovado
 
@@ -95,7 +110,7 @@ Essa reprovação impede publicar a versão conforme a política de gates. Ferra
 - Playwright Test + TypeScript para E2E.
 - Docker Compose para os ambientes locais e temporários.
 - Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
-- Manifesto de entrega no repositório de infraestrutura para vincular versões de frontend, backend, configuração e suíte E2E.
+- Formato do registro de implantação no infra para referenciar imagens, configurações e evidências da versão selecionada; a responsabilidade do infra por provisionamento/operação e deploy já está aprovada.
 - Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
 
 Os nomes dos workflows, as permissões, o detalhamento dos eventos e os checks de infraestrutura e E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend e limites de cobertura já foram escolhidos.
