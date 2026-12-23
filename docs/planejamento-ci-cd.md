@@ -22,6 +22,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Artefatos das aplicações | Imagens Docker geradas pelo CI e baixadas pelo servidor local na versão selecionada |
 | Promoção para produção | Mesmas imagens aprovadas em homologação, sem novo build |
 | Repositório de infraestrutura | Prover e operar os ambientes e executar o deploy das versões elegíveis |
+| Ferramenta E2E | Playwright Test + TypeScript |
+| Execução E2E por etapa | Smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção |
 | Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
@@ -79,6 +81,20 @@ A implantação deve referenciar a identidade imutável da imagem pelo digest, m
 
 Uma mudança no código exige novas imagens e nova validação em homologação. A parametrização de cada ambiente será detalhada de modo a preservar o uso do mesmo artefato. A disponibilização de imagens no GHCR continua independente do acionamento manual da publicação.
 
+## Distribuição E2E aprovada
+
+A suíte será implementada com Playwright Test + TypeScript no repositório de E2E.
+
+| Etapa | Suíte | Objetivo |
+| --- | --- | --- |
+| Integração em develop | Smoke em ambiente temporário | Validar as jornadas essenciais da combinação selecionada |
+| Homologação | Regressão completa das jornadas aprovadas | Qualificar a combinação de imagens para produção |
+| Produção, após deploy | Smoke não destrutivo | Verificar disponibilidade e navegação sem alterar dados reais |
+
+Uma falha na regressão de homologação bloqueia a promoção para produção. A evidência da aprovação deve corresponder à combinação exata das imagens selecionadas. Disparar a suíte sem aguardar seu resultado não libera a promoção.
+
+O smoke de produção terá seleção própria de verificações não destrutivas, distinta dos cenários de integração que criam ou alteram dados sintéticos. O tratamento de falhas depois da implantação, incluindo a estratégia de recuperação, ainda será detalhado.
+
 ## Verificações obrigatórias de frontend e backend
 
 | Verificação | Critério de aprovação |
@@ -107,13 +123,12 @@ Essa reprovação impede publicar a versão conforme a política de gates. Ferra
 ## Componentes propostos
 
 - Nginx como gateway e prefixo `/api/v1` na API.
-- Playwright Test + TypeScript para E2E.
 - Docker Compose para os ambientes locais e temporários.
 - Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
 - Formato do registro de implantação no infra para referenciar imagens, configurações e evidências da versão selecionada; a responsabilidade do infra por provisionamento/operação e deploy já está aprovada.
 - Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
 
-Os nomes dos workflows, as permissões, o detalhamento dos eventos e os checks de infraestrutura e E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend e limites de cobertura já foram escolhidos.
+Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
 
 ## Fluxo proposto
 
@@ -129,7 +144,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 
 ## Pontos a fechar
 
-- Checks dos repositórios de infraestrutura e E2E e distribuição dos testes entre integração e E2E; os checks de frontend/backend já estão aprovados.
+- Checks de infraestrutura e validações do código do repositório E2E; ferramenta e distribuição E2E por etapa e checks de frontend/backend já estão aprovados.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Matriz de navegadores, paralelismo, retries, testes instáveis e retenção.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.

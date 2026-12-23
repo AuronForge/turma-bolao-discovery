@@ -2,11 +2,11 @@
 
 Versão de trabalho: 0.1. Derivada de [jornadas-mvp.md](jornadas-mvp.md).
 
-Esta é uma matriz candidata para revisão. Os testes e workflows ainda não foram implementados ou executados. A distribuição entre smoke, regressão e pós-deploy é proposta de QA, não gate já aprovado.
+Esta é uma matriz candidata para revisão. Os testes e workflows ainda não foram implementados ou executados. A ferramenta e as etapas de execução estão aprovadas: Playwright Test + TypeScript, smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção. A seleção individual dos casos por suíte e os detalhes de execução continuam em refinamento.
 
 ## Ambiente e dados propostos
 
-- Playwright Test + TypeScript no repositório turma-bolao-e2e.
+- Ferramenta aprovada: Playwright Test + TypeScript no repositório turma-bolao-e2e.
 - Frontend, gateway, backend e MariaDB em ambiente isolado, com versões identificadas.
 - Acesso do navegador à API pelo gateway, usando o contrato versionado.
 - Dados sintéticos, organizadores independentes e participantes com e-mails de teste.
@@ -110,16 +110,18 @@ A pendência P04 foi resolvida: E2E-041 cobre parcelas arredondadas para baixo e
 
 A pendência P05 foi resolvida: E2E-054 a E2E-057 cobrem ausência de participantes confirmados, Sem premiação, valor positivo quando há jogos válidos premiados e rejeição de valores negativos ou inválidos.
 
-## Uso proposto no CI/CD
+## Uso aprovado no CI/CD
 
-| Etapa | Execução candidata |
+| Etapa | Execução aprovada |
 | --- | --- |
 | Integração em develop | Smoke em ambiente temporário com as versões exatas dos componentes |
-| Preparação de release | Regressão, incluindo cenários negativos e as três modalidades |
-| Após implantação | Disponibilidade e navegação não destrutivas; entrada externa pelo Tunnel e verificação interna quando aplicável |
+| Homologação | Regressão completa das jornadas aprovadas, incluindo cenários negativos e as três modalidades |
+| Produção, após deploy | Smoke de disponibilidade e navegação não destrutivas; entrada externa pelo Tunnel e verificação interna quando aplicável |
+
+A regressão de homologação reprovada bloqueia a promoção para produção. O smoke de produção terá conjunto próprio de verificações não destrutivas; as marcações S da matriz são candidatas ao smoke em ambiente isolado e não autorizam criação ou alteração de dados reais em produção.
 
 No CI isolado, o gateway é testado na rede temporária. A entrada real pelo Cloudflare Tunnel será verificada depois da implantação no ambiente correspondente.
 
 Retries não devem transformar falhas intermitentes em aprovação silenciosa: a política de tratamento de testes instáveis precisa ser definida antes dos gates. Os casos longos e de concorrência podem ser distribuídos entre integração de backend e E2E, mantendo rastreabilidade nesta matriz.
 
-A promoção deverá aguardar o resultado da suíte; o simples disparo de uma execução não comprova sua aprovação. Ferramentas, triggers, proteções de branch, aprovações, retenção e budgets ainda serão fechados no planejamento de CI/CD.
+A promoção deverá aguardar o resultado da suíte; o simples disparo de uma execução não comprova sua aprovação. Detalhes dos eventos, proteções de branch, aprovações, retenção e budgets ainda serão fechados no planejamento de CI/CD.
