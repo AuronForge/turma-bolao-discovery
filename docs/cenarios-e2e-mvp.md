@@ -29,7 +29,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-004 | J02 | Link de recuperação expirado ou já usado não permite redefinir a senha | R |
 | E2E-005 | J02 | Sair encerra o acesso autenticado à gestão | R |
 | E2E-006 | J03/J04 | Organizador configura modalidade, concurso manual, datas, preço, rateio, limite e Pix; abre e compartilha o bolão | S |
-| E2E-007 | J03/J04 | Após abrir, preço, rateio, limite por envio, apelido, chave Pix, favorecido e prazo de pagamento ficam fixos | R |
+| E2E-007 | J03/J04 | Após abrir, modalidade, número do concurso, preço, rateio, limite por envio, apelido, chave Pix, favorecido e prazo de pagamento ficam fixos | R |
 | E2E-008 | J03 | Descrição e instruções podem ser alteradas após a abertura; o histórico registra a edição | R |
 | E2E-009 | J05 | Envio válido para cada modalidade cria comprovante pendente com a quantidade simples de dezenas correta | S |
 | E2E-010 | J05 | Quantidade incorreta de dezenas, repetição dentro do jogo ou número fora da modalidade bloqueiam o envio | R |
@@ -90,7 +90,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 
 | Pendência | Casos a fechar |
 | --- | --- |
-| P01 | Editar modalidade/concurso, data do sorteio e contato após abertura; validar ordenação dos prazos |
+| P01 | Editar data do sorteio e contato após abertura; validar ordenação dos prazos |
 | P03 | Resolver divergência cadastral e concluir confirmação com rastreabilidade |
 | P04 | Empate de sobras fracionárias e identificação de quem recebe cada centavo residual |
 | P05 | Finalizar/apurar sem participantes válidos, sem jogos premiados ou com valor total inconsistente |
