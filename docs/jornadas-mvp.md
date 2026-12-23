@@ -105,7 +105,9 @@ O comprovante contém identificador, dados do participante, modalidade, concurso
 - O agrupamento de participantes usa o e-mail dentro de cada bolão.
 - E-mail e telefone têm validação de formato; o e-mail do participante não exige confirmação.
 - Um novo envio com o mesmo e-mail e nome ou WhatsApp divergentes é aceito e sinalizado ao organizador.
-- Cada comprovante preserva os dados daquele envio. A divergência deve ser conferida antes da confirmação; o procedimento de resolução será detalhado.
+- Cada comprovante preserva os dados daquele envio.
+- Quando houver divergência sinalizada, o organizador deve registrar a conferência manual e uma observação antes de confirmar o pagamento do comprovante.
+- A conferência fica no histórico, com identificação do organizador, data/hora e observação. Ela não altera os dados originais dos comprovantes nem o agrupamento por e-mail.
 - A página pública não apresenta os dados de envios anteriores.
 
 **Combinações repetidas:**
@@ -206,7 +208,6 @@ Correções do resultado ficam no histórico e geram nova apuração. Alteraçõ
 
 | ID | Ponto a fechar |
 | --- | --- |
-| P03 | Procedimento para resolver divergências de nome/WhatsApp no mesmo e-mail antes de confirmar |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
 
@@ -218,6 +219,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 | --- | --- |
 | P01 | Modalidade, número do concurso e prazo de pagamento fixos; sorteio e WhatsApp atualizáveis com histórico e aviso; envios prorrogáveis apenas enquanto abertos; sequência obrigatória de envios <= pagamento < sorteio |
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
+| P03 | Divergência conferida manualmente com observação e histórico antes da confirmação do pagamento; dados originais e agrupamento por e-mail preservados |
 
 ## Refinamento técnico posterior
 

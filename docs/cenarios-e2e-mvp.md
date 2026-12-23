@@ -74,6 +74,8 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-049 | J03/J04/J05 | Organizador atualiza seu WhatsApp após a abertura; a alteração fica no histórico, há aviso na página e os links de contato públicos passam a usar o número atualizado | R |
 | E2E-050 | J03/J04 | Abertura aceita prazo de envios menor ou igual ao de pagamento e pagamento anterior ao sorteio; bloqueia envios após pagamento e pagamento no mesmo instante ou depois do sorteio | R |
 | E2E-051 | J03/J08 | Prorrogação dos envios ou correção da data/hora do sorteio que viole envios <= pagamento < sorteio é recusada, preservando a configuração anterior e sem ajustar outros prazos automaticamente | R |
+| E2E-052 | J05/J06 | Comprovante com divergência sinalizada não permite confirmar pagamento sem conferência manual registrada e observação preenchida | R |
+| E2E-053 | J05/J06 | Organizador registra a conferência e a observação e pode confirmar o pagamento integral; histórico identifica ação, responsável e data/hora, mantendo dados originais e agrupamento por e-mail | R |
 
 ## Verificações técnicas propostas
 
@@ -94,7 +96,6 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 
 | Pendência | Casos a fechar |
 | --- | --- |
-| P03 | Resolver divergência cadastral e concluir confirmação com rastreabilidade |
 | P04 | Empate de sobras fracionárias e identificação de quem recebe cada centavo residual |
 | P05 | Finalizar/apurar sem participantes válidos, sem jogos premiados ou com valor total inconsistente |
 
@@ -103,6 +104,8 @@ Os resultados esperados desses casos só serão fixados após a decisão de prod
 A pendência P01 foi resolvida: as regras de edição estão registradas em J03 e a sequência configurada envios <= pagamento < sorteio é coberta por E2E-050 e E2E-051.
 
 A pendência P02 foi resolvida: aceitar ou recusar o pagamento fora do prazo é decisão do organizador, coberta por E2E-044 e E2E-045. Mantém-se a exigência de reabertura explícita para alterações da composição após a finalização, conforme E2E-037.
+
+A pendência P03 foi resolvida: E2E-052 e E2E-053 cobrem a conferência manual da divergência com observação e preservação dos dados originais, antes da confirmação do pagamento.
 
 ## Uso proposto no CI/CD
 

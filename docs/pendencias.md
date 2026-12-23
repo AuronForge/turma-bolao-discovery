@@ -4,7 +4,6 @@ Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
 | ID | Decisão em aberto |
 | --- | --- |
-| P03 | Procedimento para resolver divergências de nome ou WhatsApp no mesmo e-mail antes da confirmação |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Apuração com zero participantes válidos, ausência de jogos premiados ou valores inconsistentes |
 
@@ -25,6 +24,12 @@ Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 Aceitar ou recusar pagamento realizado fora do prazo é decisão do organizador. A ação fica no histórico e respeita a composição congelada: alterações após a finalização seguem a reabertura explícita da conferência.
 
 O atraso não altera automaticamente o prazo configurado e não reabre o recebimento de participações.
+
+## P03 — Resolvida
+
+Quando um mesmo e-mail apresentar divergência de nome ou WhatsApp, o envio continua aceito e sinalizado. Antes de confirmar o pagamento, o organizador registra que conferiu a divergência e preenche uma observação obrigatória.
+
+A ação fica no histórico com responsável e data/hora. Os dados originais de cada comprovante e o agrupamento pelo e-mail no bolão são preservados. Registrar a conferência permite seguir com a confirmação; não confirma o pagamento automaticamente.
 
 ## Refinamento técnico
 
