@@ -7,8 +7,8 @@ Esta é uma matriz candidata para revisão. Os testes e workflows ainda não for
 ## Ambiente e dados propostos
 
 - Ferramenta aprovada: Playwright Test + TypeScript no repositório turma-bolao-e2e.
-- Frontend, gateway, backend e MariaDB em ambiente isolado, com versões identificadas.
-- Acesso do navegador à API pelo gateway, usando o contrato versionado.
+- Docker Compose aprovado para definir serviços, redes e volumes dos ambientes locais e temporários. A configuração específica do ambiente isolado de teste, com frontend, gateway, backend e MariaDB e versões identificadas, será detalhada.
+- Nginx aprovado como gateway; acesso do frontend à API pelo gateway, com prefixo versionado `/api/v1`.
 - Dados sintéticos, organizadores independentes e participantes com e-mails de teste.
 - Serviço de e-mail de teste para ativação e recuperação; nenhuma mensagem real para participantes.
 - Cenários parametrizados para Mega-Sena, Lotofácil e Quina.
@@ -92,7 +92,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-003 | Envios concorrentes não ultrapassam as regras de combinação repetida, nem duplicam uma requisição idempotente |
 | TEC-004 | Finalização concorrente com confirmação/cancelamento mantém uma composição consistente e identificável |
 | TEC-005 | Falha na geração/entrega da imagem preserva o identificador já gravado para recuperação sem novo envio indevido |
-| TEC-006 | Gateway roteia frontend e API versionada e mantém aplicação/banco sem publicação direta de portas externas |
+| TEC-006 | Nginx roteia frontend e API em `/api/v1` e mantém aplicação/banco sem publicação direta de portas externas |
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
 | TEC-008 | Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido |
 

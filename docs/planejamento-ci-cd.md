@@ -11,8 +11,9 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Banco | MariaDB |
 | Primeira hospedagem | Servidor local |
 | Entrada externa | Cloudflare Tunnel |
-| Proteção da entrada da API | Gateway |
-| Contrato HTTP | API versionada |
+| Proteção da entrada da API | Nginx como gateway |
+| Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
+| Definição dos ambientes | Docker Compose para serviços, redes e volumes dos ambientes locais e temporários |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
 | Validações em PRs | Automáticas |
 | Orquestrador | GitHub Actions |
@@ -162,10 +163,15 @@ Cada métrica será avaliada separadamente em cada repositório. O limite é inc
 
 Essa reprovação impede publicar a versão conforme a política de gates. Ferramenta de medição, escopo de arquivos e eventuais exclusões justificadas ainda serão definidos. A meta de cobertura de código se aplica ao frontend e ao backend; a matriz E2E é acompanhada por jornadas e critérios de aceite.
 
-## Componentes propostos
+## Base de infraestrutura aprovada
 
-- Nginx como gateway e prefixo `/api/v1` na API.
-- Docker Compose para os ambientes locais e temporários.
+- Docker Compose definirá os serviços, redes e volumes dos ambientes locais e temporários.
+- Nginx será o gateway, encaminhando ao backend as chamadas da API.
+- O contrato público da API terá o prefixo `/api/v1`; o frontend acessará a API através do gateway.
+
+A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a configuração do gateway pertencem ao repositório de infraestrutura, conforme a responsabilidade já aprovada. Configurações específicas de cada ambiente e regras detalhadas do gateway serão refinadas antes da implementação.
+
+## Componentes e detalhes propostos
 - Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
 - Formato do registro de implantação no infra para referenciar imagens, configurações e evidências da versão selecionada; a responsabilidade do infra por provisionamento/operação e deploy já está aprovada.
 - Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
