@@ -15,6 +15,7 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Armazenamento dos backups no MVP | Somente no próprio servidor, opção C de armazenamento |
 | Frequência dos backups no MVP | Backup automático diário e cópia adicional antes de migrações que alterem o banco |
 | Retenção dos backups no MVP | 7 dias |
+| Testes de recuperação | Antes da primeira publicação em produção, mensalmente em ambiente isolado e após mudanças no processo de backup ou restauração |
 | Estudos de custos de armazenamento externo | Próxima versão, conforme EVOL-005 |
 | Primeira hospedagem | Servidor local |
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
@@ -248,9 +249,23 @@ O estudo de custos de armazenamento externo ficará para a próxima versão, reg
 
 A retenção de 7 dias se aplica às cópias diárias e às adicionais antes de migrações. O horário, a ferramenta, os caminhos e a implementação da expiração serão definidos posteriormente.
 
-O agendamento de uma cópia não comprova que ela pode ser restaurada nem que a meta de recuperação foi atendida. Os testes deverão validar o procedimento de recuperação e o ponto recuperável. A frequência desses testes, a detecção e o tratamento de falhas de backup e os procedimentos para cumprir o RTO aprovado continuam em refinamento.
+O agendamento de uma cópia não comprova que ela pode ser restaurada nem que a meta de recuperação foi atendida. Os testes deverão validar o procedimento de recuperação e o ponto recuperável. A frequência dos testes está aprovada na seção seguinte. A detecção e o tratamento de falhas de backup e os procedimentos para cumprir o RTO aprovado continuam em refinamento.
 
 Essa política de 7 dias se refere aos backups do banco. A retenção das evidências de CI/CD é tratada separadamente no planejamento correspondente. Esta decisão registra a rotina; não configura ou executa backups nem restaurações.
+
+## Frequência dos testes de recuperação aprovada
+
+| Quando executar | Decisão aprovada |
+| --- | --- |
+| Antes da primeira publicação em produção | Validar a recuperação antes do início da operação |
+| Uma vez por mês | Executar teste de recuperação em ambiente isolado |
+| Após mudanças no processo de backup ou restauração | Revalidar o processo alterado |
+
+O teste deve confirmar que a cópia pode ser restaurada, verificar os dados recuperados e medir o tempo necessário para restabelecer o serviço. Os resultados devem permitir avaliar as metas de RPO e RTO já aprovadas.
+
+O ambiente de teste deve permanecer isolado da operação de produção, preservando a separação de bancos, volumes e dados definida para os ambientes. Homologação permanece restrita a dados sintéticos. O procedimento, a seleção das cópias e dos dados de teste, a agenda mensal, as ferramentas e os responsáveis ainda serão detalhados.
+
+Esta decisão registra a frequência e o objetivo das verificações; não representa testes executados nem comprova que as metas foram atendidas.
 
 ## Verificações obrigatórias de frontend e backend
 
@@ -312,7 +327,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
-- Procedimentos de migração, horário e ferramenta das cópias, caminhos e volumes no servidor, implementação da expiração, validação e tratamento de falhas dos backups, procedimentos de restabelecimento do serviço e critérios de compatibilidade entre versões. Aprovados para o MVP: RPO de até 24 horas, RTO de até 24 horas após a identificação do incidente, armazenamento somente no servidor, backup automático diário, cópia adicional antes de migrações que alterem o banco, retenção de 7 dias e validação da recuperação por testes. Evolução do RPO para até 15 minutos em EVOL-004 e estudo de custos de armazenamento externo na próxima versão em EVOL-005. Recuperação manual após falha no smoke de produção aprovada.
+- Procedimentos de migração, horário e ferramenta das cópias, caminhos e volumes no servidor, implementação da expiração, validação e tratamento de falhas dos backups, procedimentos de restabelecimento do serviço e critérios de compatibilidade entre versões. Aprovados para o MVP: RPO de até 24 horas, RTO de até 24 horas após a identificação do incidente, armazenamento somente no servidor, backup automático diário, cópia adicional antes de migrações que alterem o banco, retenção de 7 dias e validação da recuperação por testes antes da primeira publicação em produção, mensalmente em ambiente isolado e após mudanças no processo de backup ou restauração. Evolução do RPO para até 15 minutos em EVOL-004 e estudo de custos de armazenamento externo na próxima versão em EVOL-005. Recuperação manual após falha no smoke de produção aprovada.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.
