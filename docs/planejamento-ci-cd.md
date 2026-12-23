@@ -15,6 +15,9 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Contrato HTTP | API versionada |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
 | Validações em PRs | Automáticas |
+| Orquestrador | GitHub Actions |
+| Execução de CI | Runners hospedados pelo GitHub |
+| Execução da publicação | Runner local dedicado à publicação |
 | Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
@@ -27,7 +30,18 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 - Uma falha nas verificações impede publicar em qualquer um desses ambientes. O acionamento manual não dispensa os gates.
 - O merge ou a preparação de uma versão candidata não publicam a aplicação automaticamente.
 
-O acionamento manual inicia a automação da publicação. As etapas de preparação, implantação e verificação serão executadas pelo pipeline, segundo a implementação que for aprovada. A forma concreta de acionamento será definida com a ferramenta de orquestração.
+O acionamento manual inicia a automação da publicação. As etapas de preparação, implantação e verificação serão executadas pelo pipeline, segundo a implementação que for aprovada. O acionamento ocorrerá em um workflow manual do GitHub Actions; nomes, entradas e permissões serão detalhados.
+
+## Orquestração e execução aprovadas
+
+| Trabalho | Executor |
+| --- | --- |
+| Lint, checagem de tipos, testes unitários e de integração, cobertura e build | Runners hospedados pelo GitHub |
+| Publicação manual em homologação e produção, após os gates | Runner local dedicado à publicação |
+
+O GitHub Actions orquestra os dois grupos. O runner local será destinado aos jobs de publicação das versões validadas; jobs de pull request e builds de aplicação executarão nos runners hospedados pelo GitHub.
+
+Sistema operacional, registro, labels, permissões, acesso ao servidor e configuração do runner local ainda serão detalhados. Essa escolha não instala ou registra um runner nesta etapa.
 
 ## Verificações obrigatórias de frontend e backend
 
@@ -57,12 +71,10 @@ Essa reprovação impede publicar a versão conforme a política de gates. Ferra
 ## Componentes propostos
 
 - Nginx como gateway e prefixo `/api/v1` na API.
-- GitHub Actions para orquestração.
 - Playwright Test + TypeScript para E2E.
 - Docker Compose para os ambientes locais e temporários.
 - Build de imagens identificadas por commit e promoção dos mesmos artefatos homologados.
 - Manifesto de entrega no repositório de infraestrutura para vincular versões de frontend, backend, configuração e suíte E2E.
-- Runner dedicado à publicação local, separado dos jobs de pull request.
 - Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
 
 Os nomes dos workflows, as permissões, o detalhamento dos eventos e os checks de infraestrutura e E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend e limites de cobertura já foram escolhidos.
@@ -87,6 +99,6 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 - Registry, credenciais, acesso entre repositórios e permissões de publicação.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
 - Migrações, backup, recuperação e compatibilidade entre versões.
-- Detalhamento da implantação no servidor e futura migração de hospedagem.
+- Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.
