@@ -6,6 +6,7 @@ Esta é uma matriz candidata para revisão. Os testes e workflows ainda não for
 
 ## Ambiente e dados propostos
 
+- Desenvolvimento aprovado somente na máquina de cada desenvolvedor, com dados próprios; o ambiente temporário de integração no GitHub é distinto e descartado ao final. Não haverá desenvolvimento compartilhado publicado no servidor.
 - Ferramenta aprovada: Playwright Test + TypeScript no repositório turma-bolao-e2e.
 - Docker Compose aprovado para definir serviços, redes e volumes dos ambientes locais e temporários. A configuração específica do ambiente isolado de teste, com frontend, gateway, backend e MariaDB e versões identificadas, será detalhada.
 - Nginx aprovado como gateway; acesso do frontend à API pelo gateway, com prefixo versionado `/api/v1`.

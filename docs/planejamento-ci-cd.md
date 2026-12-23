@@ -10,6 +10,7 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Backend | Node.js + Fastify |
 | Banco | MariaDB |
 | Primeira hospedagem | Servidor local |
+| Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
 | Entrada externa | Cloudflare Tunnel |
 | Proteção da entrada da API | Nginx como gateway |
 | Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
@@ -35,6 +36,16 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
 | Cobertura de frontend e backend | Mínimo de 85% em linhas, instruções, funções e ramificações, avaliadas separadamente |
+
+## Desenvolvimento local aprovado
+
+O desenvolvimento acontecerá somente na máquina de cada desenvolvedor. Não haverá ambiente de desenvolvimento compartilhado publicado no servidor.
+
+O ambiente local terá banco, configurações e dados de teste próprios. A infraestrutura necessária ao trabalho local será definida no repositório de infraestrutura com Docker Compose, conforme a escolha já aprovada; os comandos de execução e recarga das aplicações ainda serão detalhados.
+
+O ambiente temporário do CI é distinto do desenvolvimento local: executa nos runners do GitHub para validar a integração e é descartado ao final. A branch `develop` integra o código e não implica criar um ambiente de desenvolvimento hospedado.
+
+A proposta de homologação e produção no mesmo servidor, com serviços e dados separados, endereços distintos e acesso restrito à homologação, ainda aguarda confirmação. A escolha do desenvolvimento somente local não aprova automaticamente essa organização.
 
 ## Política de acionamento aprovada
 
