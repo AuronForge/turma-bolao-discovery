@@ -7,7 +7,7 @@ Esta é uma matriz candidata para revisão. Os testes e workflows ainda não for
 ## Ambiente e dados propostos
 
 - Desenvolvimento aprovado somente na máquina de cada desenvolvedor, com dados próprios; o ambiente temporário de integração no GitHub é distinto e descartado ao final. Não haverá desenvolvimento compartilhado publicado no servidor.
-- Homologação e produção aprovadas inicialmente no mesmo servidor, com serviços, redes, bancos MariaDB, volumes e credenciais separados e endereços distintos. Homologação terá acesso restrito e somente dados sintéticos. Testes e limpeza desse ambiente não atuarão no banco de produção; promover imagens não copia os dados de homologação.
+- Homologação e produção aprovadas inicialmente no mesmo servidor, com serviços, redes, bancos MariaDB, volumes e credenciais separados e endereços distintos. Homologação terá acesso restrito via Cloudflare Access para pessoas autorizadas e credencial técnica específica para os testes automatizados, usando somente dados sintéticos. Testes e limpeza desse ambiente não atuarão no banco de produção; promover imagens não copia os dados de homologação.
 - Ferramenta aprovada: Playwright Test + TypeScript no repositório turma-bolao-e2e.
 - Docker Compose aprovado para definir serviços, redes e volumes dos ambientes locais e temporários. A configuração específica do ambiente isolado de teste, com frontend, gateway, backend e MariaDB e versões identificadas, será detalhada.
 - Nginx aprovado como gateway; acesso do frontend à API pelo gateway, com prefixo versionado `/api/v1`.
@@ -123,6 +123,8 @@ A pendência P05 foi resolvida: E2E-054 a E2E-057 cobrem ausência de participan
 A regressão de homologação reprovada bloqueia a promoção para produção. O smoke de produção terá conjunto próprio de verificações não destrutivas; as marcações S da matriz são candidatas ao smoke em ambiente isolado e não autorizam criação ou alteração de dados reais em produção.
 
 Se o smoke após deploy em produção falhar, a implantação será marcada como reprovada e suas evidências serão preservadas. O retorno à última versão estável será acionado manualmente, após verificar a compatibilidade com o estado do banco e as migrações executadas. Uma eventual restauração do banco será uma decisão separada, considerando os dados registrados após o deploy. Os procedimentos operacionais serão detalhados no planejamento de CI/CD.
+
+A credencial técnica do Cloudflare Access permite aos testes alcançar a homologação; ela não substitui as contas de teste nem os cenários de autenticação e autorização da aplicação. A configuração e a gestão dessa credencial serão detalhadas na implementação.
 
 No CI isolado, o gateway é testado na rede temporária. A entrada real pelo Cloudflare Tunnel será verificada depois da implantação no ambiente correspondente.
 

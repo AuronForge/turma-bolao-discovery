@@ -12,7 +12,7 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Primeira hospedagem | Servidor local |
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
 | Homologação e produção iniciais | Mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos |
-| Acesso e dados de homologação | Acesso restrito e somente dados sintéticos |
+| Acesso e dados de homologação | Cloudflare Access para pessoas autorizadas e credencial técnica específica para testes automatizados; somente dados sintéticos |
 | Entrada externa | Cloudflare Tunnel |
 | Proteção da entrada da API | Nginx como gateway |
 | Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
@@ -56,11 +56,19 @@ O ambiente temporário do CI é distinto do desenvolvimento local: executa nos r
 | Homologação | Servidor local inicial | Regressão da versão candidata, com somente dados sintéticos e acesso restrito |
 | Produção | Mesmo servidor local inicial | Uso público da plataforma e dados reais |
 
-Homologação e produção serão instalações separadas, com projetos Compose, serviços, redes, bancos MariaDB, volumes e credenciais próprios. Cada ambiente terá seu endereço e seu gateway Nginx; a entrada externa permanece pelo Cloudflare Tunnel. O acesso à homologação será limitado às pessoas e execuções autorizadas; o mecanismo de controle ainda será detalhado.
+Homologação e produção serão instalações separadas, com projetos Compose, serviços, redes, bancos MariaDB, volumes e credenciais próprios. Cada ambiente terá seu endereço e seu gateway Nginx; a entrada externa permanece pelo Cloudflare Tunnel. O acesso à homologação será controlado pelo Cloudflare Access, permitindo pessoas autorizadas e testes automatizados com credencial técnica específica.
 
 O backend de cada ambiente utilizará somente seu banco correspondente. Os testes e a limpeza de homologação atuarão somente nesse ambiente. A promoção leva para produção as imagens aprovadas, sem copiar o banco ou os dados fictícios de homologação.
 
 Os dois ambientes compartilham CPU, memória, disco e disponibilidade do servidor. Limites de recursos, endereços e parâmetros de provisionamento serão detalhados, preservando a possibilidade de hospedá-los em máquinas diferentes no futuro.
+
+## Controle de acesso à homologação aprovado
+
+O Cloudflare Access protegerá a entrada de homologação, com autorização para pessoas e uma credencial técnica específica para os testes automatizados.
+
+A autorização para alcançar o ambiente é distinta da autenticação da aplicação: os testes continuam exercitando os fluxos de cadastro, ativação, login e permissões definidos para o MVP.
+
+A lista de pessoas autorizadas, o método de autenticação humana, as políticas de acesso, o armazenamento e a rotação da credencial técnica serão detalhados na implementação. Esta decisão não cria contas, políticas ou credenciais nesta etapa.
 
 ## Política de acionamento aprovada
 
@@ -200,7 +208,7 @@ A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a co
 ## Componentes e detalhes propostos
 - Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
 - Formato do registro de implantação no infra para referenciar imagens, configurações e evidências da versão selecionada; a responsabilidade do infra por provisionamento/operação e deploy já está aprovada.
-- Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e mecanismo de acesso restrito à homologação ainda serão definidos.
+- Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e configuração das políticas do Cloudflare Access ainda serão definidos.
 
 Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
 
