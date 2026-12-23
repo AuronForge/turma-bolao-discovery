@@ -11,6 +11,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Banco | MariaDB |
 | Primeira hospedagem | Servidor local |
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
+| Homologação e produção iniciais | Mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos |
+| Acesso e dados de homologação | Acesso restrito e somente dados sintéticos |
 | Entrada externa | Cloudflare Tunnel |
 | Proteção da entrada da API | Nginx como gateway |
 | Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
@@ -45,7 +47,20 @@ O ambiente local terá banco, configurações e dados de teste próprios. A infr
 
 O ambiente temporário do CI é distinto do desenvolvimento local: executa nos runners do GitHub para validar a integração e é descartado ao final. A branch `develop` integra o código e não implica criar um ambiente de desenvolvimento hospedado.
 
-A proposta de homologação e produção no mesmo servidor, com serviços e dados separados, endereços distintos e acesso restrito à homologação, ainda aguarda confirmação. A escolha do desenvolvimento somente local não aprova automaticamente essa organização.
+## Organização dos ambientes aprovada
+
+| Ambiente | Local de execução | Finalidade e dados |
+| --- | --- | --- |
+| Desenvolvimento | Máquina de cada desenvolvedor | Programação e depuração, com banco, configurações e dados de teste próprios |
+| Integração temporária | Runners do GitHub | Smoke de integração em ambiente descartado ao final |
+| Homologação | Servidor local inicial | Regressão da versão candidata, com somente dados sintéticos e acesso restrito |
+| Produção | Mesmo servidor local inicial | Uso público da plataforma e dados reais |
+
+Homologação e produção serão instalações separadas, com projetos Compose, serviços, redes, bancos MariaDB, volumes e credenciais próprios. Cada ambiente terá seu endereço e seu gateway Nginx; a entrada externa permanece pelo Cloudflare Tunnel. O acesso à homologação será limitado às pessoas e execuções autorizadas; o mecanismo de controle ainda será detalhado.
+
+O backend de cada ambiente utilizará somente seu banco correspondente. Os testes e a limpeza de homologação atuarão somente nesse ambiente. A promoção leva para produção as imagens aprovadas, sem copiar o banco ou os dados fictícios de homologação.
+
+Os dois ambientes compartilham CPU, memória, disco e disponibilidade do servidor. Limites de recursos, endereços e parâmetros de provisionamento serão detalhados, preservando a possibilidade de hospedá-los em máquinas diferentes no futuro.
 
 ## Política de acionamento aprovada
 
@@ -185,7 +200,7 @@ A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a co
 ## Componentes e detalhes propostos
 - Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
 - Formato do registro de implantação no infra para referenciar imagens, configurações e evidências da versão selecionada; a responsabilidade do infra por provisionamento/operação e deploy já está aprovada.
-- Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
+- Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e mecanismo de acesso restrito à homologação ainda serão definidos.
 
 Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
 
