@@ -1,6 +1,6 @@
 # Planejamento de CI/CD
 
-Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias de frontend/backend e a cobertura mínima estão aprovados; os workflows ainda não foram criados.
+Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias dos quatro repositórios de implementação e a cobertura mínima de frontend/backend estão aprovados; os workflows ainda não foram criados.
 
 ## Contexto confirmado
 
@@ -48,6 +48,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Cobertura móvel E2E | Emulação de celular nas jornadas dos participantes em homologação |
 | Execução E2E por etapa | Smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção |
 | Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
+| Checks de infraestrutura | Validação de Docker Compose, Nginx, workflows, scripts e estrutura dos manifestos de entrega, obrigatória nos PRs |
+| Checks de E2E | Lint, tipos, configuração do Playwright e smoke em ambiente temporário com dados sintéticos, obrigatórios nos PRs |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
 | Cobertura de frontend e backend | Mínimo de 85% em linhas, instruções, funções e ramificações, avaliadas separadamente |
@@ -85,7 +87,7 @@ A lista de pessoas autorizadas, o método de autenticação humana, as política
 
 ## Política de acionamento aprovada
 
-- PRs executam as verificações de integração contínua automaticamente. Os checks de frontend e backend e o limite de cobertura estão aprovados abaixo; os demais repositórios seguem em refinamento.
+- PRs executam as verificações de integração contínua automaticamente. Os checks de frontend, backend, infraestrutura e E2E estão aprovados nas seções correspondentes; ferramentas e comandos específicos ainda serão detalhados. O limite de cobertura de código aprovado aplica-se ao frontend e ao backend.
 - Homologação e produção exigem acionamento manual explícito para a versão selecionada.
 - Uma falha nas verificações impede publicar em qualquer um desses ambientes. O acionamento manual não dispensa os gates.
 - O merge ou a preparação de uma versão candidata não publicam a aplicação automaticamente.
@@ -119,6 +121,7 @@ Métodos de merge, proteções, permissões e nomes dos checks serão detalhados
 | Trabalho | Executor |
 | --- | --- |
 | Lint, checagem de tipos, testes unitários e de integração, cobertura e build | Runners hospedados pelo GitHub |
+| Validações de infraestrutura e checks dos PRs de E2E, incluindo smoke temporário | Runners hospedados pelo GitHub |
 | Publicação manual em homologação e produção, após os gates | Runner local dedicado à publicação |
 
 O GitHub Actions orquestra os dois grupos. O runner local será destinado aos jobs de publicação das versões validadas; jobs de pull request e builds de aplicação executarão nos runners hospedados pelo GitHub.
@@ -188,6 +191,7 @@ A suíte será implementada com Playwright Test + TypeScript no repositório de 
 
 | Etapa | Suíte | Objetivo |
 | --- | --- | --- |
+| PRs do repositório E2E | Smoke em ambiente temporário com dados sintéticos | Validar a alteração da suíte como verificação obrigatória do PR |
 | Integração em develop | Smoke em ambiente temporário | Validar as jornadas essenciais da combinação selecionada |
 | Homologação | Regressão completa das jornadas aprovadas | Qualificar a combinação de imagens para produção |
 | Produção, após deploy | Smoke não destrutivo | Verificar disponibilidade e navegação sem alterar dados reais |
@@ -318,6 +322,19 @@ O envio do alerta mantém o acionamento manual da recuperação conforme a polí
 
 Esses checks são obrigatórios nos PRs dos repositórios de frontend e backend. Qualquer falha aplicável reprova o CI e impede publicar a versão. A escolha das ferramentas, dos comandos e dos ambientes de execução será detalhada na implementação aprovada.
 
+## Verificações obrigatórias de infraestrutura e E2E
+
+| Repositório | Verificações aprovadas para os PRs |
+| --- | --- |
+| Infraestrutura | Validar arquivos do Docker Compose, configuração do Nginx, workflows, scripts e estrutura dos manifestos de entrega |
+| E2E | Lint, checagem de tipos, validação da configuração do Playwright e execução de smoke em ambiente temporário com dados sintéticos |
+
+As verificações são obrigatórias. Uma falha reprova o CI e impede liberar a alteração. As ferramentas, os comandos, as configurações e os nomes dos checks serão definidos na implementação.
+
+O smoke dos PRs de E2E complementa o smoke de integração em `develop`. A regressão completa permanece na homologação, e produção mantém o smoke não destrutivo após a publicação. O ambiente temporário dos PRs utiliza dados sintéticos e permanece separado dos ambientes publicados.
+
+A configuração do smoke de PR, incluindo seleção de cenários, navegador e referências das aplicações usadas no teste, será detalhada na implementação. A cobertura mínima de 85% continua sendo uma política de código de frontend e backend; nenhuma nova meta de cobertura foi definida para infraestrutura ou E2E nesta decisão.
+
 ## Cobertura mínima aprovada
 
 | Métrica | Frontend | Backend |
@@ -344,24 +361,24 @@ A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a co
 - Formatos e caminhos do manifesto versionado no infra e do registro automático de implantação; o conteúdo mínimo e a separação entre entrega planejada e resultado executado estão aprovados. Armazenamento, retenção e consulta das evidências ainda serão detalhados.
 - Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e configuração das políticas do Cloudflare Access ainda serão definidos.
 
-Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
+Os nomes dos workflows, as permissões, o detalhamento dos eventos e as ferramentas, os comandos e as configurações dos checks ainda serão fechados. Acionamento manual das publicações, verificações obrigatórias dos quatro repositórios, limites de cobertura de frontend/backend, ferramenta e distribuição E2E já foram escolhidos.
 
 ## Relação entre branches e CI/CD
 
 | Etapa | Gatilho candidato | Resultado |
 | --- | --- | --- |
-| Validação de alteração | PRs conforme o fluxo de branches aprovado | Frontend/backend: lint, tipos quando aplicável, testes unitários e integração, cobertura e build; checks de infraestrutura e E2E em refinamento |
+| Validação de alteração | PRs conforme o fluxo de branches aprovado | Verificações obrigatórias de frontend/backend, infraestrutura e E2E conforme as seções aprovadas |
 | Integração | Merge em develop | Artefatos por commit e smoke em ambiente temporário |
 | Homologação | Acionamento manual para uma versão candidata com verificações aprovadas | Combinação de versões fixada e regressão E2E |
 | Produção | Acionamento manual após incorporação à main e verificações aprovadas | Promoção dos artefatos homologados e smoke |
 | Correção urgente | `hotfix/<ID>-<descricao>` a partir de `main`, com PR para `main` | Validações e incorporação da correção também em `develop` e nas releases em andamento |
 
-O fluxo de branches e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, os métodos de merge, as proteções, as permissões e os checks de infraestrutura e E2E continuam em refinamento.
+O fluxo de branches e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, os métodos de merge, as proteções, as permissões e os comandos e configurações dos checks continuam em refinamento.
 
 ## Pontos a fechar
 
 - Formato técnico e caminhos do manifesto; armazenamento, retenção e consulta dos registros automáticos de implantação e das evidências, preservando o conteúdo mínimo aprovado.
-- Checks de infraestrutura e validações do código do repositório E2E; ferramenta e distribuição E2E por etapa e checks de frontend/backend já estão aprovados.
+- Ferramentas, comandos e configurações dos checks de infraestrutura e E2E, incluindo a seleção de cenários, o navegador e as referências das aplicações para o smoke de PR. As verificações obrigatórias dos quatro repositórios e a distribuição E2E por etapa já estão aprovadas.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
