@@ -4,7 +4,7 @@ Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
 | ID | Decisão em aberto |
 | --- | --- |
-| P01 | Alterações de contato após a abertura; ordenação das datas |
+| P01 | Ordenação entre datas e prazos configurados |
 | P03 | Procedimento para resolver divergências de nome ou WhatsApp no mesmo e-mail antes da confirmação |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Apuração com zero participantes válidos, ausência de jogos premiados ou valores inconsistentes |
@@ -16,7 +16,8 @@ Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 - A prorrogação dos envios não muda o prazo de pagamento e não permite reabrir recebimentos encerrados.
 - Modalidade e número do concurso ficam fixos após a abertura; para mudá-los, o organizador cria outro bolão.
 - A data/hora do sorteio pode ser corrigida após a abertura, mantendo modalidade e número do concurso, com histórico e aviso na página. A correção não altera automaticamente os prazos nem reabre envios encerrados.
-- Alterações de contato e a ordenação das datas permanecem abertas.
+- O WhatsApp do organizador pode ser atualizado após a abertura, com histórico e aviso na página.
+- A ordenação entre datas e prazos permanece aberta.
 
 ## P02 — Resolvida
 

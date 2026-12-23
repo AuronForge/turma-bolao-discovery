@@ -66,10 +66,11 @@ O organizador escolhe a modalidade e informa manualmente o número do concurso e
 | Prazo de pagamento | Data/hora próprias, definidas pelo organizador na configuração; fixas após a abertura |
 | Pagamento | Somente Pix no MVP |
 | Chave Pix e favorecido | Obrigatórios; fixos após a abertura |
+| WhatsApp do organizador | Pode ser atualizado após a abertura, com histórico e aviso na página |
 
 A apresentação mantém modalidade e número do concurso visíveis junto ao apelido. Descrição e instruções complementam as regras estruturadas. O contato de WhatsApp do organizador deverá estar disponível para o fluxo manual; o local de sua configuração será detalhado.
 
-O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser prorrogado enquanto o bolão estiver aberto. Modalidade e número do concurso ficam fixos após a abertura; para mudar esses campos, o organizador cria outro bolão. A data/hora do sorteio pode ser corrigida após a abertura, com histórico e aviso na página, mantendo modalidade e número do concurso. Essa correção não altera automaticamente os prazos de envio ou pagamento e não reabre envios encerrados. A política de alteração do contato do organizador ainda precisa ser fechada.
+O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser prorrogado enquanto o bolão estiver aberto. Modalidade e número do concurso ficam fixos após a abertura; para mudar esses campos, o organizador cria outro bolão. A data/hora do sorteio pode ser corrigida após a abertura, com histórico e aviso na página, mantendo modalidade e número do concurso. Essa correção não altera automaticamente os prazos de envio ou pagamento e não reabre envios encerrados. O WhatsApp do organizador pode ser atualizado após a abertura, com histórico e aviso na página.
 
 ## J04 — Abrir e compartilhar
 
@@ -201,7 +202,7 @@ Correções do resultado ficam no histórico e geram nova apuração. Alteraçõ
 
 | ID | Ponto a fechar |
 | --- | --- |
-| P01 | Alteração do contato do organizador após a abertura; validações de ordem entre as datas |
+| P01 | Validações de ordem entre as datas e prazos configurados |
 | P03 | Procedimento para resolver divergências de nome/WhatsApp no mesmo e-mail antes de confirmar |
 | P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
@@ -212,7 +213,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 | ID | Decisão |
 | --- | --- |
-| P01 (parcial) | Modalidade, número do concurso e prazo de pagamento fixos; data/hora do sorteio corrigível com histórico e aviso na página; envios com prazo prorrogável enquanto abertos, sem reabrir recebimentos encerrados |
+| P01 (parcial) | Modalidade, número do concurso e prazo de pagamento fixos; data/hora do sorteio e WhatsApp atualizáveis com histórico e aviso na página; envios com prazo prorrogável enquanto abertos, sem reabrir recebimentos encerrados |
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
 
 ## Refinamento técnico posterior

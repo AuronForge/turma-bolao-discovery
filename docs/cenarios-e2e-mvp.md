@@ -71,6 +71,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-046 | J03/J08 | Organizador prorroga o prazo de envios com o bolão aberto, antes do vencimento vigente; registra histórico, exibe aviso, mantém o prazo de pagamento e passa a usar o novo limite para aceitar envios e encerrar automaticamente | R |
 | E2E-047 | J08 | Bolão encerrado manualmente ou por vencimento não permite prorrogação que reabra envios; reabrir conferência também mantém o recebimento encerrado | R |
 | E2E-048 | J03/J04 | Organizador corrige data/hora do sorteio após a abertura; mantém modalidade e número do concurso, registra histórico, exibe aviso e preserva os prazos de envio e pagamento e o encerramento já ocorrido | R |
+| E2E-049 | J03/J04/J05 | Organizador atualiza seu WhatsApp após a abertura; a alteração fica no histórico, há aviso na página e os links de contato públicos passam a usar o número atualizado | R |
 
 ## Verificações técnicas propostas
 
@@ -91,7 +92,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 
 | Pendência | Casos a fechar |
 | --- | --- |
-| P01 | Editar contato após abertura; validar ordenação dos prazos |
+| P01 | Validar ordenação entre datas e prazos configurados |
 | P03 | Resolver divergência cadastral e concluir confirmação com rastreabilidade |
 | P04 | Empate de sobras fracionárias e identificação de quem recebe cada centavo residual |
 | P05 | Finalizar/apurar sem participantes válidos, sem jogos premiados ou com valor total inconsistente |
