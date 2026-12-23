@@ -18,6 +18,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Orquestrador | GitHub Actions |
 | Execução de CI | Runners hospedados pelo GitHub |
 | Execução da publicação | Runner local dedicado à publicação |
+| Registro de imagens | GitHub Container Registry (GHCR), com imagens privadas na AuronForge |
+| Artefatos das aplicações | Imagens Docker geradas pelo CI e baixadas pelo servidor local na versão selecionada |
 | Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
@@ -42,6 +44,14 @@ O acionamento manual inicia a automação da publicação. As etapas de prepara�
 O GitHub Actions orquestra os dois grupos. O runner local será destinado aos jobs de publicação das versões validadas; jobs de pull request e builds de aplicação executarão nos runners hospedados pelo GitHub.
 
 Sistema operacional, registro, labels, permissões, acesso ao servidor e configuração do runner local ainda serão detalhados. Essa escolha não instala ou registra um runner nesta etapa.
+
+## Registro de imagens aprovado
+
+O GitHub Container Registry (GHCR) será usado para armazenar as imagens Docker privadas da AuronForge. As imagens de frontend e backend serão geradas e publicadas pelo CI nos runners do GitHub.
+
+O servidor local baixará a versão selecionada para implantação pelo runner dedicado à publicação. A disponibilidade de uma imagem no registro não publica a aplicação automaticamente: continuam valendo o acionamento manual e os gates aprovados.
+
+Nomes dos pacotes, credenciais de publicação e download, acesso entre repositórios, retenção, identificação das versões e política de promoção ainda serão detalhados. Esta decisão registra o desenho; não cria pacotes ou credenciais nesta etapa.
 
 ## Verificações obrigatórias de frontend e backend
 
@@ -73,7 +83,7 @@ Essa reprovação impede publicar a versão conforme a política de gates. Ferra
 - Nginx como gateway e prefixo `/api/v1` na API.
 - Playwright Test + TypeScript para E2E.
 - Docker Compose para os ambientes locais e temporários.
-- Build de imagens identificadas por commit e promoção dos mesmos artefatos homologados.
+- Política de identificação das imagens por commit e de promoção dos mesmos artefatos homologados; geração das imagens e uso do GHCR já estão confirmados.
 - Manifesto de entrega no repositório de infraestrutura para vincular versões de frontend, backend, configuração e suíte E2E.
 - Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
 
@@ -96,7 +106,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 - Checks dos repositórios de infraestrutura e E2E e distribuição dos testes entre integração e E2E; os checks de frontend/backend já estão aprovados.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Matriz de navegadores, paralelismo, retries, testes instáveis e retenção.
-- Registry, credenciais, acesso entre repositórios e permissões de publicação.
+- Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes dos pacotes e retenção; o registro privado GHCR já está escolhido.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
 - Migrações, backup, recuperação e compatibilidade entre versões.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.

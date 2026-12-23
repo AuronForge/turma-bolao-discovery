@@ -242,7 +242,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 ## Contexto técnico e CI/CD
 
-**Confirmado na conversa:** React + TypeScript; Node.js + Fastify; MariaDB; hospedagem inicial no servidor local; Cloudflare Tunnel; gateway entre a entrada pública e o backend; API versionada; GitHub Actions como orquestrador, CI nos runners do GitHub e publicação manual em runner local dedicado; cobertura mínima de 85% por métrica (linhas, instruções, funções e ramificações) separadamente para frontend e backend.
+**Confirmado na conversa:** React + TypeScript; Node.js + Fastify; MariaDB; hospedagem inicial no servidor local; Cloudflare Tunnel; gateway entre a entrada pública e o backend; API versionada; GitHub Actions como orquestrador, CI nos runners do GitHub e publicação manual em runner local dedicado; imagens Docker privadas da AuronForge no GHCR, geradas pelo CI e baixadas pelo servidor local; cobertura mínima de 85% por métrica (linhas, instruções, funções e ramificações) separadamente para frontend e backend.
 
 **Proposto e ainda a detalhar:** Nginx; prefixo /api/v1; Playwright Test + TypeScript; imagens versionadas; coordenação de deploy no repositório de infraestrutura; suites smoke, regressão e pós-deploy; configuração dos runners, instrumentação e escopo da cobertura.
 
