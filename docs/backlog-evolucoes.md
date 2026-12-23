@@ -4,7 +4,7 @@ Os itens abaixo são posteriores ao MVP. A prioridade e a versão de entrega ain
 
 ## EVOL-001 — Jogos com mais dezenas
 
-Acompanhamento: [discovery #1](https://github.com/AuronForge/turma-bolao--discovery-/issues/1).
+Acompanhamento: [discovery #1](https://github.com/AuronForge/turma-bolao-discovery/issues/1).
 Origem: [backend #1](https://github.com/AuronForge/turma-bolao-backend/issues/1).
 
 ## Decisão de escopo do MVP
@@ -54,7 +54,7 @@ Refinar e aprovar as regras, os critérios de aceite e a estratégia de compatib
 
 ## EVOL-002 — Plataformas de pagamento
 
-Acompanhamento: [discovery #2](https://github.com/AuronForge/turma-bolao--discovery-/issues/2).
+Acompanhamento: [discovery #2](https://github.com/AuronForge/turma-bolao-discovery/issues/2).
 Origem: [backend #2](https://github.com/AuronForge/turma-bolao-backend/issues/2).
 
 ## Decisão para o MVP
