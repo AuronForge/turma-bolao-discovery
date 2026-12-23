@@ -26,6 +26,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Artefatos das aplicações | Imagens Docker geradas pelo CI e baixadas pelo servidor local na versão selecionada |
 | Promoção para produção | Mesmas imagens aprovadas em homologação, sem novo build |
 | Repositório de infraestrutura | Prover e operar os ambientes e executar o deploy das versões elegíveis |
+| Manifesto da entrega | Versionado no repositório de infraestrutura e submetido a revisão |
+| Registro de implantação | Gerado automaticamente para cada execução, com versões, ambiente, responsável, datas, resultados e evidências |
 | Ferramenta E2E | Playwright Test + TypeScript |
 | Repetições E2E | Até uma repetição automática por teste que falhar, para diagnóstico, preservando as evidências |
 | Testes instáveis em homologação | Bloqueiam a promoção até investigação e nova execução aprovada |
@@ -102,7 +104,32 @@ O workflow de deploy fica no repositório de infraestrutura e recebe o ambiente 
 
 O infra mantém o registro das versões e configurações implantadas como estado do ambiente. Ele aplica uma entrega elegível; builds, testes da aplicação e produção de imagens permanecem nos respectivos repositórios, e a validação da combinação permanece no E2E.
 
-O formato do registro de implantação e das referências às evidências, as entradas do workflow e o mecanismo de consulta dos resultados ainda serão detalhados.
+O manifesto versionado e o registro automático de implantação estão aprovados conforme a seção abaixo. O formato técnico, o armazenamento dos registros, as entradas do workflow e o mecanismo de consulta dos resultados ainda serão detalhados.
+
+## Manifesto da entrega e registro de implantação aprovados
+
+Cada versão candidata terá uma ficha que identifica o que se pretende publicar, complementada pelo registro automático do que ocorreu em cada implantação.
+
+| Registro | Conteúdo aprovado |
+| --- | --- |
+| Manifesto da entrega | Identificador da entrega; imagens exatas de frontend e backend, por digest; versão da configuração de infraestrutura; migrações previstas |
+| Registro automático de implantação | Entrega selecionada; ambiente; responsável pelo acionamento; datas da execução; versões efetivamente implantadas; migrações executadas; resultado da implantação e das verificações; referências aos logs e às evidências de CI e E2E |
+
+O manifesto será versionado no repositório de infraestrutura e passará por revisão por PR. O registro de implantação será produzido pela automação para cada execução, preservando a distinção entre o conteúdo planejado e o que foi efetivamente aplicado, inclusive quando houver falha.
+
+### Fluxo aprovado
+
+1. O responsável pela publicação seleciona uma entrega para homologação e aciona a implantação manualmente, respeitando os checks de CI.
+2. A automação instala a combinação selecionada e registra os resultados da implantação e da regressão exigida.
+3. Antes de publicar em produção, o pipeline confere se as imagens selecionadas correspondem exatamente às aprovadas em homologação e se as evidências atendem aos gates já definidos.
+4. A produção recebe as mesmas imagens por digest, sem novo build, mediante acionamento manual.
+5. A automação registra o resultado da implantação e do smoke de produção. Uma falha não transforma a entrega em versão estável.
+
+Alterar as imagens exige nova validação em homologação. A configuração de cada ambiente deve permanecer rastreável, preservando a separação de bancos, credenciais e dados; promover a entrega não copia dados de homologação para produção.
+
+Os registros devem permitir identificar a versão efetivamente publicada e a última versão estável para apoiar eventual recuperação. Essa identificação não autoriza retorno automático nem comprova compatibilidade com o banco: continuam valendo a recuperação manual e a verificação de migrações já aprovadas.
+
+A escolha do formato dos arquivos, dos caminhos, do armazenamento e da retenção dos registros e evidências, bem como os comandos e as permissões dos workflows, permanece em refinamento. Credenciais e dados reais de participantes ficam fora dos documentos e das evidências registradas. Esta decisão é documental; não cria manifestos de entregas reais, workflows ou implantações.
 
 ## Registro de imagens aprovado
 
@@ -207,7 +234,7 @@ A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a co
 
 ## Componentes e detalhes propostos
 - Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
-- Formato do registro de implantação no infra para referenciar imagens, configurações e evidências da versão selecionada; a responsabilidade do infra por provisionamento/operação e deploy já está aprovada.
+- Formatos e caminhos do manifesto versionado no infra e do registro automático de implantação; o conteúdo mínimo e a separação entre entrega planejada e resultado executado estão aprovados. Armazenamento, retenção e consulta das evidências ainda serão detalhados.
 - Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e configuração das políticas do Cloudflare Access ainda serão definidos.
 
 Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
@@ -226,6 +253,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 
 ## Pontos a fechar
 
+- Formato técnico e caminhos do manifesto; armazenamento, retenção e consulta dos registros automáticos de implantação e das evidências, preservando o conteúdo mínimo aprovado.
 - Checks de infraestrutura e validações do código do repositório E2E; ferramenta e distribuição E2E por etapa e checks de frontend/backend já estão aprovados.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
