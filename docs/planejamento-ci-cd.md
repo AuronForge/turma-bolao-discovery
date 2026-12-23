@@ -25,6 +25,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Ferramenta E2E | Playwright Test + TypeScript |
 | Repetições E2E | Até uma repetição automática por teste que falhar, para diagnóstico, preservando as evidências |
 | Testes instáveis em homologação | Bloqueiam a promoção até investigação e nova execução aprovada |
+| Falha no smoke de produção | Implantação reprovada, evidências preservadas e recuperação acionada manualmente |
+| Retorno à versão estável | Condicionado à compatibilidade com as migrações; restauração do banco tratada separadamente |
 | Navegadores E2E | Chromium na integração e produção; Chromium, Firefox e WebKit em homologação |
 | Cobertura móvel E2E | Emulação de celular nas jornadas dos participantes em homologação |
 | Execução E2E por etapa | Smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção |
@@ -97,7 +99,7 @@ A suíte será implementada com Playwright Test + TypeScript no repositório de 
 
 Uma falha na regressão de homologação bloqueia a promoção para produção. A evidência da aprovação deve corresponder à combinação exata das imagens selecionadas. Disparar a suíte sem aguardar seu resultado não libera a promoção.
 
-O smoke de produção terá seleção própria de verificações não destrutivas, distinta dos cenários de integração que criam ou alteram dados sintéticos. O tratamento de falhas depois da implantação, incluindo a estratégia de recuperação, ainda será detalhado.
+O smoke de produção terá seleção própria de verificações não destrutivas, distinta dos cenários de integração que criam ou alteram dados sintéticos. A política de falha após a implantação e recuperação manual está aprovada abaixo; os procedimentos operacionais ainda serão detalhados.
 
 ## Matriz de navegadores aprovada
 
@@ -123,7 +125,17 @@ Nas execuções E2E automatizadas, cada teste que falhar poderá ter até uma re
 
 Uma execução de homologação com teste instável não qualifica a combinação de imagens para produção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação; o sucesso isolado da repetição não substitui essa validação.
 
-As evidências da falha original e da repetição, quando realizada, devem ser preservadas e vinculadas à execução. Formato, prazo de retenção e controle de acesso aos artefatos ainda serão detalhados. O tratamento operacional de falhas após o deploy em produção permanece em refinamento.
+As evidências da falha original e da repetição, quando realizada, devem ser preservadas e vinculadas à execução. Formato, prazo de retenção e controle de acesso aos artefatos ainda serão detalhados. A recuperação após falha no smoke de produção segue a política manual abaixo.
+
+## Recuperação manual após falha em produção — política aprovada
+
+Se o smoke após o deploy em produção falhar, a implantação será marcada como reprovada e suas evidências serão preservadas. O retorno à última versão estável será acionado manualmente.
+
+Antes do retorno, deverá ser verificada a compatibilidade da versão anterior com o estado atual do banco e com as migrações executadas. Sem compatibilidade confirmada, o retorno não deverá ser executado; o caminho de recuperação dependerá da análise do incidente.
+
+Uma eventual restauração do banco será tratada como decisão e procedimento separados, considerando os dados registrados após a implantação e o ponto de recuperação disponível. O retorno das imagens da aplicação não implica restaurar automaticamente o banco.
+
+A implementação do procedimento, os critérios técnicos de compatibilidade e a política de backups ainda serão detalhados. Esta decisão registra a política para o MVP e não executa rollback nem restauração.
 
 ## Verificações obrigatórias de frontend e backend
 
@@ -179,7 +191,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
-- Migrações, backup, recuperação e compatibilidade entre versões.
+- Procedimentos de migração, backup e recuperação, critérios de compatibilidade entre versões e tratamento de dados; recuperação manual após falha no smoke de produção aprovada.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.

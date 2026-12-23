@@ -120,11 +120,13 @@ A pendência P05 foi resolvida: E2E-054 a E2E-057 cobrem ausência de participan
 
 A regressão de homologação reprovada bloqueia a promoção para produção. O smoke de produção terá conjunto próprio de verificações não destrutivas; as marcações S da matriz são candidatas ao smoke em ambiente isolado e não autorizam criação ou alteração de dados reais em produção.
 
+Se o smoke após deploy em produção falhar, a implantação será marcada como reprovada e suas evidências serão preservadas. O retorno à última versão estável será acionado manualmente, após verificar a compatibilidade com o estado do banco e as migrações executadas. Uma eventual restauração do banco será uma decisão separada, considerando os dados registrados após o deploy. Os procedimentos operacionais serão detalhados no planejamento de CI/CD.
+
 No CI isolado, o gateway é testado na rede temporária. A entrada real pelo Cloudflare Tunnel será verificada depois da implantação no ambiente correspondente.
 
 Política de repetições aprovada: até uma repetição automática por teste E2E que falhar, para diagnóstico, totalizando no máximo duas tentativas. As evidências da falha original e da repetição, quando realizada, são preservadas. Um teste que falha inicialmente e passa na repetição é classificado como instável (flaky).
 
-Em homologação, tanto testes reprovados quanto instáveis bloqueiam a promoção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação de imagens; passar somente na repetição não qualifica a versão. A retenção e o formato das evidências e a recuperação após falhas no smoke de produção continuam em refinamento.
+Em homologação, tanto testes reprovados quanto instáveis bloqueiam a promoção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação de imagens; passar somente na repetição não qualifica a versão. A retenção e o formato das evidências continuam em refinamento.
 
 Os casos longos e de concorrência podem ser distribuídos entre integração de backend e E2E, mantendo rastreabilidade nesta matriz.
 
