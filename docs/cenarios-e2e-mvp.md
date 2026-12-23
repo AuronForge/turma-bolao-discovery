@@ -63,7 +63,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-038 | J09 | Resultado manual válido apura acertos e jogos premiados conforme a modalidade e a composição finalizada | S |
 | E2E-039 | J09 | Rateio igual considera cada e-mail elegível uma vez, mesmo com vários comprovantes confirmados | S |
 | E2E-040 | J09 | Rateio proporcional soma apenas os jogos dos comprovantes confirmados de cada e-mail | S |
-| E2E-041 | J09 | Distribuição por maiores sobras soma exatamente o total informado; a atribuição de centavos empatados aguarda P04 | R |
+| E2E-041 | J09 | Nos dois modelos de rateio, parcelas são arredondadas para baixo em centavos; o resíduo fica destacado para o organizador e, somado às parcelas, reconcilia o total. Cobrir resíduo zero e positivo e organizador com ou sem participação elegível, sem duplicar sua cota regular | R |
 | E2E-042 | J09 | Correção do resultado preserva histórico e gera nova apuração | R |
 | E2E-043 | J05/J06/J09 | Instruções de comunicação apontam para o WhatsApp do organizador; o teste não envia mensagem real | R |
 | E2E-044 | J06 | Organizador aceita recebimento integral realizado fora do prazo, confirma o comprovante e registra a decisão; permanecem inalterados o prazo configurado e o bloqueio de novos envios | R |
@@ -96,7 +96,6 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 
 | Pendência | Casos a fechar |
 | --- | --- |
-| P04 | Empate de sobras fracionárias e identificação de quem recebe cada centavo residual |
 | P05 | Finalizar/apurar sem participantes válidos, sem jogos premiados ou com valor total inconsistente |
 
 Os resultados esperados desses casos só serão fixados após a decisão de produto correspondente.
@@ -106,6 +105,8 @@ A pendência P01 foi resolvida: as regras de edição estão registradas em J03 
 A pendência P02 foi resolvida: aceitar ou recusar o pagamento fora do prazo é decisão do organizador, coberta por E2E-044 e E2E-045. Mantém-se a exigência de reabertura explícita para alterações da composição após a finalização, conforme E2E-037.
 
 A pendência P03 foi resolvida: E2E-052 e E2E-053 cobrem a conferência manual da divergência com observação e preservação dos dados originais, antes da confirmação do pagamento.
+
+A pendência P04 foi resolvida: E2E-041 cobre parcelas arredondadas para baixo em centavos e resíduo destinado ao organizador, destacado no demonstrativo e conciliado com o total.
 
 ## Uso proposto no CI/CD
 

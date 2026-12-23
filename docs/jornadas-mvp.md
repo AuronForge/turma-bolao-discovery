@@ -200,7 +200,11 @@ O total destinado ao rateio é informado pelo organizador; sua obtenção autom�
 
 O prêmio compartilhado segue a regra do bolão para todos os participantes elegíveis, não apenas para quem enviou o jogo premiado.
 
-**Centavos:** distribuir todo o valor informado usando as maiores sobras fracionárias. Empates seguem um critério fixo e documentado, ainda a definir. A soma dos valores individuais deve ser exatamente igual ao total destinado ao rateio.
+**Centavos:** calcular a parcela de cada participante conforme a regra do bolão e arredondá-la para baixo em centavos. O resíduo, igual ao total informado menos a soma das parcelas, fica com o organizador e é destacado separadamente no demonstrativo.
+
+A soma das parcelas individuais mais o resíduo do organizador deve ser exatamente igual ao total destinado ao rateio. A regra vale para os dois modelos de rateio. Se o organizador também for participante elegível, sua parcela regular e o resíduo aparecem separados, sem contar sua participação duas vezes.
+
+Exemplo: R$ 100,00 divididos igualmente entre três pessoas resultam em R$ 33,33 para cada uma e R$ 0,01 de resíduo para o organizador. Essa regra pressupõe um rateio válido; ausência de participantes elegíveis continua em P05.
 
 Correções do resultado ficam no histórico e geram nova apuração. Alterações da composição seguem a reabertura de conferência de J08.
 
@@ -208,7 +212,6 @@ Correções do resultado ficam no histórico e geram nova apuração. Alteraçõ
 
 | ID | Ponto a fechar |
 | --- | --- |
-| P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Tratamento de zero participantes válidos, ausência de jogos premiados e valores inconsistentes na apuração |
 
 Essas pendências não têm opção escolhida neste documento. Não devem ser convertidas em critérios aprovados ou em checks obrigatórios que presumam uma decisão.
@@ -220,6 +223,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 | P01 | Modalidade, número do concurso e prazo de pagamento fixos; sorteio e WhatsApp atualizáveis com histórico e aviso; envios prorrogáveis apenas enquanto abertos; sequência obrigatória de envios <= pagamento < sorteio |
 | P02 | Aceitação ou recusa de pagamento fora do prazo a critério do organizador, com histórico e respeito à finalização da conferência |
 | P03 | Divergência conferida manualmente com observação e histórico antes da confirmação do pagamento; dados originais e agrupamento por e-mail preservados |
+| P04 | Parcelas arredondadas para baixo em centavos; resíduo destinado ao organizador e destacado separadamente, com conciliação exata do total |
 
 ## Refinamento técnico posterior
 

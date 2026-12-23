@@ -4,7 +4,6 @@ Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
 | ID | Decisão em aberto |
 | --- | --- |
-| P04 | Critério fixo de desempate na distribuição dos centavos |
 | P05 | Apuração com zero participantes válidos, ausência de jogos premiados ou valores inconsistentes |
 
 ## P01 — Resolvida
@@ -30,6 +29,14 @@ O atraso não altera automaticamente o prazo configurado e não reabre o recebim
 Quando um mesmo e-mail apresentar divergência de nome ou WhatsApp, o envio continua aceito e sinalizado. Antes de confirmar o pagamento, o organizador registra que conferiu a divergência e preenche uma observação obrigatória.
 
 A ação fica no histórico com responsável e data/hora. Os dados originais de cada comprovante e o agrupamento pelo e-mail no bolão são preservados. Registrar a conferência permite seguir com a confirmação; não confirma o pagamento automaticamente.
+
+## P04 — Resolvida
+
+Cada parcela é calculada pela regra de rateio do bolão e arredondada para baixo em centavos. O valor restante fica com o organizador e aparece separadamente no demonstrativo.
+
+A soma das parcelas mais o resíduo deve reconciliar exatamente o total informado. Se o organizador também for participante elegível, sua parcela regular e o resíduo são apresentados separadamente, sem duplicação da participação.
+
+O tratamento de ausência de participantes elegíveis permanece em P05; não se atribui automaticamente o total do prêmio ao organizador nessa situação.
 
 ## Refinamento técnico
 
