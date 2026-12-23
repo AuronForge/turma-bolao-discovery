@@ -1,6 +1,6 @@
 # Planejamento de CI/CD
 
-Situação: planejamento em refinamento. A política de acionamento das publicações está aprovada; os workflows ainda não foram criados.
+Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias de frontend/backend e a cobertura mínima estão aprovados; os workflows ainda não foram criados.
 
 ## Contexto confirmado
 
@@ -15,18 +15,31 @@ Situação: planejamento em refinamento. A política de acionamento das publica�
 | Contrato HTTP | API versionada |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
 | Validações em PRs | Automáticas |
+| Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
 | Cobertura de frontend e backend | Mínimo de 85% em linhas, instruções, funções e ramificações, avaliadas separadamente |
 
 ## Política de acionamento aprovada
 
-- PRs executam as verificações de integração contínua automaticamente; a lista de checks e seus limites será fechada no refinamento.
+- PRs executam as verificações de integração contínua automaticamente. Os checks de frontend e backend e o limite de cobertura estão aprovados abaixo; os demais repositórios seguem em refinamento.
 - Homologação e produção exigem acionamento manual explícito para a versão selecionada.
 - Uma falha nas verificações impede publicar em qualquer um desses ambientes. O acionamento manual não dispensa os gates.
 - O merge ou a preparação de uma versão candidata não publicam a aplicação automaticamente.
 
 O acionamento manual inicia a automação da publicação. As etapas de preparação, implantação e verificação serão executadas pelo pipeline, segundo a implementação que for aprovada. A forma concreta de acionamento será definida com a ferramenta de orquestração.
+
+## Verificações obrigatórias de frontend e backend
+
+| Verificação | Critério de aprovação |
+| --- | --- |
+| Lint | Análise de lint aprovada |
+| Tipos | Checagem de tipos aprovada, quando aplicável ao projeto |
+| Testes | Testes unitários e de integração aprovados |
+| Cobertura | Cada uma das quatro métricas atende ao mínimo de 85%, separadamente por repositório |
+| Build | Build do projeto concluído com sucesso |
+
+Esses checks são obrigatórios nos PRs dos repositórios de frontend e backend. Qualquer falha aplicável reprova o CI e impede publicar a versão. A escolha das ferramentas, dos comandos e dos ambientes de execução será detalhada na implementação aprovada.
 
 ## Cobertura mínima aprovada
 
@@ -52,13 +65,13 @@ Essa reprovação impede publicar a versão conforme a política de gates. Ferra
 - Runner dedicado à publicação local, separado dos jobs de pull request.
 - Homologação isolada, com a forma de provisionamento ainda a detalhar. O acionamento manual de homologação e produção está confirmado acima.
 
-Os nomes dos workflows, as permissões, os eventos das validações e os demais critérios obrigatórios ainda serão fechados. O acionamento manual de homologação e produção e o mínimo de cobertura de frontend e backend já foram escolhidos.
+Os nomes dos workflows, as permissões, o detalhamento dos eventos e os checks de infraestrutura e E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend e limites de cobertura já foram escolhidos.
 
 ## Fluxo proposto
 
 | Etapa | Gatilho candidato | Resultado |
 | --- | --- | --- |
-| Validação de alteração | PR de feature para develop | Lint, tipos quando aplicável, testes, cobertura e build |
+| Validação de alteração | PRs de frontend e backend; política detalhada de branches em refinamento | Checks obrigatórios: lint, tipos quando aplicável, testes unitários e integração, cobertura e build |
 | Integração | Merge em develop | Artefatos por commit e smoke em ambiente temporário |
 | Homologação | Acionamento manual para uma versão candidata com verificações aprovadas | Combinação de versões fixada e regressão E2E |
 | Produção | Acionamento manual após incorporação à main e verificações aprovadas | Promoção dos artefatos homologados e smoke |
@@ -68,7 +81,7 @@ A forma de acionamento de homologação e produção está confirmada. Os demais
 
 ## Pontos a fechar
 
-- Gates por repositório e distribuição dos testes entre integração e E2E.
+- Checks dos repositórios de infraestrutura e E2E e distribuição dos testes entre integração e E2E; os checks de frontend/backend já estão aprovados.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Matriz de navegadores, paralelismo, retries, testes instáveis e retenção.
 - Registry, credenciais, acesso entre repositórios e permissões de publicação.
