@@ -1,6 +1,6 @@
 # Planejamento de CI/CD
 
-Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias de frontend/backend e a cobertura mínima estão aprovados; os workflows ainda não foram criados.
+Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias dos quatro repositórios de implementação e a cobertura mínima de frontend/backend estão aprovados; os workflows ainda não foram criados.
 
 ## Contexto confirmado
 
@@ -9,6 +9,15 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Frontend | React + TypeScript |
 | Backend | Node.js + Fastify |
 | Banco | MariaDB |
+| Meta de perda máxima de dados no MVP (RPO) | Até 24 horas |
+| Meta de tempo de recuperação no MVP (RTO) | Restabelecer o serviço em até 24 horas após a identificação do incidente |
+| Evolução futura do RPO | Até 15 minutos, após o MVP |
+| Armazenamento dos backups no MVP | Somente no próprio servidor, opção C de armazenamento |
+| Frequência dos backups no MVP | Backup automático diário e cópia adicional antes de migrações que alterem o banco |
+| Retenção dos backups no MVP | 7 dias |
+| Testes de recuperação | Antes da primeira publicação em produção, mensalmente em ambiente isolado e após mudanças no processo de backup ou restauração |
+| Alertas de backup e recuperação | Registrar a ocorrência e avisar o responsável técnico por e-mail em falhas de backup, ausência de cópia válida nas últimas 24 horas ou reprovação de teste de recuperação |
+| Estudos de custos de armazenamento externo | Próxima versão, conforme EVOL-005 |
 | Primeira hospedagem | Servidor local |
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
 | Homologação e produção iniciais | Mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos |
@@ -18,6 +27,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
 | Definição dos ambientes | Docker Compose para serviços, redes e volumes dos ambientes locais e temporários |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
+| Fluxo de branches dos repositórios de implementação | feature → develop → release → main, com hotfix a partir de main |
+| Nomes das branches de história | `feature/<ID>-<nome-da-historia>` |
 | Validações em PRs | Automáticas |
 | Orquestrador | GitHub Actions |
 | Execução de CI | Runners hospedados pelo GitHub |
@@ -39,6 +50,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Cobertura móvel E2E | Emulação de celular nas jornadas dos participantes em homologação |
 | Execução E2E por etapa | Smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção |
 | Checks de frontend e backend | Lint, tipos quando aplicável, testes unitários e integração, cobertura e build, todos obrigatórios |
+| Checks de infraestrutura | Validação de Docker Compose, Nginx, workflows, scripts e estrutura dos manifestos de entrega, obrigatória nos PRs |
+| Checks de E2E | Lint, tipos, configuração do Playwright e smoke em ambiente temporário com dados sintéticos, obrigatórios nos PRs |
 | Publicação em homologação | Acionamento manual, condicionado às verificações aprovadas |
 | Publicação em produção | Acionamento manual, condicionado às verificações aprovadas |
 | Cobertura de frontend e backend | Mínimo de 85% em linhas, instruções, funções e ramificações, avaliadas separadamente |
@@ -76,18 +89,41 @@ A lista de pessoas autorizadas, o método de autenticação humana, as política
 
 ## Política de acionamento aprovada
 
-- PRs executam as verificações de integração contínua automaticamente. Os checks de frontend e backend e o limite de cobertura estão aprovados abaixo; os demais repositórios seguem em refinamento.
+- PRs executam as verificações de integração contínua automaticamente. Os checks de frontend, backend, infraestrutura e E2E estão aprovados nas seções correspondentes; ferramentas e comandos específicos ainda serão detalhados. O limite de cobertura de código aprovado aplica-se ao frontend e ao backend.
 - Homologação e produção exigem acionamento manual explícito para a versão selecionada.
 - Uma falha nas verificações impede publicar em qualquer um desses ambientes. O acionamento manual não dispensa os gates.
 - O merge ou a preparação de uma versão candidata não publicam a aplicação automaticamente.
 
 O acionamento manual inicia a automação da publicação. As etapas de preparação, implantação e verificação serão executadas pelo pipeline, segundo a implementação que for aprovada. O acionamento ocorrerá em um workflow manual do GitHub Actions; nomes, entradas e permissões serão detalhados.
 
+## Fluxo de branches aprovado
+
+A política abaixo aplica-se aos repositórios de backend, frontend, infraestrutura e E2E.
+
+| Branch | Finalidade e destino |
+| --- | --- |
+| `feature/<ID>-<nome-da-historia>` | Implementar uma história a partir de `develop`, com PR para `develop` |
+| `develop` | Integrar as alterações aprovadas e servir de base à preparação da release |
+| `release/<versao>` | Preparar e corrigir a versão candidata à homologação, com PR de liberação para `main` |
+| `main` | Manter o código das versões liberadas para produção |
+| `hotfix/<ID>-<descricao>` | Corrigir um problema urgente a partir de `main`, com PR para `main` e incorporação da correção também em `develop` e nas releases em andamento |
+
+O fluxo normal é **feature → develop → release → main**, com revisão por PR nas incorporações. O identificador e o nome da história compõem a branch de implementação; releases usam a versão, e hotfixes usam o identificador e a descrição da correção.
+
+A homologação qualifica a versão candidata preparada na release. A liberação para `main` mantém o acionamento manual da publicação em produção e os gates já aprovados. O fluxo de hotfix também preserva as verificações e o acionamento manual das publicações.
+
+A promoção continua utilizando as mesmas imagens aprovadas em homologação, por digest e sem novo build. O merge entre branches não publica automaticamente as aplicações.
+
+O repositório de discovery mantém seu processo de documentação em branch própria com PR para `main`, conforme [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+Métodos de merge, proteções, permissões e nomes dos checks serão detalhados na implementação. Esta decisão registra a política; não cria branches ou configura proteções nos repositórios de implementação nesta etapa.
+
 ## Orquestração e execução aprovadas
 
 | Trabalho | Executor |
 | --- | --- |
 | Lint, checagem de tipos, testes unitários e de integração, cobertura e build | Runners hospedados pelo GitHub |
+| Validações de infraestrutura e checks dos PRs de E2E, incluindo smoke temporário | Runners hospedados pelo GitHub |
 | Publicação manual em homologação e produção, após os gates | Runner local dedicado à publicação |
 
 O GitHub Actions orquestra os dois grupos. O runner local será destinado aos jobs de publicação das versões validadas; jobs de pull request e builds de aplicação executarão nos runners hospedados pelo GitHub.
@@ -144,7 +180,7 @@ O histórico resumido preserva a identificação da entrega, as versões efetiva
 
 A retenção de 30 dias aplica-se também às evidências de falhas e repetições dos testes. Após esse prazo, os arquivos detalhados poderão expirar; o histórico resumido e os manifestos permanecem. A expiração de um arquivo não altera o resultado registrado nem deve ser apresentada como disponibilidade permanente daquela evidência.
 
-O armazenamento, a consulta e o mecanismo de expiração serão detalhados na implementação, respeitando esses prazos. Essa decisão trata de histórico de entregas e evidências de CI/CD; a retenção das imagens no GHCR e a política de backups do banco continuam em refinamento.
+O armazenamento, a consulta e o mecanismo de expiração serão detalhados na implementação, respeitando esses prazos. Essa decisão trata de histórico de entregas e evidências de CI/CD. A retenção das imagens no GHCR continua em refinamento; a política de backups do banco está registrada nas seções específicas deste documento.
 
 ## Registro de imagens aprovado
 
@@ -170,6 +206,7 @@ A suíte será implementada com Playwright Test + TypeScript no repositório de 
 
 | Etapa | Suíte | Objetivo |
 | --- | --- | --- |
+| PRs do repositório E2E | Smoke em ambiente temporário com dados sintéticos | Validar a alteração da suíte como verificação obrigatória do PR |
 | Integração em develop | Smoke em ambiente temporário | Validar as jornadas essenciais da combinação selecionada |
 | Homologação | Regressão completa das jornadas aprovadas | Qualificar a combinação de imagens para produção |
 | Produção, após deploy | Smoke não destrutivo | Verificar disponibilidade e navegação sem alterar dados reais |
@@ -212,7 +249,81 @@ Antes do retorno, deverá ser verificada a compatibilidade da versão anterior c
 
 Uma eventual restauração do banco será tratada como decisão e procedimento separados, considerando os dados registrados após a implantação e o ponto de recuperação disponível. O retorno das imagens da aplicação não implica restaurar automaticamente o banco.
 
-A implementação do procedimento, os critérios técnicos de compatibilidade e a política de backups ainda serão detalhados. Esta decisão registra a política para o MVP e não executa rollback nem restauração.
+A implementação do procedimento e os critérios técnicos de compatibilidade ainda serão detalhados. As decisões de RPO, armazenamento, frequência e retenção dos backups estão registradas nas seções seguintes. Esta decisão registra a política para o MVP e não executa rollback nem restauração.
+
+## Meta de recuperação de dados aprovada
+
+RPO é a meta de perda máxima de dados em caso de recuperação do banco, medida pela distância entre a falha e o ponto de dados recuperável.
+
+| Horizonte | Meta aprovada |
+| --- | --- |
+| MVP — opção C | Perda máxima de até 24 horas de registros de produção |
+| Evolução futura — opção A | Reduzir a perda máxima para até 15 minutos |
+
+No MVP, o procedimento de backup e recuperação deverá buscar um ponto recuperável de no máximo 24 horas antes da falha. Essa meta abrange os dados persistidos, incluindo participações, confirmações de pagamento e alterações dos bolões. Deve ser validada por testes de recuperação; esta decisão não comprova sua implementação ou atendimento.
+
+A meta de 24 horas será buscada com backup automático diário e cópia adicional antes de migrações que alterem o banco, com retenção de 7 dias. O destino aprovado para o MVP é somente o próprio servidor. Horário, ferramenta e procedimentos de validação e recuperação permanecem em refinamento. O tempo para restabelecer o serviço está aprovado em até 24 horas após a identificação do incidente, conforme a seção seguinte, e é distinto da janela de perda de dados.
+
+A redução para 15 minutos foi escolhida como evolução pós-MVP e está registrada em [EVOL-004](backlog-evolucoes.md). Estratégia técnica, prioridade e versão de entrega serão refinadas posteriormente.
+
+## Meta de tempo de recuperação do MVP aprovada
+
+Para o MVP, a meta de tempo de recuperação (RTO) é restabelecer o serviço em até 24 horas após a identificação do incidente. A contagem começa na identificação do incidente e termina no restabelecimento do serviço.
+
+Essa meta é diferente do RPO: o RPO limita a janela de dados que podem ser perdidos; o RTO estabelece o tempo pretendido para restaurar o banco, quando necessário, e colocar a aplicação novamente em operação. As duas metas são de até 24 horas no MVP, mas medem aspectos diferentes.
+
+A meta de RTO será validada nos testes de restauração, registrando os tempos medidos. O procedimento operacional, os responsáveis, a identificação dos incidentes e os critérios de verificação do serviço restaurado ainda serão detalhados. O acionamento da recuperação permanece manual, conforme a política aprovada.
+
+## Armazenamento dos backups no MVP aprovado
+
+Para o MVP, foi escolhida a opção C de armazenamento: os backups ficarão somente no próprio servidor. A rotina diária, a cópia adicional antes de migrações e a retenção de 7 dias estão aprovadas na seção seguinte. Caminhos, volumes, ferramenta e procedimentos de validação das cópias ainda serão definidos.
+
+Essa decisão não inclui uma segunda cópia em nuvem ou em outro equipamento. A perda do servidor pode comprometer simultaneamente o banco e os backups; a meta de RPO de até 24 horas depende da existência de uma cópia recuperável e não representa cobertura dessa perda conjunta.
+
+O estudo de custos de armazenamento externo ficará para a próxima versão, registrado em [EVOL-005](backlog-evolucoes.md). A decisão é realizar o estudo nessa etapa; destino, fornecedor e eventual contratação dependerão de avaliação posterior. A evolução do RPO para até 15 minutos permanece separada em EVOL-004.
+
+## Rotina de backups do MVP aprovada
+
+| Item | Decisão aprovada |
+| --- | --- |
+| Cópia periódica | Backup automático diário, visando a meta de perda máxima de dados de até 24 horas |
+| Cópia adicional | Backup antes de migrações que alterem o banco |
+| Retenção | Manter as cópias por 7 dias no próprio servidor |
+| Validação | Validar a recuperação por testes |
+
+A retenção de 7 dias se aplica às cópias diárias e às adicionais antes de migrações. O horário, a ferramenta, os caminhos e a implementação da expiração serão definidos posteriormente.
+
+O agendamento de uma cópia não comprova que ela pode ser restaurada nem que a meta de recuperação foi atendida. Os testes deverão validar o procedimento de recuperação e o ponto recuperável. A frequência dos testes está aprovada na seção seguinte. As condições de alerta e o canal por e-mail estão aprovados na seção de alertas. A implementação da detecção, o tratamento operacional das falhas e os procedimentos para cumprir o RTO aprovado continuam em refinamento.
+
+Essa política de 7 dias se refere aos backups do banco. A retenção das evidências de CI/CD é tratada separadamente no planejamento correspondente. Esta decisão registra a rotina; não configura ou executa backups nem restaurações.
+
+## Frequência dos testes de recuperação aprovada
+
+| Quando executar | Decisão aprovada |
+| --- | --- |
+| Antes da primeira publicação em produção | Validar a recuperação antes do início da operação |
+| Uma vez por mês | Executar teste de recuperação em ambiente isolado |
+| Após mudanças no processo de backup ou restauração | Revalidar o processo alterado |
+
+O teste deve confirmar que a cópia pode ser restaurada, verificar os dados recuperados e medir o tempo necessário para restabelecer o serviço. Os resultados devem permitir avaliar as metas de RPO e RTO já aprovadas.
+
+O ambiente de teste deve permanecer isolado da operação de produção, preservando a separação de bancos, volumes e dados definida para os ambientes. Homologação permanece restrita a dados sintéticos. O procedimento, a seleção das cópias e dos dados de teste, a agenda mensal, as ferramentas e os responsáveis ainda serão detalhados.
+
+Esta decisão registra a frequência e o objetivo das verificações; não representa testes executados nem comprova que as metas foram atendidas.
+
+## Alertas de backup e recuperação aprovados
+
+No MVP, a plataforma deve registrar a ocorrência e enviar e-mail ao responsável técnico nas seguintes situações:
+
+| Ocorrência | Condição de alerta |
+| --- | --- |
+| Falha de backup | Uma execução de backup falha |
+| Cópia desatualizada ou ausente | Não há cópia válida nas últimas 24 horas |
+| Falha na validação da recuperação | Um teste de recuperação reprova |
+
+O aviso deve incluir data, ambiente, motivo e referência aos logs. O destinatário, o mecanismo de envio, a implementação e a periodicidade da detecção e os critérios técnicos de validade da cópia serão definidos posteriormente.
+
+O envio do alerta mantém o acionamento manual da recuperação conforme a política aprovada. Esta decisão registra as condições e o canal de aviso; não configura destinatários, monitoramento ou envio de mensagens nesta etapa.
 
 ## Verificações obrigatórias de frontend e backend
 
@@ -225,6 +336,19 @@ A implementação do procedimento, os critérios técnicos de compatibilidade e 
 | Build | Build do projeto concluído com sucesso |
 
 Esses checks são obrigatórios nos PRs dos repositórios de frontend e backend. Qualquer falha aplicável reprova o CI e impede publicar a versão. A escolha das ferramentas, dos comandos e dos ambientes de execução será detalhada na implementação aprovada.
+
+## Verificações obrigatórias de infraestrutura e E2E
+
+| Repositório | Verificações aprovadas para os PRs |
+| --- | --- |
+| Infraestrutura | Validar arquivos do Docker Compose, configuração do Nginx, workflows, scripts e estrutura dos manifestos de entrega |
+| E2E | Lint, checagem de tipos, validação da configuração do Playwright e execução de smoke em ambiente temporário com dados sintéticos |
+
+As verificações são obrigatórias. Uma falha reprova o CI e impede liberar a alteração. As ferramentas, os comandos, as configurações e os nomes dos checks serão definidos na implementação.
+
+O smoke dos PRs de E2E complementa o smoke de integração em `develop`. A regressão completa permanece na homologação, e produção mantém o smoke não destrutivo após a publicação. O ambiente temporário dos PRs utiliza dados sintéticos e permanece separado dos ambientes publicados.
+
+A configuração do smoke de PR, incluindo seleção de cenários, navegador e referências das aplicações usadas no teste, será detalhada na implementação. A cobertura mínima de 85% continua sendo uma política de código de frontend e backend; nenhuma nova meta de cobertura foi definida para infraestrutura ou E2E nesta decisão.
 
 ## Cobertura mínima aprovada
 
@@ -252,29 +376,30 @@ A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a co
 - Formatos e caminhos do manifesto versionado no infra e do registro automático de implantação; o conteúdo mínimo e a separação entre entrega planejada e resultado executado estão aprovados. Armazenamento e consulta ainda serão detalhados; os prazos de retenção do histórico resumido e das evidências detalhadas estão aprovados.
 - Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e configuração das políticas do Cloudflare Access ainda serão definidos.
 
-Os nomes dos workflows, as permissões, o detalhamento dos eventos, os checks de infraestrutura e as validações do código da suíte E2E ainda serão fechados. Acionamento manual das publicações, checks de frontend/backend, limites de cobertura, ferramenta e distribuição E2E já foram escolhidos.
+Os nomes dos workflows, as permissões, o detalhamento dos eventos e as ferramentas, os comandos e as configurações dos checks ainda serão fechados. Acionamento manual das publicações, verificações obrigatórias dos quatro repositórios, limites de cobertura de frontend/backend, ferramenta e distribuição E2E já foram escolhidos.
 
-## Fluxo proposto
+## Relação entre branches e CI/CD
 
 | Etapa | Gatilho candidato | Resultado |
 | --- | --- | --- |
-| Validação de alteração | PRs de frontend e backend; política detalhada de branches em refinamento | Checks obrigatórios: lint, tipos quando aplicável, testes unitários e integração, cobertura e build |
+| Validação de alteração | PRs conforme o fluxo de branches aprovado | Verificações obrigatórias de frontend/backend, infraestrutura e E2E conforme as seções aprovadas |
 | Integração | Merge em develop | Artefatos por commit e smoke em ambiente temporário |
 | Homologação | Acionamento manual para uma versão candidata com verificações aprovadas | Combinação de versões fixada e regressão E2E |
 | Produção | Acionamento manual após incorporação à main e verificações aprovadas | Promoção dos artefatos homologados e smoke |
-| Correção urgente | Fluxo de hotfix | Validações e retorno da correção para develop |
+| Correção urgente | `hotfix/<ID>-<descricao>` a partir de `main`, com PR para `main` | Validações e incorporação da correção também em `develop` e nas releases em andamento |
 
-A forma de acionamento de homologação e produção está confirmada. Os demais detalhes da tabela continuam em refinamento.
+O fluxo de branches e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, os métodos de merge, as proteções, as permissões e os comandos e configurações dos checks continuam em refinamento.
 
 ## Pontos a fechar
 
 - Formato técnico e caminhos do manifesto; armazenamento, consulta e mecanismo de expiração dos registros e evidências, preservando os conteúdos e prazos de retenção aprovados.
-- Checks de infraestrutura e validações do código do repositório E2E; ferramenta e distribuição E2E por etapa e checks de frontend/backend já estão aprovados.
+- Ferramentas, comandos e configurações dos checks de infraestrutura e E2E, incluindo a seleção de cenários, o navegador e as referências das aplicações para o smoke de PR. As verificações obrigatórias dos quatro repositórios e a distribuição E2E por etapa já estão aprovadas.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e configuração da retenção de 30 dias das evidências; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
-- Procedimentos de migração, backup e recuperação, critérios de compatibilidade entre versões e tratamento de dados; recuperação manual após falha no smoke de produção aprovada.
+- Destinatário e mecanismo dos alertas por e-mail, implementação e periodicidade da detecção e critérios técnicos de validade das cópias; condições de alerta aprovadas: falha de backup, ausência de cópia válida nas últimas 24 horas e reprovação de teste de recuperação.
+- Procedimentos de migração, horário e ferramenta das cópias, caminhos e volumes no servidor, implementação da expiração, validação e tratamento de falhas dos backups, procedimentos de restabelecimento do serviço e critérios de compatibilidade entre versões. Aprovados para o MVP: RPO de até 24 horas, RTO de até 24 horas após a identificação do incidente, armazenamento somente no servidor, backup automático diário, cópia adicional antes de migrações que alterem o banco, retenção de 7 dias e validação da recuperação por testes antes da primeira publicação em produção, mensalmente em ambiente isolado e após mudanças no processo de backup ou restauração. Evolução do RPO para até 15 minutos em EVOL-004 e estudo de custos de armazenamento externo na próxima versão em EVOL-005. Recuperação manual após falha no smoke de produção aprovada.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
 
 As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md). A promoção deve aguardar o resultado dos testes; disparar uma execução não comprova aprovação.

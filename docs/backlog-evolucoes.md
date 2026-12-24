@@ -96,3 +96,43 @@ Este item registra uma possibilidade futura; não define fornecedor nem autoriza
 - O uso da plataforma pelo organizador será gratuito no MVP.
 - Modelo, preços, critérios e integrações serão refinados futuramente.
 - Esta cobrança de uso da plataforma deve ser distinguida do valor dos jogos e do recebimento de participações pelo organizador.
+
+
+## EVOL-004 — Reduzir a perda máxima de dados para 15 minutos
+
+- **Decisão para o MVP:** meta de perda máxima de dados (RPO) de até 24 horas, opção C.
+- **Evolução escolhida:** reduzir o RPO para até 15 minutos, opção A.
+- **Horizonte:** pós-MVP.
+- **Situação:** aguardando refinamento técnico e planejamento.
+- **Prioridade e versão de entrega:** a definir.
+
+A meta trata do ponto de dados recuperável em caso de falha; o tempo para restabelecer o serviço é uma decisão separada. A evolução não altera o escopo de recuperação de dados do MVP.
+
+### Pontos para refinamento futuro
+
+- Estratégia de cópia e recuperação compatível com a meta de 15 minutos.
+- Frequência, armazenamento, retenção e acompanhamento das cópias.
+- Testes de recuperação que comprovem o ponto recuperável.
+- Recursos necessários e impacto operacional no servidor.
+- Procedimentos de restauração e conciliação dos registros afetados.
+
+Frentes previstas: infraestrutura e backend; participação de E2E conforme o procedimento de validação escolhido. Nenhuma ferramenta, contratação ou implantação foi definida por esta decisão.
+
+
+## EVOL-005 — Estudar custos de armazenamento externo de backups
+
+- **Decisão para o MVP:** backups somente no próprio servidor, opção C de armazenamento.
+- **Trabalho escolhido para a próxima versão:** estudo de custos para manter cópias fora do servidor.
+- **Situação:** estudo planejado; alternativas e custos ainda não avaliados.
+- **Versão numérica e prioridade:** a definir no planejamento da próxima versão.
+
+### Escopo do estudo
+
+- Avaliar alternativas de armazenamento externo, incluindo nuvem e outro equipamento.
+- Estimar custos de armazenamento, transferência, recuperação e operação.
+- Avaliar capacidade necessária, acesso, proteção e procedimento de recuperação.
+- Apresentar alternativas para uma decisão posterior sobre o destino das cópias.
+
+A realização do estudo na próxima versão não define fornecedor nem implica contratação ou implantação de armazenamento externo. A meta de perda máxima de até 15 minutos permanece como evolução separada em EVOL-004.
+
+Frente principal: infraestrutura.
