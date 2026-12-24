@@ -27,7 +27,7 @@ As quantidades da tabela delimitam o formato aceito no MVP. A validação espec�
 **Fluxo principal:**
 
 1. Selecionar Criar conta.
-2. Informar nome, e-mail, senha e confirmação da senha.
+2. Informar nome, e-mail, senha e confirmação da senha. A senha deve respeitar a política de comprimento e composição aprovada abaixo.
 3. A conta aguarda confirmação do e-mail; a plataforma envia a ativação.
 4. Confirmar o e-mail.
 5. A conta fica ativa e pode acessar a gestão e criar bolões.
@@ -39,11 +39,27 @@ A criação de bolões fica bloqueada antes da ativação. Link expirado, reutil
 **Objetivo:** permitir acesso à gestão e recuperação autônoma da conta.
 
 - O organizador entra com sua conta ativa e pode encerrar a sessão.
+- A sessão tem duração máxima de 1 hora, correspondente ao tempo de vida do token de autenticação. Ao expirar, o token deixa de autorizar o acesso e é necessário novo login.
 - Para recuperar a senha, informa o e-mail e recebe um link temporário, de uso único.
-- O link permite definir uma nova senha.
-- Expiração, limites de tentativas, comportamento das sessões anteriores e mensagens serão definidos no refinamento técnico.
+- O link permite definir uma nova senha, respeitando a mesma política de comprimento e composição do cadastro.
+- Expiração dos links, limites de tentativas, comportamento das sessões anteriores após redefinição da senha e mensagens serão definidos no refinamento técnico.
 
 A recuperação autônoma por e-mail está aprovada.
+
+### Política de senha e duração de sessão aprovada
+
+| Item | Decisão |
+| --- | --- |
+| Comprimento da senha | Entre 8 e 64 caracteres, inclusive |
+| Letra maiúscula | Pelo menos uma |
+| Número | Pelo menos um |
+| Caractere especial | Pelo menos um |
+| Duração máxima da sessão | 1 hora, correspondente ao tempo de vida do token |
+
+A política de senha aplica-se ao cadastro e à redefinição. A lista de caracteres especiais aceitos e os detalhes da validação serão definidos na implementação.
+
+Os prazos de 24 horas para ativação, 30 minutos para recuperação de senha e 30 minutos de inatividade, assim como o encerramento de todas as sessões após redefinição da senha, permanecem propostas a confirmar. A decisão de sessão máxima de 1 hora já está aprovada e é distinta de um eventual limite de inatividade.
+
 
 ## J03 — Configurar um bolão
 
@@ -233,7 +249,8 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 ## Refinamento técnico posterior
 
-- Política de senha, expiração e reenvio de links, sessão, normalização do e-mail e dos contatos.
+- Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
+- Expiração e reenvio de links, limites de tentativas e de inatividade, tratamento das sessões após redefinição da senha e normalização do e-mail e dos contatos.
 - Limites técnicos de payload e geração de imagens para envios grandes.
 - Concorrência entre fechamento, envio, cancelamento, confirmação e finalização.
 - Persistência do histórico e identificação das versões de resultado/composição.
