@@ -39,6 +39,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Repositório de infraestrutura | Prover e operar os ambientes e executar o deploy das versões elegíveis |
 | Manifesto da entrega | Versionado no repositório de infraestrutura e submetido a revisão |
 | Registro de implantação | Gerado automaticamente para cada execução, com versões, ambiente, responsável, datas, resultados e evidências |
+| Retenção dos manifestos e do histórico resumido | Durante toda a vida do projeto |
+| Retenção das evidências detalhadas | 30 dias para logs, relatórios detalhados, capturas de tela e rastros dos testes |
 | Ferramenta E2E | Playwright Test + TypeScript |
 | Repetições E2E | Até uma repetição automática por teste que falhar, para diagnóstico, preservando as evidências |
 | Testes instáveis em homologação | Bloqueiam a promoção até investigação e nova execução aprovada |
@@ -165,7 +167,20 @@ Alterar as imagens exige nova validação em homologação. A configuração de 
 
 Os registros devem permitir identificar a versão efetivamente publicada e a última versão estável para apoiar eventual recuperação. Essa identificação não autoriza retorno automático nem comprova compatibilidade com o banco: continuam valendo a recuperação manual e a verificação de migrações já aprovadas.
 
-A escolha do formato dos arquivos, dos caminhos, do armazenamento e da retenção dos registros e evidências, bem como os comandos e as permissões dos workflows, permanece em refinamento. Credenciais e dados reais de participantes ficam fora dos documentos e das evidências registradas. Esta decisão é documental; não cria manifestos de entregas reais, workflows ou implantações.
+A escolha do formato dos arquivos, dos caminhos e do armazenamento dos registros e evidências, bem como os comandos e as permissões dos workflows, permanece em refinamento. Os prazos de retenção estão aprovados na seção seguinte. Credenciais e dados reais de participantes ficam fora dos documentos e das evidências registradas. Esta decisão é documental; não cria manifestos de entregas reais, workflows ou implantações.
+
+## Retenção do histórico e das evidências aprovada
+
+| Informação | Retenção aprovada |
+| --- | --- |
+| Manifestos das entregas e histórico resumido das implantações | Durante toda a vida do projeto |
+| Logs, relatórios detalhados, capturas de tela e rastros dos testes | 30 dias |
+
+O histórico resumido preserva a identificação da entrega, as versões efetivamente publicadas, o ambiente, o responsável, as datas e os resultados das verificações. Ele deve ser registrado de forma durável antes da expiração das evidências detalhadas, permitindo identificar a versão publicada e a última versão estável durante a vida do projeto.
+
+A retenção de 30 dias aplica-se também às evidências de falhas e repetições dos testes. Após esse prazo, os arquivos detalhados poderão expirar; o histórico resumido e os manifestos permanecem. A expiração de um arquivo não altera o resultado registrado nem deve ser apresentada como disponibilidade permanente daquela evidência.
+
+O armazenamento, a consulta e o mecanismo de expiração serão detalhados na implementação, respeitando esses prazos. Essa decisão trata de histórico de entregas e evidências de CI/CD. A retenção das imagens no GHCR continua em refinamento; a política de backups do banco está registrada nas seções específicas deste documento.
 
 ## Registro de imagens aprovado
 
@@ -224,7 +239,7 @@ Nas execuções E2E automatizadas, cada teste que falhar poderá ter até uma re
 
 Uma execução de homologação com teste instável não qualifica a combinação de imagens para produção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação; o sucesso isolado da repetição não substitui essa validação.
 
-As evidências da falha original e da repetição, quando realizada, devem ser preservadas e vinculadas à execução. Formato, prazo de retenção e controle de acesso aos artefatos ainda serão detalhados. A recuperação após falha no smoke de produção segue a política manual abaixo.
+As evidências da falha original e da repetição, quando realizada, devem ser preservadas por 30 dias e vinculadas à execução, com o resultado resumido mantido durante toda a vida do projeto. Formato, armazenamento e controle de acesso aos artefatos ainda serão detalhados. A recuperação após falha no smoke de produção segue a política manual abaixo.
 
 ## Recuperação manual após falha em produção — política aprovada
 
@@ -358,7 +373,7 @@ A entrada externa continua pelo Cloudflare Tunnel. Os arquivos de Compose e a co
 
 ## Componentes e detalhes propostos
 - Convenções de nomes e tags das imagens e rastreabilidade dos commits; a promoção por identidade exata das mesmas imagens homologadas, sem novo build, está confirmada.
-- Formatos e caminhos do manifesto versionado no infra e do registro automático de implantação; o conteúdo mínimo e a separação entre entrega planejada e resultado executado estão aprovados. Armazenamento, retenção e consulta das evidências ainda serão detalhados.
+- Formatos e caminhos do manifesto versionado no infra e do registro automático de implantação; o conteúdo mínimo e a separação entre entrega planejada e resultado executado estão aprovados. Armazenamento e consulta ainda serão detalhados; os prazos de retenção do histórico resumido e das evidências detalhadas estão aprovados.
 - Detalhes de provisionamento de homologação e produção no mesmo servidor, com serviços e dados separados conforme a organização aprovada; endereços, limites de recursos e configuração das políticas do Cloudflare Access ainda serão definidos.
 
 Os nomes dos workflows, as permissões, o detalhamento dos eventos e as ferramentas, os comandos e as configurações dos checks ainda serão fechados. Acionamento manual das publicações, verificações obrigatórias dos quatro repositórios, limites de cobertura de frontend/backend, ferramenta e distribuição E2E já foram escolhidos.
@@ -377,10 +392,10 @@ O fluxo de branches e o acionamento manual de homologação e produção estão 
 
 ## Pontos a fechar
 
-- Formato técnico e caminhos do manifesto; armazenamento, retenção e consulta dos registros automáticos de implantação e das evidências, preservando o conteúdo mínimo aprovado.
+- Formato técnico e caminhos do manifesto; armazenamento, consulta e mecanismo de expiração dos registros e evidências, preservando os conteúdos e prazos de retenção aprovados.
 - Ferramentas, comandos e configurações dos checks de infraestrutura e E2E, incluindo a seleção de cenários, o navegador e as referências das aplicações para o smoke de PR. As verificações obrigatórias dos quatro repositórios e a distribuição E2E por etapa já estão aprovadas.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
-- Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e retenção; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
+- Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e configuração da retenção de 30 dias das evidências; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
 - Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
 - Destinatário e mecanismo dos alertas por e-mail, implementação e periodicidade da detecção e critérios técnicos de validade das cópias; condições de alerta aprovadas: falha de backup, ausência de cópia válida nas últimas 24 horas e reprovação de teste de recuperação.
