@@ -25,11 +25,11 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 
 | ID | Jornada | Cenário e resultado esperado | Suite |
 | --- | --- | --- | --- |
-| E2E-001 | J01 | Cadastro válido cria conta aguardando confirmação; ativação permite acesso à gestão | S |
+| E2E-001 | J01 | Cadastro com senha válida de 8 a 64 caracteres, incluindo pelo menos uma maiúscula, um número e um caractere especial, cria conta aguardando confirmação; ativação permite acesso à gestão. Cobrir os limites inclusivos e a rejeição de senhas fora do comprimento ou sem algum requisito obrigatório | S |
 | E2E-002 | J01 | Conta ainda não ativada não consegue criar bolão | R |
-| E2E-003 | J02 | Organizador recupera senha por link enviado ao e-mail e entra com a nova senha | S |
+| E2E-003 | J02 | Organizador recupera senha por link enviado ao e-mail e entra com a nova senha; a redefinição exige senha de 8 a 64 caracteres, com pelo menos uma maiúscula, um número e um caractere especial, conforme a política do cadastro | S |
 | E2E-004 | J02 | Link de recuperação expirado ou já usado não permite redefinir a senha | R |
-| E2E-005 | J02 | Sair encerra o acesso autenticado à gestão | R |
+| E2E-005 | J02 | Sair encerra o acesso autenticado à gestão; a sessão tem duração máxima de 1 hora, correspondente à validade do token. Token expirado não autoriza acesso à gestão nem às rotas autenticadas, exigindo novo login | R |
 | E2E-006 | J03/J04 | Organizador configura modalidade, concurso manual, datas, preço, rateio, limite e Pix; abre e compartilha o bolão | S |
 | E2E-007 | J03/J04 | Após abrir, modalidade, número do concurso, preço, rateio, limite por envio, apelido, chave Pix, favorecido e prazo de pagamento ficam fixos | R |
 | E2E-008 | J03 | Descrição e instruções podem ser alteradas após a abertura; o histórico registra a edição | R |
