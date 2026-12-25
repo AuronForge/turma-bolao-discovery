@@ -116,7 +116,7 @@ O organizador escolhe a modalidade e informa manualmente o número do concurso e
 | Instruções adicionais | Opcionais; editáveis após a abertura, com histórico |
 | Preço por jogo | Definido pelo organizador; fixo após a abertura |
 | Regra de rateio | Escolhida pelo organizador; fixa após a abertura |
-| Limite de jogos por envio | Definido pelo organizador; fixo após a abertura |
+| Limite de jogos por envio | Definido pelo organizador como inteiro de 1 a 10, inclusive; fixo após a abertura |
 | Prazo de recebimento de envios | Data/hora de encerramento automático; pode ser prorrogado enquanto o bolão estiver aberto, com histórico e aviso na página |
 | Prazo de pagamento | Data/hora próprias, definidas pelo organizador na configuração; fixas após a abertura |
 | Pagamento | Somente Pix no MVP |
@@ -145,13 +145,21 @@ A prorrogação dos envios e a correção da data/hora do sorteio também devem 
 
 1. Acessar o link e consultar as condições do bolão.
 2. Informar nome completo, WhatsApp com DDD e e-mail.
-3. Preencher um ou mais jogos simples da modalidade, respeitando o limite por envio definido no bolão.
+3. Preencher um ou mais jogos simples da modalidade, respeitando o limite por envio definido no bolão, que deve estar entre 1 e 10 jogos.
 4. Revisar os dados, os jogos e o valor total.
 5. Concluir o envio.
 6. Receber resumo na tela e comprovante em imagem PNG, inicialmente Aguardando confirmação de pagamento.
 7. Baixar a imagem e encaminhá-la ao WhatsApp do organizador.
 
 O comprovante contém identificador, dados do participante, modalidade, concurso, jogos, valor, regra de rateio e instruções de pagamento, incluindo o prazo configurado.
+
+**Limite de jogos por envio:**
+
+- O teto da plataforma no MVP é de 10 jogos por envio, nas três modalidades.
+- O organizador define para cada bolão um limite inteiro de 1 a 10, inclusive; esse limite fica fixo após a abertura.
+- Um envio deve respeitar o limite configurado e o teto da plataforma. A validação ocorre na interface e no backend.
+- A pessoa pode continuar fazendo vários envios, cada um com identificador, comprovante e situação de pagamento próprios.
+- A geração e a legibilidade do PNG serão validadas também para o limite de 10 jogos.
 
 **Identificação e vários envios:**
 
@@ -290,7 +298,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 
 - Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
 - Implementação dos limites aprovados de login e solicitações de e-mail, limites adicionais por IP, janelas de contagem, textos das respostas, definição operacional de atividade, expiração e invalidação das sessões e aplicação da padronização aprovada de contatos. As regras de tentativas, reenvio, resposta genérica e normalização estão aprovadas nas seções correspondentes.
-- Limites técnicos de payload e geração de imagens para envios grandes.
+- Limites técnicos de payload e parâmetros de geração e legibilidade das imagens. O teto de 10 jogos por envio e a configuração inteira de 1 a 10 por bolão estão aprovados para as três modalidades do MVP.
 - Concorrência entre fechamento, envio, cancelamento, confirmação e finalização.
 - Persistência do histórico e identificação das versões de resultado/composição.
 - Integração de e-mail e isolamento dos testes de desenvolvimento.
