@@ -30,7 +30,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-003 | J02 | Organizador recupera senha por link de uso único enviado ao e-mail, dentro da validade de 30 minutos; solicitar o link preserva as sessões existentes. Concluir a redefinição invalida todas elas e exige novo login com a nova senha. A nova senha deve cumprir a política do cadastro: 8 a 64 caracteres, pelo menos uma maiúscula, um número e um caractere especial | S |
 | E2E-004 | J02 | Link de recuperação vencido após 30 minutos ou já consumido em uma redefinição bem-sucedida não permite redefinir a senha novamente | R |
 | E2E-005 | J02 | Sair encerra o acesso autenticado à gestão. A sessão termina ao atingir 30 minutos sem atividade ou 1 hora desde o login, o que ocorrer primeiro. Uma sessão encerrada por inatividade ou token expirado não autoriza acesso à gestão nem às rotas autenticadas, exigindo novo login; atividade não estende o limite máximo de 1 hora | R |
-| E2E-006 | J03/J04 | Organizador configura modalidade, concurso manual, datas, preço, rateio, limite e Pix; abre e compartilha o bolão | S |
+| E2E-006 | J03/J04 | Organizador configura modalidade, concurso manual, datas, preço, rateio, limite inteiro de 1 a 10 jogos por envio e Pix; abre e compartilha o bolão | S |
 | E2E-007 | J03/J04 | Após abrir, modalidade, número do concurso, preço, rateio, limite por envio, apelido, chave Pix, favorecido e prazo de pagamento ficam fixos | R |
 | E2E-008 | J03 | Descrição e instruções podem ser alteradas após a abertura; o histórico registra a edição | R |
 | E2E-009 | J05 | Envio válido para cada modalidade cria comprovante pendente com a quantidade simples de dezenas correta | S |
@@ -44,10 +44,10 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-017 | J05 | Combinação de comprovante cancelado pode ser enviada novamente enquanto o bolão está aberto | R |
 | E2E-018 | J05 | E-mails diferentes podem enviar a mesma combinação no mesmo bolão | R |
 | E2E-019 | J05 | Agrupamento e bloqueio de repetição de um bolão não impedem o envio da pessoa em outro bolão | R |
-| E2E-020 | J05 | Um envio respeita o limite de jogos configurado pelo organizador; quantidade acima do limite é recusada | R |
+| E2E-020 | J03/J05 | Configuração aceita limite inteiro de 1 a 10 jogos por envio e recusa zero, valores acima de 10 ou fracionários. O envio respeita o limite do bolão e o teto de 10; excesso é recusado na interface e no backend, inclusive por chamada direta à API. Cobrir os limites inferior e superior nas três modalidades | R |
 | E2E-021 | J05 | Revisão e comprovante apresentam o total consistente com a quantidade de jogos e o preço do bolão | S |
 | E2E-022 | J05 | Resposta perdida após gravação e nova tentativa recuperam o mesmo comprovante, sem duplicar participação | R |
-| E2E-023 | J05 | Após concluir, resumo e PNG correspondem ao envio persistido e apresentam Aguardando confirmação de pagamento | S |
+| E2E-023 | J05 | Após concluir, resumo e PNG correspondem ao envio persistido e apresentam Aguardando confirmação de pagamento; validar geração e legibilidade com 1 e 10 jogos nas três modalidades, quando o limite do bolão permitir | S |
 | E2E-024 | J05/J07 | Jogo enviado fica imutável; correção exige cancelamento e novo envio antes do encerramento | R |
 | E2E-025 | J05 | Página pública não revela dados dos envios anteriores ao informar um e-mail já usado | R |
 | E2E-026 | J06 | Organizador registra recebimento integral após conferência e o comprovante fica confirmado | S |
