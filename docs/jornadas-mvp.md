@@ -20,6 +20,21 @@ Este documento registra comportamentos acordados e identifica pendências. Não 
 
 As quantidades da tabela delimitam o formato aceito no MVP. A validação específica das faixas de premiação será detalhada com a implementação da apuração.
 
+## Padronização de contatos aprovada
+
+| Campo | Regra aprovada |
+| --- | --- |
+| E-mail | Remover espaços no início e no fim e comparar sem diferenciar maiúsculas de minúsculas |
+| Pontos e sufixos `+` no e-mail | Permanecem parte do endereço e não são removidos |
+| WhatsApp | Exigir DDD e comparar somente os dígitos, desconsiderando a máscara |
+| Dados de cada envio | Preservar os dados informados no comprovante e usar a versão normalizada para comparações e agrupamento |
+
+A regra de e-mail vale para a identificação das contas de organizador, o login, as solicitações de e-mail e seus limites e o agrupamento das participações dentro de cada bolão. Variações apenas de maiúsculas ou espaços externos correspondem ao mesmo e-mail normalizado.
+
+Pontos e sufixos `+` são preservados, sem regras específicas de provedores. Por exemplo, `Ana@Exemplo.com` e `ana@exemplo.com` correspondem ao mesmo e-mail; `ana+grupo@exemplo.com` permanece distinto de `ana@exemplo.com`.
+
+Uma diferença apenas na máscara do WhatsApp não caracteriza divergência de contato. Uma diferença nos dígitos continua sujeita à conferência prevista em J05. A normalização para comparação não reescreve os dados originais de cada envio.
+
 ## J01 — Cadastro e ativação do organizador
 
 **Objetivo:** permitir que uma pessoa obtenha acesso para organizar bolões.
@@ -142,9 +157,9 @@ O comprovante contém identificador, dados do participante, modalidade, concurso
 
 - Uma pessoa pode fazer vários envios no mesmo bolão.
 - Cada envio possui identificador, comprovante, jogos, valor e situação de pagamento próprios.
-- O agrupamento de participantes usa o e-mail dentro de cada bolão.
+- O agrupamento de participantes usa o e-mail normalizado dentro de cada bolão, conforme a padronização aprovada.
 - E-mail e telefone têm validação de formato; o e-mail do participante não exige confirmação.
-- Um novo envio com o mesmo e-mail e nome ou WhatsApp divergentes é aceito e sinalizado ao organizador.
+- Um novo envio com o mesmo e-mail normalizado e nome ou WhatsApp divergentes é aceito e sinalizado ao organizador. No WhatsApp, a comparação usa somente os dígitos; diferenças apenas na máscara não geram divergência.
 - Cada comprovante preserva os dados daquele envio.
 - Quando houver divergência sinalizada, o organizador deve registrar a conferência manual e uma observação antes de confirmar o pagamento do comprovante.
 - A conferência fica no histórico, com identificação do organizador, data/hora e observação. Ela não altera os dados originais dos comprovantes nem o agrupamento por e-mail.
@@ -152,7 +167,7 @@ O comprovante contém identificador, dados do participante, modalidade, concurso
 
 **Combinações repetidas:**
 
-- Para o mesmo e-mail no mesmo bolão, uma combinação já presente em comprovante pendente ou confirmado é bloqueada, inclusive em outro envio.
+- Para o mesmo e-mail normalizado no mesmo bolão, uma combinação já presente em comprovante pendente ou confirmado é bloqueada, inclusive em outro envio.
 - A ordem de seleção das dezenas não torna a combinação diferente.
 - Comprovantes cancelados não impedem novo envio da combinação.
 - Pessoas identificadas por e-mails diferentes podem informar combinações iguais.
@@ -274,7 +289,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 ## Refinamento técnico posterior
 
 - Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
-- Implementação dos limites aprovados de login e solicitações de e-mail, limites adicionais por IP, janelas de contagem, textos das respostas, definição operacional de atividade, expiração e invalidação das sessões e normalização do e-mail e dos contatos. As regras de tentativas, reenvio e resposta genérica estão aprovadas na seção correspondente.
+- Implementação dos limites aprovados de login e solicitações de e-mail, limites adicionais por IP, janelas de contagem, textos das respostas, definição operacional de atividade, expiração e invalidação das sessões e aplicação da padronização aprovada de contatos. As regras de tentativas, reenvio, resposta genérica e normalização estão aprovadas nas seções correspondentes.
 - Limites técnicos de payload e geração de imagens para envios grandes.
 - Concorrência entre fechamento, envio, cancelamento, confirmação e finalização.
 - Persistência do histórico e identificação das versões de resultado/composição.
