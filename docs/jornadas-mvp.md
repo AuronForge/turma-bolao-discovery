@@ -32,7 +32,7 @@ As quantidades da tabela delimitam o formato aceito no MVP. A validação espec�
 4. Confirmar o e-mail.
 5. A conta fica ativa e pode acessar a gestão e criar bolões.
 
-A criação de bolões fica bloqueada antes da ativação. O link de ativação é válido por 24 horas e de uso único; links expirados ou já consumidos não ativam a conta. Reenvio da ativação, e-mail já cadastrado e falha de envio compõem os cenários alternativos a detalhar. Textos de resposta e limites de reenvio serão definidos no refinamento técnico.
+A criação de bolões fica bloqueada antes da ativação. O link de ativação é válido por 24 horas e de uso único; links expirados ou já consumidos não ativam a conta. O reenvio segue os limites de e-mail aprovados abaixo; um novo link emitido invalida o anterior da mesma finalidade. E-mail já cadastrado e falha de envio compõem os cenários alternativos a detalhar. Os textos específicos das respostas serão definidos no refinamento técnico, preservando a resposta genérica nas solicitações de e-mail.
 
 ## J02 — Login, saída e recuperação de senha
 
@@ -44,7 +44,7 @@ A criação de bolões fica bloqueada antes da ativação. O link de ativação 
 - Para recuperar a senha, informa o e-mail e recebe um link válido por 30 minutos, de uso único. Solicitar esse link não encerra as sessões existentes.
 - O link permite definir uma nova senha, respeitando a mesma política de comprimento e composição do cadastro.
 - A redefinição concluída invalida todas as sessões existentes e exige novo login com a nova senha.
-- Links de recuperação expirados ou já consumidos não permitem redefinir a senha. Limites de tentativas e mensagens serão definidos no refinamento técnico.
+- Links de recuperação expirados, já consumidos ou substituídos por um novo link da mesma finalidade não permitem redefinir a senha. As solicitações de recuperação seguem os limites e a resposta genérica definidos abaixo; os textos específicos serão detalhados no refinamento técnico.
 
 A recuperação autônoma por e-mail está aprovada.
 
@@ -68,6 +68,22 @@ Uma ativação ou redefinição de senha bem-sucedida consome o respectivo link,
 
 A sessão termina no primeiro limite atingido: 30 minutos sem atividade ou 1 hora desde o login. A solicitação do link de recuperação preserva as sessões; a invalidação de todas elas ocorre somente após a redefinição bem-sucedida da senha.
 
+
+### Limites de login e solicitações de e-mail aprovados
+
+| Item | Regra aprovada |
+| --- | --- |
+| Tentativas de login | Após 5 tentativas incorretas em 15 minutos por conta, pausar novas tentativas por 15 minutos |
+| Intervalo entre solicitações de e-mail | Mínimo de 60 segundos, por endereço e por finalidade |
+| Quantidade de solicitações de e-mail | Máximo de 5 por hora, por endereço e por finalidade |
+| Reenvio de link | Um novo link emitido invalida o anterior da mesma finalidade |
+| Resposta das solicitações de e-mail | Genérica, sem revelar se o endereço está cadastrado |
+
+Os limites de e-mail aplicam-se às solicitações de ativação e recuperação de senha, avaliadas separadamente por endereço e por finalidade. A pausa de login restringe novas tentativas daquela conta e preserva as sessões que já estavam abertas.
+
+A emissão de um link de recuperação continua sem encerrar sessões. Todas as sessões são invalidadas somente após a redefinição bem-sucedida da senha, conforme J02.
+
+Os limites adicionais por IP, a implementação das janelas de contagem e os textos específicos das respostas serão definidos na implementação.
 
 ## J03 — Configurar um bolão
 
@@ -258,7 +274,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 ## Refinamento técnico posterior
 
 - Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
-- Reenvio de links, limites de tentativas, definição operacional de atividade, implementação da expiração e da invalidação das sessões e normalização do e-mail e dos contatos. Já aprovados: inatividade de 30 minutos, sessão e token de no máximo 1 hora, invalidação de todas as sessões após redefinição concluída e links de uso único com validade de 24 horas para ativação e 30 minutos para recuperação.
+- Implementação dos limites aprovados de login e solicitações de e-mail, limites adicionais por IP, janelas de contagem, textos das respostas, definição operacional de atividade, expiração e invalidação das sessões e normalização do e-mail e dos contatos. As regras de tentativas, reenvio e resposta genérica estão aprovadas na seção correspondente.
 - Limites técnicos de payload e geração de imagens para envios grandes.
 - Concorrência entre fechamento, envio, cancelamento, confirmação e finalização.
 - Persistência do histórico e identificação das versões de resultado/composição.
