@@ -82,6 +82,10 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-055 | J09 | Ausência de jogos válidos premiados registra Sem premiação, com parcelas e resíduo zerados | R |
 | E2E-056 | J09 | Jogos válidos premiados e participantes elegíveis exigem valor positivo para calcular o rateio; zero ou ausência de valor impedem concluir o cálculo | R |
 | E2E-057 | J09 | Valor negativo ou inválido impede concluir a apuração financeira | R |
+| E2E-058 | J02 | A quinta tentativa de login incorreta em uma janela de 15 minutos por conta aciona uma pausa de 15 minutos nas novas tentativas; as sessões já abertas permanecem válidas e outra conta mantém sua contagem independente | R |
+| E2E-059 | J01/J02 | Solicitações de e-mail respeitam intervalo mínimo de 60 segundos e máximo de 5 por hora, por endereço e por finalidade; cobrir ativação e recuperação, excesso de solicitações e independência entre endereços e finalidades | R |
+| E2E-060 | J01/J02 | Emitir novo link de ativação ou recuperação invalida o anterior da mesma finalidade; o novo link respeita sua validade e uso único e não invalida links de outra finalidade | R |
+| E2E-061 | J01/J02 | Solicitações de e-mail retornam resposta genérica para endereços cadastrados e não cadastrados, sem revelar a existência da conta | R |
 
 ## Verificações técnicas propostas
 
