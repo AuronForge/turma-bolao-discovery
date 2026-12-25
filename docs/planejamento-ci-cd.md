@@ -29,6 +29,7 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
 | Fluxo de branches dos repositórios de implementação | feature → develop → release → main, com hotfix a partir de main |
 | Nomes das branches de história | `feature/<ID>-<nome-da-historia>` |
+| Método de merge dos PRs de implementação | Merge commit em todos os fluxos aprovados |
 | Validações em PRs | Automáticas |
 | Orquestrador | GitHub Actions |
 | Execução de CI | Runners hospedados pelo GitHub |
@@ -106,9 +107,11 @@ A política abaixo aplica-se aos repositórios de backend, frontend, infraestrut
 | `develop` | Integrar as alterações aprovadas e servir de base à preparação da release |
 | `release/<versao>` | Preparar e corrigir a versão candidata à homologação, com PR de liberação para `main` |
 | `main` | Manter o código das versões liberadas para produção |
-| `hotfix/<ID>-<descricao>` | Corrigir um problema urgente a partir de `main`, com PR para `main` e incorporação da correção também em `develop` e nas releases em andamento |
+| `hotfix/<ID>-<descricao>` | Corrigir um problema urgente a partir de `main`, com PR para `main` e PR para `develop` |
 
-O fluxo normal é **feature → develop → release → main**, com revisão por PR nas incorporações. O identificador e o nome da história compõem a branch de implementação; releases usam a versão, e hotfixes usam o identificador e a descrição da correção.
+O fluxo normal é **feature/* → develop → release/* → main**, com revisão por PR nas incorporações. Hotfixes partem de `main` e são incorporados em `main` e `develop`. O identificador e o nome da história compõem a branch de implementação; releases usam a versão, e hotfixes usam o identificador e a descrição da correção.
+
+Todos os PRs desses fluxos devem ser integrados por **merge commit**, preservando os commits da branch e registrando sua integração. Essa escolha vale para os repositórios de backend, frontend, infraestrutura e E2E.
 
 A homologação qualifica a versão candidata preparada na release. A liberação para `main` mantém o acionamento manual da publicação em produção e os gates já aprovados. O fluxo de hotfix também preserva as verificações e o acionamento manual das publicações.
 
@@ -116,7 +119,7 @@ A promoção continua utilizando as mesmas imagens aprovadas em homologação, p
 
 O repositório de discovery mantém seu processo de documentação em branch própria com PR para `main`, conforme [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-Métodos de merge, proteções, permissões e nomes dos checks serão detalhados na implementação. Esta decisão registra a política; não cria branches ou configura proteções nos repositórios de implementação nesta etapa.
+O método de merge commit está aprovado. Proteções, permissões, nomes dos checks e a configuração das opções de merge serão detalhados na implementação. Esta decisão registra a política; não cria branches ou configura proteções nos repositórios de implementação nesta etapa.
 
 ## Orquestração e execução aprovadas
 
@@ -386,9 +389,9 @@ Os nomes dos workflows, as permissões, o detalhamento dos eventos e as ferramen
 | Integração | Merge em develop | Artefatos por commit e smoke em ambiente temporário |
 | Homologação | Acionamento manual para uma versão candidata com verificações aprovadas | Combinação de versões fixada e regressão E2E |
 | Produção | Acionamento manual após incorporação à main e verificações aprovadas | Promoção dos artefatos homologados e smoke |
-| Correção urgente | `hotfix/<ID>-<descricao>` a partir de `main`, com PR para `main` | Validações e incorporação da correção também em `develop` e nas releases em andamento |
+| Correção urgente | `hotfix/<ID>-<descricao>` a partir de `main`, com PRs para `main` e `develop` | Validações e incorporação por merge commit nos dois destinos |
 
-O fluxo de branches e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, os métodos de merge, as proteções, as permissões e os comandos e configurações dos checks continuam em refinamento.
+O fluxo de branches, o uso de merge commit em todos os PRs de implementação e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, as proteções, as permissões e os comandos e configurações dos checks continuam em refinamento.
 
 ## Pontos a fechar
 
