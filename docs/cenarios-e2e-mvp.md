@@ -37,10 +37,10 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-010 | J05 | Quantidade incorreta de dezenas, repetição dentro do jogo ou número fora da modalidade bloqueiam o envio | R |
 | E2E-011 | J05 | Nome, WhatsApp com DDD e e-mail são obrigatórios; formato inválido impede concluir | R |
 | E2E-012 | J05 | Pessoa sem conta envia a participação sem login e sem confirmação de e-mail | S |
-| E2E-013 | J05 | Dois envios com o mesmo e-mail no mesmo bolão geram dois comprovantes agrupados para a mesma pessoa | R |
-| E2E-014 | J05 | Mesmo e-mail com nome ou WhatsApp divergente é aceito e sinalizado; cada comprovante mantém os dados do envio | R |
+| E2E-013 | J05 | Dois envios com o mesmo e-mail normalizado no mesmo bolão geram comprovantes agrupados para a mesma pessoa; variar maiúsculas ou espaços externos não altera o agrupamento, e cada comprovante preserva os dados informados no envio | R |
+| E2E-014 | J05 | Mesmo e-mail normalizado com nome ou dígitos do WhatsApp divergentes é aceito e sinalizado; diferenças apenas na máscara do WhatsApp não geram divergência. Cada comprovante mantém os dados originais do envio | R |
 | E2E-015 | J05 | Mesma combinação repetida no próprio envio é bloqueada, inclusive com dezenas em outra ordem | R |
-| E2E-016 | J05 | Combinação já presente em comprovante pendente ou confirmado do mesmo e-mail e bolão é bloqueada em novo envio | R |
+| E2E-016 | J05 | Combinação já presente em comprovante pendente ou confirmado do mesmo e-mail normalizado e bolão é bloqueada em novo envio, inclusive com variações apenas de maiúsculas ou espaços externos no e-mail | R |
 | E2E-017 | J05 | Combinação de comprovante cancelado pode ser enviada novamente enquanto o bolão está aberto | R |
 | E2E-018 | J05 | E-mails diferentes podem enviar a mesma combinação no mesmo bolão | R |
 | E2E-019 | J05 | Agrupamento e bloqueio de repetição de um bolão não impedem o envio da pessoa em outro bolão | R |
@@ -86,6 +86,8 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-059 | J01/J02 | Solicitações de e-mail respeitam intervalo mínimo de 60 segundos e máximo de 5 por hora, por endereço e por finalidade; cobrir ativação e recuperação, excesso de solicitações e independência entre endereços e finalidades | R |
 | E2E-060 | J01/J02 | Emitir novo link de ativação ou recuperação invalida o anterior da mesma finalidade; o novo link respeita sua validade e uso único e não invalida links de outra finalidade | R |
 | E2E-061 | J01/J02 | Solicitações de e-mail retornam resposta genérica para endereços cadastrados e não cadastrados, sem revelar a existência da conta | R |
+| E2E-062 | J01/J02 | Maiúsculas e espaços externos no e-mail são desconsiderados na identificação da conta, no login, nas solicitações de e-mail e nos limites por endereço; essas variações não criam outra identificação nem reiniciam as contagens | R |
+| E2E-063 | J01/J02/J05 | Pontos e sufixos `+` permanecem na normalização do e-mail; endereços que diferem por esses elementos mantêm identificações e agrupamentos distintos, sem aplicar equivalências específicas de provedores | R |
 
 ## Verificações técnicas propostas
 
