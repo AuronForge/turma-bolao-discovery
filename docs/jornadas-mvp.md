@@ -40,9 +40,11 @@ A criação de bolões fica bloqueada antes da ativação. O link de ativação 
 
 - O organizador entra com sua conta ativa e pode encerrar a sessão.
 - A sessão tem duração máxima de 1 hora, correspondente ao tempo de vida do token de autenticação. Ao expirar, o token deixa de autorizar o acesso e é necessário novo login.
-- Para recuperar a senha, informa o e-mail e recebe um link válido por 30 minutos, de uso único.
+- A sessão também é encerrada após 30 minutos sem atividade. Vale o limite que ocorrer primeiro: 30 minutos de inatividade ou 1 hora desde o login.
+- Para recuperar a senha, informa o e-mail e recebe um link válido por 30 minutos, de uso único. Solicitar esse link não encerra as sessões existentes.
 - O link permite definir uma nova senha, respeitando a mesma política de comprimento e composição do cadastro.
-- Links de recuperação expirados ou já consumidos não permitem redefinir a senha. Limites de tentativas, comportamento das sessões anteriores após redefinição e mensagens serão definidos no refinamento técnico.
+- A redefinição concluída invalida todas as sessões existentes e exige novo login com a nova senha.
+- Links de recuperação expirados ou já consumidos não permitem redefinir a senha. Limites de tentativas e mensagens serão definidos no refinamento técnico.
 
 A recuperação autônoma por e-mail está aprovada.
 
@@ -55,6 +57,8 @@ A recuperação autônoma por e-mail está aprovada.
 | Número | Pelo menos um |
 | Caractere especial | Pelo menos um |
 | Duração máxima da sessão | 1 hora, correspondente ao tempo de vida do token |
+| Inatividade | Encerrar a sessão após 30 minutos sem atividade |
+| Redefinição da senha concluída | Invalidar todas as sessões existentes e exigir novo login |
 | Link de ativação | Validade de 24 horas, de uso único |
 | Link de recuperação de senha | Validade de 30 minutos, de uso único |
 
@@ -62,7 +66,7 @@ A política de senha aplica-se ao cadastro e à redefinição. A lista de caract
 
 Uma ativação ou redefinição de senha bem-sucedida consome o respectivo link, impedindo sua reutilização.
 
-O limite de 30 minutos de inatividade e o encerramento de todas as sessões após redefinição da senha permanecem propostas a confirmar. A duração máxima da sessão e do token está aprovada em 1 hora e é distinta de um eventual limite de inatividade.
+A sessão termina no primeiro limite atingido: 30 minutos sem atividade ou 1 hora desde o login. A solicitação do link de recuperação preserva as sessões; a invalidação de todas elas ocorre somente após a redefinição bem-sucedida da senha.
 
 
 ## J03 — Configurar um bolão
@@ -254,7 +258,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 ## Refinamento técnico posterior
 
 - Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
-- Reenvio de links, limites de tentativas e de inatividade, tratamento das sessões após redefinição da senha e normalização do e-mail e dos contatos. Validades dos links já aprovadas: ativação de 24 horas e recuperação de 30 minutos, ambos de uso único.
+- Reenvio de links, limites de tentativas, definição operacional de atividade, implementação da expiração e da invalidação das sessões e normalização do e-mail e dos contatos. Já aprovados: inatividade de 30 minutos, sessão e token de no máximo 1 hora, invalidação de todas as sessões após redefinição concluída e links de uso único com validade de 24 horas para ativação e 30 minutos para recuperação.
 - Limites técnicos de payload e geração de imagens para envios grandes.
 - Concorrência entre fechamento, envio, cancelamento, confirmação e finalização.
 - Persistência do histórico e identificação das versões de resultado/composição.
