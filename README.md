@@ -15,7 +15,7 @@ Refinamento em andamento. A documentação distingue decisões confirmadas, prop
 | Arquivo | Conteúdo |
 | --- | --- |
 | [Jornadas do MVP](docs/jornadas-mvp.md) | Nove jornadas e regras de produto confirmadas |
-| [Cenários E2E](docs/cenarios-e2e-mvp.md) | 63 cenários funcionais candidatos e oito verificações técnicas propostas |
+| [Cenários E2E](docs/cenarios-e2e-mvp.md) | 66 cenários funcionais candidatos e oito verificações técnicas propostas |
 | [Pendências](docs/pendencias.md) | P01 a P05 resolvidas; refinamento técnico em andamento |
 | [Backlog de evoluções](docs/backlog-evolucoes.md) | Expansões pós-MVP e intenção de cobrança futura |
 | [Planejamento de CI/CD](docs/planejamento-ci-cd.md) | Contexto técnico confirmado e fluxos ainda propostos |
