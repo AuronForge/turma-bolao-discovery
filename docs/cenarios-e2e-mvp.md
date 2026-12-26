@@ -91,6 +91,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-064 | J03 | Duas abas alteram um rascunho a partir do mesmo estado; a alteração válida já gravada é preservada, e salvar a versão desatualizada exige recarregar e revisar, sem sobrescrita silenciosa | R |
 | E2E-065 | J06/J07 | Confirmação e cancelamento simultâneos do mesmo comprovante aceitam a primeira alteração válida gravada; a outra ação exige recarregar e revisar o estado atual antes de uma nova tentativa | R |
 | E2E-066 | J03/J06/J07/J08 | Falha na gravação da alteração ou do histórico desfaz a operação inteira; não ficam dados alterados sem histórico nem evento que indique uma operação não realizada | R |
+| E2E-067 | J05 | Após gravar o envio, falha na geração do PNG preserva a participação e mantém resumo e identificador na tela. Tentar gerar novamente produz a imagem do mesmo comprovante, com os mesmos jogos e valor, sem criar outra participação | R |
 
 ## Verificações técnicas propostas
 
@@ -102,7 +103,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-002 | Backend recalcula valores e valida modalidade, limites e prazos, sem confiar apenas na interface |
 | TEC-003 | Envios concorrentes não ultrapassam as regras de combinação repetida, nem duplicam uma requisição idempotente |
 | TEC-004 | Finalização concorrente com confirmação/cancelamento verifica o estado atualizado, exige envios encerrados, bloqueia pendências e mantém composição consistente e identificável; alterações posteriores da composição exigem reabertura explícita |
-| TEC-005 | Falha na geração/entrega da imagem preserva o identificador já gravado para recuperação sem novo envio indevido |
+| TEC-005 | Falha na geração do PNG após a gravação mantém a participação, o resumo e o identificador; Tentar gerar novamente repete apenas a geração da imagem do mesmo comprovante, preservando jogos e valor sem duplicação |
 | TEC-006 | Nginx roteia frontend e API em `/api/v1` e mantém aplicação/banco sem publicação direta de portas externas |
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
 | TEC-008 | Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido |
