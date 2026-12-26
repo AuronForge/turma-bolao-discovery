@@ -108,6 +108,17 @@ A emissão de um link de recuperação continua sem encerrar sessões. Todas as 
 
 Os limites adicionais por IP, a implementação das janelas de contagem e os textos específicos das respostas serão definidos na implementação.
 
+### E-mails de ativação e recuperação por ambiente aprovados
+
+| Ambiente | Comportamento aprovado |
+| --- | --- |
+| Desenvolvimento, CI e homologação | Capturar as mensagens em uma caixa de testes consultável pela equipe, sem entrega externa |
+| Produção | Enviar aos destinatários reais pelo serviço configurado |
+
+Os ambientes de teste usam dados sintéticos para validar links e falhas de envio. O serviço específico, as configurações e o acesso à caixa de testes serão definidos na implementação.
+
+Esta separação aplica-se aos e-mails de ativação e recuperação de senha. Os alertas técnicos de backup seguem sua política específica no planejamento de CI/CD.
+
 ## J03 — Configurar um bolão
 
 **Objetivo:** preparar as condições apresentadas aos participantes.
@@ -370,7 +381,7 @@ O catálogo de endpoints, os schemas, os tipos e a estrutura detalhada de `field
 - Limites técnicos de payload e parâmetros de geração e legibilidade das imagens. Já aprovados: teto de 10 jogos por envio nas três modalidades, limite configurável de 1 a 10 por bolão e nova tentativa de geração do PNG sobre o mesmo comprovante gravado, mantendo resumo, identificador, jogos e valor sem duplicar participação.
 - Mecanismos de concorrência entre fechamento, envio, cancelamento, confirmação e finalização. Já aprovados: rejeitar alterações com dados desatualizados, preservar a primeira alteração válida nos conflitos, revalidar o estado ao finalizar a conferência e gravar alteração e histórico de forma atômica.
 - Implementação da persistência atômica do histórico, formato dos identificadores e representação das versões. Já aprovados: gravação conjunta sem efeitos parciais, composição versionada a cada finalização e apuração vinculada à composição, ao resultado e ao valor usados, com preservação das anteriores no histórico.
-- Integração de e-mail, mecanismos de falha e reenvio e isolamento dos testes de desenvolvimento. Já aprovado para falha de ativação após o cadastro: preservar a conta pendente, orientar Reenviar ativação nos limites definidos e reutilizar a mesma conta, mantendo a criação de bolões bloqueada até confirmar o e-mail.
+- Serviço e configurações da integração de e-mail, mecanismos de falha e reenvio e acesso à caixa de testes. Já aprovados: captura de ativação e recuperação em desenvolvimento, CI e homologação, sem entrega externa; entrega real em produção. Na falha de ativação após o cadastro, preservar a conta pendente e permitir reenvio nos limites definidos, reutilizando a conta.
 - Catálogo de endpoints, schemas, tipos, estrutura detalhada de `fields`, códigos de erro, status HTTP e correlação com logs, sem expor dados de outros organizadores ou participantes. Documentação em OpenAPI e padrão de erros com `code`, `message`, `fields` quando aplicável e `requestId` já aprovados.
 
 ## Contexto técnico e CI/CD
