@@ -47,7 +47,15 @@ Uma diferença apenas na máscara do WhatsApp não caracteriza divergência de c
 4. Confirmar o e-mail.
 5. A conta fica ativa e pode acessar a gestão e criar bolões.
 
-A criação de bolões fica bloqueada antes da ativação. O link de ativação é válido por 24 horas e de uso único; links expirados ou já consumidos não ativam a conta. O reenvio segue os limites de e-mail aprovados abaixo; um novo link emitido invalida o anterior da mesma finalidade. E-mail já cadastrado e falha de envio compõem os cenários alternativos a detalhar. Os textos específicos das respostas serão definidos no refinamento técnico, preservando a resposta genérica nas solicitações de e-mail.
+A criação de bolões fica bloqueada antes da ativação. O link de ativação é válido por 24 horas e de uso único; links expirados ou já consumidos não ativam a conta. O reenvio segue os limites de e-mail aprovados abaixo; um novo link emitido invalida o anterior da mesma finalidade. O tratamento de e-mail já cadastrado será detalhado no refinamento técnico; a falha no envio da ativação segue o comportamento aprovado abaixo. Os textos específicos das respostas serão definidos no refinamento técnico, preservando a resposta genérica nas solicitações de e-mail.
+
+**Falha no envio do e-mail de ativação após o cadastro:**
+
+- A conta já criada permanece aguardando ativação; a falha de envio preserva o cadastro.
+- A tela orienta o organizador a usar **Reenviar ativação**, respeitando o intervalo e a quantidade de solicitações aprovados.
+- A nova tentativa reutiliza a conta existente.
+- Criar bolões continua bloqueado até a confirmação do e-mail.
+- As solicitações de reenvio preservam a resposta genérica já aprovada e a regra de substituição do link anterior quando um novo link for emitido.
 
 ## J02 — Login, saída e recuperação de senha
 
@@ -362,7 +370,7 @@ O catálogo de endpoints, os schemas, os tipos e a estrutura detalhada de `field
 - Limites técnicos de payload e parâmetros de geração e legibilidade das imagens. Já aprovados: teto de 10 jogos por envio nas três modalidades, limite configurável de 1 a 10 por bolão e nova tentativa de geração do PNG sobre o mesmo comprovante gravado, mantendo resumo, identificador, jogos e valor sem duplicar participação.
 - Mecanismos de concorrência entre fechamento, envio, cancelamento, confirmação e finalização. Já aprovados: rejeitar alterações com dados desatualizados, preservar a primeira alteração válida nos conflitos, revalidar o estado ao finalizar a conferência e gravar alteração e histórico de forma atômica.
 - Implementação da persistência atômica do histórico, formato dos identificadores e representação das versões. Já aprovados: gravação conjunta sem efeitos parciais, composição versionada a cada finalização e apuração vinculada à composição, ao resultado e ao valor usados, com preservação das anteriores no histórico.
-- Integração de e-mail e isolamento dos testes de desenvolvimento.
+- Integração de e-mail, mecanismos de falha e reenvio e isolamento dos testes de desenvolvimento. Já aprovado para falha de ativação após o cadastro: preservar a conta pendente, orientar Reenviar ativação nos limites definidos e reutilizar a mesma conta, mantendo a criação de bolões bloqueada até confirmar o e-mail.
 - Catálogo de endpoints, schemas, tipos, estrutura detalhada de `fields`, códigos de erro, status HTTP e correlação com logs, sem expor dados de outros organizadores ou participantes. Documentação em OpenAPI e padrão de erros com `code`, `message`, `fields` quando aplicável e `requestId` já aprovados.
 
 ## Contexto técnico e CI/CD
