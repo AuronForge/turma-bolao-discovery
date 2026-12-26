@@ -236,12 +236,13 @@ São duas etapas distintas.
 - Exige que todos os comprovantes estejam confirmados ou cancelados.
 - Havendo pendências, a plataforma lista os comprovantes a resolver e bloqueia a finalização.
 - Congela a composição válida do bolão para o rateio, verificando o estado atualizado mesmo quando houver alterações simultâneas.
+- Cada finalização válida gera uma versão da composição, identificando participantes, comprovantes e jogos considerados.
 - Deve ocorrer antes do registro do resultado e da apuração.
 
 **Correções posteriores:**
 
 - Exigem reabertura explícita da conferência e histórico.
-- Invalidam a apuração anterior até nova finalização e apuração.
+- Invalidam a apuração vigente até nova finalização e apuração, preservando a anterior no histórico. A nova finalização gera uma nova versão da composição.
 - Reabrir a conferência não reabre o recebimento de participações.
 
 ### Concorrência e histórico aprovados
@@ -272,7 +273,7 @@ Os mecanismos de controle de concorrência, o formato das versões e os contrato
 3. Comparar o resultado com os jogos e identificar os acertos e as faixas premiadas conforme a modalidade.
 4. Identificar os jogos premiados válidos e seus comprovantes.
 5. Se houver jogos válidos premiados, informar um valor positivo destinado ao rateio; caso contrário, registrar Sem premiação com valores zerados.
-6. Calcular as proporções e os valores individuais sobre a composição congelada.
+6. Calcular as proporções e os valores individuais sobre a composição congelada; registrar na apuração a versão da composição, o resultado e o valor utilizados.
 7. O organizador comunica o resultado e o rateio pelo WhatsApp.
 
 O total destinado ao rateio é informado pelo organizador; sua obtenção automática a partir de um provedor não foi definida. O pagamento do prêmio aos participantes não é automatizado por esta jornada.
@@ -297,7 +298,22 @@ A soma das parcelas individuais mais o resíduo do organizador deve ser exatamen
 
 Exemplo: R$ 100,00 divididos igualmente entre três pessoas resultam em R$ 33,33 para cada uma e R$ 0,01 de resíduo para o organizador. Essa regra pressupõe um rateio válido; sem participantes elegíveis, o cálculo fica bloqueado.
 
-Correções do resultado ficam no histórico e geram nova apuração. Alterações da composição seguem a reabertura de conferência de J08.
+Correções do resultado ou do valor destinado ao rateio geram nova apuração, preservando a anterior no histórico. Alterações da composição seguem a reabertura de conferência de J08.
+
+### Versionamento da composição e da apuração aprovado
+
+| Registro | Regra aprovada |
+| --- | --- |
+| Composição | Cada finalização da conferência gera uma versão que identifica participantes, comprovantes e jogos considerados |
+| Apuração | Registra a versão da composição, o resultado e o valor utilizados no cálculo |
+| Correção do resultado ou do valor destinado ao rateio | Gera nova apuração e preserva a anterior no histórico |
+| Reabertura da conferência | Invalida a apuração vigente até nova finalização e cálculo |
+
+As versões permitem explicar e reproduzir cada rateio com os dados usados naquele momento. Uma apuração anterior mantém a referência à sua composição, resultado e valor originais, mesmo após novas correções ou conferências.
+
+A nova finalização após uma reabertura produz outra versão da composição; o novo cálculo referencia essa versão. Reabrir a conferência continua sem permitir novos envios.
+
+O formato dos identificadores, a representação das versões, a persistência e os contratos de consulta serão detalhados na implementação.
 
 ## Pendências de produto
 
@@ -338,7 +354,7 @@ O catálogo de endpoints, os schemas, os tipos e a estrutura detalhada de `field
 - Implementação dos limites aprovados de login e solicitações de e-mail, limites adicionais por IP, janelas de contagem, textos das respostas, definição operacional de atividade, expiração e invalidação das sessões e aplicação da padronização aprovada de contatos. As regras de tentativas, reenvio, resposta genérica e normalização estão aprovadas nas seções correspondentes.
 - Limites técnicos de payload e parâmetros de geração e legibilidade das imagens. O teto de 10 jogos por envio e a configuração inteira de 1 a 10 por bolão estão aprovados para as três modalidades do MVP.
 - Mecanismos de concorrência entre fechamento, envio, cancelamento, confirmação e finalização. Já aprovados: rejeitar alterações com dados desatualizados, preservar a primeira alteração válida nos conflitos, revalidar o estado ao finalizar a conferência e gravar alteração e histórico de forma atômica.
-- Implementação da persistência atômica do histórico e identificação das versões de resultado/composição; a regra de gravação conjunta, sem efeitos parciais, já está aprovada.
+- Implementação da persistência atômica do histórico, formato dos identificadores e representação das versões. Já aprovados: gravação conjunta sem efeitos parciais, composição versionada a cada finalização e apuração vinculada à composição, ao resultado e ao valor usados, com preservação das anteriores no histórico.
 - Integração de e-mail e isolamento dos testes de desenvolvimento.
 - Catálogo de endpoints, schemas, tipos, estrutura detalhada de `fields`, códigos de erro, status HTTP e correlação com logs, sem expor dados de outros organizadores ou participantes. Documentação em OpenAPI e padrão de erros com `code`, `message`, `fields` quando aplicável e `requestId` já aprovados.
 
