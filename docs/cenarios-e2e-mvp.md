@@ -59,7 +59,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-032 | J08 | Encerramento manual antecipado bloqueia novos envios e preserva a data de pagamento configurada | R |
 | E2E-033 | J08 | Após encerramento, conferência e cancelamento dos registros existentes continuam disponíveis | R |
 | E2E-034 | J08 | Finalizar conferência com pendências é bloqueado e apresenta os comprovantes a resolver | S |
-| E2E-035 | J08 | Todos os comprovantes resolvidos permitem finalizar e congelar a composição | S |
+| E2E-035 | J08 | Todos os comprovantes resolvidos permitem finalizar e congelar a composição consistente com o estado atualizado; uma alteração simultânea não permite ignorar pendências ou compor o rateio com dados desatualizados | S |
 | E2E-036 | J08/J09 | Resultado e apuração ficam indisponíveis antes da finalização da conferência | R |
 | E2E-037 | J08/J09 | Reabrir conferência registra a ação, invalida a apuração anterior e mantém novos envios bloqueados | R |
 | E2E-038 | J09 | Resultado manual válido apura acertos e jogos premiados conforme a modalidade e a composição finalizada | S |
@@ -88,6 +88,9 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-061 | J01/J02 | Solicitações de e-mail retornam resposta genérica para endereços cadastrados e não cadastrados, sem revelar a existência da conta | R |
 | E2E-062 | J01/J02 | Maiúsculas e espaços externos no e-mail são desconsiderados na identificação da conta, no login, nas solicitações de e-mail e nos limites por endereço; essas variações não criam outra identificação nem reiniciam as contagens | R |
 | E2E-063 | J01/J02/J05 | Pontos e sufixos `+` permanecem na normalização do e-mail; endereços que diferem por esses elementos mantêm identificações e agrupamentos distintos, sem aplicar equivalências específicas de provedores | R |
+| E2E-064 | J03 | Duas abas alteram um rascunho a partir do mesmo estado; a alteração válida já gravada é preservada, e salvar a versão desatualizada exige recarregar e revisar, sem sobrescrita silenciosa | R |
+| E2E-065 | J06/J07 | Confirmação e cancelamento simultâneos do mesmo comprovante aceitam a primeira alteração válida gravada; a outra ação exige recarregar e revisar o estado atual antes de uma nova tentativa | R |
+| E2E-066 | J03/J06/J07/J08 | Falha na gravação da alteração ou do histórico desfaz a operação inteira; não ficam dados alterados sem histórico nem evento que indique uma operação não realizada | R |
 
 ## Verificações técnicas propostas
 
@@ -98,7 +101,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-001 | Organizador não consulta nem modifica bolões e comprovantes de outro organizador, inclusive por chamada direta à API |
 | TEC-002 | Backend recalcula valores e valida modalidade, limites e prazos, sem confiar apenas na interface |
 | TEC-003 | Envios concorrentes não ultrapassam as regras de combinação repetida, nem duplicam uma requisição idempotente |
-| TEC-004 | Finalização concorrente com confirmação/cancelamento mantém uma composição consistente e identificável |
+| TEC-004 | Finalização concorrente com confirmação/cancelamento verifica o estado atualizado, bloqueia pendências e mantém composição consistente e identificável; alterações posteriores da composição exigem reabertura explícita |
 | TEC-005 | Falha na geração/entrega da imagem preserva o identificador já gravado para recuperação sem novo envio indevido |
 | TEC-006 | Nginx roteia frontend e API em `/api/v1` e mantém aplicação/banco sem publicação direta de portas externas |
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
