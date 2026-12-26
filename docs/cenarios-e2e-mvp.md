@@ -59,14 +59,14 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-032 | J08 | Encerramento manual antecipado bloqueia novos envios e preserva a data de pagamento configurada | R |
 | E2E-033 | J08 | Após encerramento, conferência e cancelamento dos registros existentes continuam disponíveis | R |
 | E2E-034 | J08 | Finalizar conferência com recebimento ainda aberto é bloqueado e orienta encerrar os envios primeiro, mesmo sem comprovantes pendentes. Com envios encerrados, pendências também bloqueiam a finalização e são apresentadas para resolução | S |
-| E2E-035 | J08 | Envios encerrados e todos os comprovantes confirmados ou cancelados permitem finalizar e congelar a composição consistente com o estado atualizado; uma alteração simultânea não permite ignorar os pré-requisitos ou compor o rateio com dados desatualizados | S |
+| E2E-035 | J08 | Envios encerrados e todos os comprovantes confirmados ou cancelados permitem finalizar e gerar uma versão da composição que identifica participantes, comprovantes e jogos considerados; alterações simultâneas não permitem ignorar pré-requisitos ou congelar dados desatualizados | S |
 | E2E-036 | J08/J09 | Resultado e apuração ficam indisponíveis antes da finalização da conferência | R |
-| E2E-037 | J08/J09 | Reabrir conferência registra a ação, invalida a apuração anterior e mantém novos envios bloqueados | R |
-| E2E-038 | J09 | Resultado manual válido apura acertos e jogos premiados conforme a modalidade e a composição finalizada | S |
+| E2E-037 | J08/J09 | Reabrir conferência registra a ação, invalida a apuração vigente e preserva a anterior no histórico, mantendo novos envios bloqueados. Nova finalização gera outra versão da composição; um novo cálculo deve referenciá-la | R |
+| E2E-038 | J09 | Resultado manual válido apura acertos e jogos premiados conforme a modalidade e a composição finalizada; a apuração registra a versão da composição, o resultado e o valor utilizados no cálculo | S |
 | E2E-039 | J09 | Rateio igual considera cada e-mail elegível uma vez, mesmo com vários comprovantes confirmados | S |
 | E2E-040 | J09 | Rateio proporcional soma apenas os jogos dos comprovantes confirmados de cada e-mail | S |
 | E2E-041 | J09 | Nos dois modelos de rateio, parcelas são arredondadas para baixo em centavos; o resíduo fica destacado para o organizador e, somado às parcelas, reconcilia o total. Cobrir resíduo zero e positivo e organizador com ou sem participação elegível, sem duplicar sua cota regular | R |
-| E2E-042 | J09 | Correção do resultado preserva histórico e gera nova apuração | R |
+| E2E-042 | J09 | Corrigir o resultado ou o valor destinado ao rateio gera nova apuração e preserva a anterior no histórico; cada apuração mantém referências à composição, ao resultado e ao valor originais para explicar e reproduzir o cálculo correspondente | R |
 | E2E-043 | J05/J06/J09 | Instruções de comunicação apontam para o WhatsApp do organizador; o teste não envia mensagem real | R |
 | E2E-044 | J06 | Organizador aceita recebimento integral realizado fora do prazo, confirma o comprovante e registra a decisão; permanecem inalterados o prazo configurado e o bloqueio de novos envios | R |
 | E2E-045 | J06/J07 | Organizador recusa pagamento realizado fora do prazo e cancela o comprovante com motivo e histórico; eventual devolução segue manual | R |
