@@ -12,7 +12,7 @@ Esta é uma matriz candidata para revisão. Os testes e workflows ainda não for
 - Docker Compose aprovado para definir serviços, redes e volumes dos ambientes locais e temporários. A configuração específica do ambiente isolado de teste, com frontend, gateway, backend e MariaDB e versões identificadas, será detalhada.
 - Nginx aprovado como gateway; acesso do frontend à API pelo gateway, com prefixo versionado `/api/v1`.
 - Dados sintéticos, organizadores independentes e participantes com e-mails de teste.
-- Serviço de e-mail de teste para ativação e recuperação; nenhuma mensagem real para participantes.
+- Separação de e-mails aprovada: ativação e recuperação são capturadas em desenvolvimento, CI e homologação, em caixa de testes consultável pela equipe e sem entrega externa. Produção envia aos destinatários reais pelo serviço configurado; serviço e configurações serão definidos na implementação.
 - Cenários parametrizados para Mega-Sena, Lotofácil e Quina.
 - Matriz aprovada: Chromium na integração e no smoke de produção; Chromium, Firefox e WebKit em homologação. As jornadas dos participantes em homologação também incluem emulação de celular; perfis e tamanhos de tela ainda serão detalhados. Emulação não substitui validação em aparelhos físicos.
 - Comparações da imagem PNG com o registro persistido: identificador, modalidade, concurso, jogos, valor, situação inicial e instruções essenciais. A técnica de leitura/validação da imagem será definida na implementação.
@@ -109,6 +109,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
 | TEC-008 | Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido |
 | TEC-009 | Endpoints seguem o contrato documentado em OpenAPI; respostas de erro preservam `code`, `message`, `requestId` e erros em `fields` quando aplicável, permitindo tratamento consistente e correlação com logs sem expor dados de outros organizadores ou participantes |
+| TEC-010 | Ativação e recuperação de senha são capturadas na caixa de testes em desenvolvimento, CI e homologação, sem entrega externa; validar links e falhas com dados sintéticos. Entrega aos destinatários reais é reservada à configuração de produção |
 
 ## Decisões de produto consolidadas
 
