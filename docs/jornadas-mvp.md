@@ -181,6 +181,13 @@ O comprovante contém identificador, dados do participante, modalidade, concurso
 - Pessoas identificadas por e-mails diferentes podem informar combinações iguais.
 - Dentro de um jogo, as dezenas são sempre distintas.
 
+**Falha na geração do PNG:**
+
+- Se o envio já foi gravado, a participação permanece registrada mesmo quando a geração da imagem falhar.
+- A tela mantém o resumo e o identificador do comprovante.
+- O botão **Tentar gerar novamente** repete somente a geração da imagem, usando o mesmo comprovante.
+- A nova tentativa preserva identificador, jogos e valor e não cria outra participação.
+
 **Consistência do envio:**
 
 - Nova tentativa após falha de conexão recupera o mesmo comprovante quando o envio já tiver sido gravado.
@@ -352,7 +359,7 @@ O catálogo de endpoints, os schemas, os tipos e a estrutura detalhada de `field
 
 - Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
 - Implementação dos limites aprovados de login e solicitações de e-mail, limites adicionais por IP, janelas de contagem, textos das respostas, definição operacional de atividade, expiração e invalidação das sessões e aplicação da padronização aprovada de contatos. As regras de tentativas, reenvio, resposta genérica e normalização estão aprovadas nas seções correspondentes.
-- Limites técnicos de payload e parâmetros de geração e legibilidade das imagens. O teto de 10 jogos por envio e a configuração inteira de 1 a 10 por bolão estão aprovados para as três modalidades do MVP.
+- Limites técnicos de payload e parâmetros de geração e legibilidade das imagens. Já aprovados: teto de 10 jogos por envio nas três modalidades, limite configurável de 1 a 10 por bolão e nova tentativa de geração do PNG sobre o mesmo comprovante gravado, mantendo resumo, identificador, jogos e valor sem duplicar participação.
 - Mecanismos de concorrência entre fechamento, envio, cancelamento, confirmação e finalização. Já aprovados: rejeitar alterações com dados desatualizados, preservar a primeira alteração válida nos conflitos, revalidar o estado ao finalizar a conferência e gravar alteração e histórico de forma atômica.
 - Implementação da persistência atômica do histórico, formato dos identificadores e representação das versões. Já aprovados: gravação conjunta sem efeitos parciais, composição versionada a cada finalização e apuração vinculada à composição, ao resultado e ao valor usados, com preservação das anteriores no histórico.
 - Integração de e-mail e isolamento dos testes de desenvolvimento.
