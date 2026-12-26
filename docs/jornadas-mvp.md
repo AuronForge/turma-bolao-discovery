@@ -233,7 +233,7 @@ São duas etapas distintas.
 
 - Exige que todos os comprovantes estejam confirmados ou cancelados.
 - Havendo pendências, a plataforma lista os comprovantes a resolver e bloqueia a finalização.
-- Congela a composição válida do bolão para o rateio.
+- Congela a composição válida do bolão para o rateio, verificando o estado atualizado mesmo quando houver alterações simultâneas.
 - Deve ocorrer antes do registro do resultado e da apuração.
 
 **Correções posteriores:**
@@ -241,6 +241,25 @@ São duas etapas distintas.
 - Exigem reabertura explícita da conferência e histórico.
 - Invalidam a apuração anterior até nova finalização e apuração.
 - Reabrir a conferência não reabre o recebimento de participações.
+
+### Concorrência e histórico aprovados
+
+As regras abaixo aplicam-se às alterações de bolões, à confirmação ou ao cancelamento de comprovantes e à finalização da conferência.
+
+| Situação | Comportamento aprovado |
+| --- | --- |
+| Salvar dados desatualizados | Preservar a alteração já gravada e pedir para recarregar antes de tentar novamente |
+| Confirmar e cancelar simultaneamente o mesmo comprovante | Aceitar a primeira alteração válida gravada; a outra exige recarregar e revisar a situação atual |
+| Finalizar a conferência durante uma alteração | Verificar o estado atualizado, impedir finalização com pendências e congelar uma composição consistente |
+| Gravar alteração e histórico | Persistir os dois juntos, em uma operação atômica; se uma parte falhar na gravação, desfazer a operação inteira |
+
+Uma alteração baseada em dados desatualizados não sobrescreve a mudança já confirmada. O organizador deve recarregar e revisar o estado atual antes de tentar novamente.
+
+A finalização deve respeitar os dados atualizados no momento da operação. Alterações da composição após a finalização continuam exigindo reabertura explícita da conferência, com histórico e invalidação da apuração anterior conforme as regras já aprovadas.
+
+A falha na gravação do histórico não pode deixar a alteração de dados efetivada sem o evento correspondente; a falha na alteração também não pode deixar um histórico que indique uma operação não realizada.
+
+Os mecanismos de controle de concorrência, o formato das versões e os contratos de erro e apresentação do aviso serão detalhados na implementação.
 
 ## J09 — Informar resultado, apurar e calcular rateio
 
@@ -299,8 +318,8 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 - Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
 - Implementação dos limites aprovados de login e solicitações de e-mail, limites adicionais por IP, janelas de contagem, textos das respostas, definição operacional de atividade, expiração e invalidação das sessões e aplicação da padronização aprovada de contatos. As regras de tentativas, reenvio, resposta genérica e normalização estão aprovadas nas seções correspondentes.
 - Limites técnicos de payload e parâmetros de geração e legibilidade das imagens. O teto de 10 jogos por envio e a configuração inteira de 1 a 10 por bolão estão aprovados para as três modalidades do MVP.
-- Concorrência entre fechamento, envio, cancelamento, confirmação e finalização.
-- Persistência do histórico e identificação das versões de resultado/composição.
+- Mecanismos de concorrência entre fechamento, envio, cancelamento, confirmação e finalização. Já aprovados: rejeitar alterações com dados desatualizados, preservar a primeira alteração válida nos conflitos, revalidar o estado ao finalizar a conferência e gravar alteração e histórico de forma atômica.
+- Implementação da persistência atômica do histórico e identificação das versões de resultado/composição; a regra de gravação conjunta, sem efeitos parciais, já está aprovada.
 - Integração de e-mail e isolamento dos testes de desenvolvimento.
 - Contratos da API e comportamento dos erros, sem expor dados de outros organizadores ou participantes.
 
