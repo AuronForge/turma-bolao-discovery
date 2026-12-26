@@ -25,6 +25,8 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Entrada externa | Cloudflare Tunnel |
 | Proteção da entrada da API | Nginx como gateway |
 | Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
+| Documentação dos endpoints | OpenAPI |
+| Padrão de erros da API | `code`, `message`, `fields` quando aplicável e `requestId` |
 | Definição dos ambientes | Docker Compose para serviços, redes e volumes dos ambientes locais e temporários |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
 | Fluxo de branches dos repositórios de implementação | feature → develop → release → main, com hotfix a partir de main |
