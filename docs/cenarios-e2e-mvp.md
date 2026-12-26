@@ -106,6 +106,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-006 | Nginx roteia frontend e API em `/api/v1` e mantém aplicação/banco sem publicação direta de portas externas |
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
 | TEC-008 | Datas são comparadas por instantes consistentes; validar antes, no limite exato e depois segundo o contrato de prazo definido |
+| TEC-009 | Endpoints seguem o contrato documentado em OpenAPI; respostas de erro preservam `code`, `message`, `requestId` e erros em `fields` quando aplicável, permitindo tratamento consistente e correlação com logs sem expor dados de outros organizadores ou participantes |
 
 ## Decisões de produto consolidadas
 
