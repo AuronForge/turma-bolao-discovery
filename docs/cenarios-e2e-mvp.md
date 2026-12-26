@@ -92,6 +92,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-065 | J06/J07 | Confirmação e cancelamento simultâneos do mesmo comprovante aceitam a primeira alteração válida gravada; a outra ação exige recarregar e revisar o estado atual antes de uma nova tentativa | R |
 | E2E-066 | J03/J06/J07/J08 | Falha na gravação da alteração ou do histórico desfaz a operação inteira; não ficam dados alterados sem histórico nem evento que indique uma operação não realizada | R |
 | E2E-067 | J05 | Após gravar o envio, falha na geração do PNG preserva a participação e mantém resumo e identificador na tela. Tentar gerar novamente produz a imagem do mesmo comprovante, com os mesmos jogos e valor, sem criar outra participação | R |
+| E2E-068 | J01 | Falha no envio da ativação após gravar o cadastro preserva a mesma conta aguardando ativação; a tela orienta Reenviar ativação, respeitando os limites e a resposta genérica. Nova tentativa reutiliza a conta, e criar bolões permanece bloqueado até confirmar o e-mail | R |
 
 ## Verificações técnicas propostas
 
