@@ -315,6 +315,23 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 | P04 | Parcelas arredondadas para baixo em centavos; resíduo destinado ao organizador e destacado separadamente, com conciliação exata do total |
 | P05 | Sem participantes confirmados: cálculo bloqueado; sem jogos válidos premiados: Sem premiação e valores zero; com jogos válidos premiados: valor positivo; valores negativos ou inválidos impedem concluir |
 
+## Contrato da API e padrão de erros aprovados
+
+Os endpoints da API serão documentados em OpenAPI. O contrato HTTP mantém o prefixo versionado `/api/v1` e o acesso pelo gateway já aprovados.
+
+As respostas de erro da API terão um formato único com os seguintes campos:
+
+| Campo | Finalidade aprovada |
+| --- | --- |
+| `code` | Código estável para o frontend identificar o problema |
+| `message` | Mensagem clara para apresentação ao usuário |
+| `fields` | Erros associados aos campos, quando aplicável |
+| `requestId` | Identificador para localizar a ocorrência nos logs |
+
+O padrão deve permitir tratar de forma consistente campos inválidos, sessão expirada, limites de tentativas e dados desatualizados, preservando o isolamento dos dados de organizadores e participantes.
+
+O catálogo de endpoints, os schemas, os tipos e a estrutura detalhada de `fields`, os códigos de erro, os status HTTP e o mecanismo de correlação com os logs ainda serão definidos na implementação. Esta decisão registra o formato e a documentação escolhidos; não representa uma especificação OpenAPI completa ou endpoints implementados.
+
 ## Refinamento técnico posterior
 
 - Detalhamento dos caracteres especiais aceitos e da validação da senha de 8 a 64 caracteres com pelo menos uma maiúscula, um número e um caractere especial; duração máxima da sessão e do token já aprovada em 1 hora.
@@ -323,7 +340,7 @@ Essas pendências não têm opção escolhida neste documento. Não devem ser co
 - Mecanismos de concorrência entre fechamento, envio, cancelamento, confirmação e finalização. Já aprovados: rejeitar alterações com dados desatualizados, preservar a primeira alteração válida nos conflitos, revalidar o estado ao finalizar a conferência e gravar alteração e histórico de forma atômica.
 - Implementação da persistência atômica do histórico e identificação das versões de resultado/composição; a regra de gravação conjunta, sem efeitos parciais, já está aprovada.
 - Integração de e-mail e isolamento dos testes de desenvolvimento.
-- Contratos da API e comportamento dos erros, sem expor dados de outros organizadores ou participantes.
+- Catálogo de endpoints, schemas, tipos, estrutura detalhada de `fields`, códigos de erro, status HTTP e correlação com logs, sem expor dados de outros organizadores ou participantes. Documentação em OpenAPI e padrão de erros com `code`, `message`, `fields` quando aplicável e `requestId` já aprovados.
 
 ## Contexto técnico e CI/CD
 
