@@ -231,6 +231,8 @@ São duas etapas distintas.
 
 **Finalizar conferência:**
 
+- Exige que o recebimento de novos envios já esteja encerrado, por ação manual ou pelo vencimento do prazo vigente.
+- Se ainda estiver recebendo participações, a plataforma bloqueia a finalização e orienta o organizador a encerrar os envios primeiro.
 - Exige que todos os comprovantes estejam confirmados ou cancelados.
 - Havendo pendências, a plataforma lista os comprovantes a resolver e bloqueia a finalização.
 - Congela a composição válida do bolão para o rateio, verificando o estado atualizado mesmo quando houver alterações simultâneas.
@@ -250,12 +252,12 @@ As regras abaixo aplicam-se às alterações de bolões, à confirmação ou ao 
 | --- | --- |
 | Salvar dados desatualizados | Preservar a alteração já gravada e pedir para recarregar antes de tentar novamente |
 | Confirmar e cancelar simultaneamente o mesmo comprovante | Aceitar a primeira alteração válida gravada; a outra exige recarregar e revisar a situação atual |
-| Finalizar a conferência durante uma alteração | Verificar o estado atualizado, impedir finalização com pendências e congelar uma composição consistente |
+| Finalizar a conferência durante uma alteração | Verificar o estado atualizado, exigir envios encerrados, impedir finalização com pendências e congelar uma composição consistente |
 | Gravar alteração e histórico | Persistir os dois juntos, em uma operação atômica; se uma parte falhar na gravação, desfazer a operação inteira |
 
 Uma alteração baseada em dados desatualizados não sobrescreve a mudança já confirmada. O organizador deve recarregar e revisar o estado atual antes de tentar novamente.
 
-A finalização deve respeitar os dados atualizados no momento da operação. Alterações da composição após a finalização continuam exigindo reabertura explícita da conferência, com histórico e invalidação da apuração anterior conforme as regras já aprovadas.
+A finalização deve respeitar os dados atualizados no momento da operação, inclusive verificar se os envios estão encerrados e se todos os comprovantes foram confirmados ou cancelados. Alterações da composição após a finalização continuam exigindo reabertura explícita da conferência, com histórico e invalidação da apuração anterior conforme as regras já aprovadas.
 
 A falha na gravação do histórico não pode deixar a alteração de dados efetivada sem o evento correspondente; a falha na alteração também não pode deixar um histórico que indique uma operação não realizada.
 
