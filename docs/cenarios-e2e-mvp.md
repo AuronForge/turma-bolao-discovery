@@ -58,8 +58,8 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-031 | J08 | Prazo de envio vigente vencido bloqueia novo registro mesmo com formulário aberto anteriormente, considerando a última prorrogação válida | S |
 | E2E-032 | J08 | Encerramento manual antecipado bloqueia novos envios e preserva a data de pagamento configurada | R |
 | E2E-033 | J08 | Após encerramento, conferência e cancelamento dos registros existentes continuam disponíveis | R |
-| E2E-034 | J08 | Finalizar conferência com pendências é bloqueado e apresenta os comprovantes a resolver | S |
-| E2E-035 | J08 | Todos os comprovantes resolvidos permitem finalizar e congelar a composição consistente com o estado atualizado; uma alteração simultânea não permite ignorar pendências ou compor o rateio com dados desatualizados | S |
+| E2E-034 | J08 | Finalizar conferência com recebimento ainda aberto é bloqueado e orienta encerrar os envios primeiro, mesmo sem comprovantes pendentes. Com envios encerrados, pendências também bloqueiam a finalização e são apresentadas para resolução | S |
+| E2E-035 | J08 | Envios encerrados e todos os comprovantes confirmados ou cancelados permitem finalizar e congelar a composição consistente com o estado atualizado; uma alteração simultânea não permite ignorar os pré-requisitos ou compor o rateio com dados desatualizados | S |
 | E2E-036 | J08/J09 | Resultado e apuração ficam indisponíveis antes da finalização da conferência | R |
 | E2E-037 | J08/J09 | Reabrir conferência registra a ação, invalida a apuração anterior e mantém novos envios bloqueados | R |
 | E2E-038 | J09 | Resultado manual válido apura acertos e jogos premiados conforme a modalidade e a composição finalizada | S |
@@ -101,7 +101,7 @@ Estes itens detalham confiabilidade e controle de acesso. Seus contratos exatos 
 | TEC-001 | Organizador não consulta nem modifica bolões e comprovantes de outro organizador, inclusive por chamada direta à API |
 | TEC-002 | Backend recalcula valores e valida modalidade, limites e prazos, sem confiar apenas na interface |
 | TEC-003 | Envios concorrentes não ultrapassam as regras de combinação repetida, nem duplicam uma requisição idempotente |
-| TEC-004 | Finalização concorrente com confirmação/cancelamento verifica o estado atualizado, bloqueia pendências e mantém composição consistente e identificável; alterações posteriores da composição exigem reabertura explícita |
+| TEC-004 | Finalização concorrente com confirmação/cancelamento verifica o estado atualizado, exige envios encerrados, bloqueia pendências e mantém composição consistente e identificável; alterações posteriores da composição exigem reabertura explícita |
 | TEC-005 | Falha na geração/entrega da imagem preserva o identificador já gravado para recuperação sem novo envio indevido |
 | TEC-006 | Nginx roteia frontend e API em `/api/v1` e mantém aplicação/banco sem publicação direta de portas externas |
 | TEC-007 | Recuperação de senha trata respostas, tentativas e falhas de e-mail conforme a política técnica definida |
