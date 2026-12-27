@@ -14,12 +14,12 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 
 | Item | Situação documental em 27/12/2026 | Material |
 | --- | --- | --- |
-| TB-EN-001 | Propostas de contrato/modelo para todas as jornadas; revisão cruzada, DDL e escolhas finais pendentes | [Acesso](api/acesso-organizador.md), [domínio](api/dominio-mvp.md), [modelo de acesso](modelo-dados-acesso.md) e [modelo do domínio](modelo-dados-dominio.md) |
-| TB-EN-002 | Parcial: interfaces e critérios definidos em proposta; Compose/Nginx ainda não implementados | [Plano local](infra/ambiente-local.md) |
+| TB-EN-001 | Contratos/modelos em revisão; duas migrações iniciais e 18 testes SQL implementados em PR para develop; revisão e integração pendentes | [Backend PR #3](https://github.com/AuronForge/turma-bolao-backend/pull/3), [acesso](api/acesso-organizador.md), [domínio](api/dominio-mvp.md) e [modelo](modelo-dados-dominio.md) |
+| TB-EN-002 | Compose, TLS/Nginx, captura de e-mail e comandos implementados em PR para develop; integração das aplicações ainda pendente | [Infra PR #2](https://github.com/AuronForge/turma-bolao-infra/pull/2) e [plano local](infra/ambiente-local.md) |
 | TB-US-001 / TB-US-002 | Critérios funcionais preservados; proposta técnica de cadastro, ativação, sessão e recuperação disponível para revisão | [Contrato de acesso](api/acesso-organizador.md) |
 | TB-US-003 a TB-US-009 | Critérios funcionais preservados; proposta de gestão, envio/PNG, conferência e rateio disponível para revisão | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
 
-Os dois OpenAPI podem ser validados como documentos; isso não significa que endpoints ou regras foram implementados. Nenhum desses itens é marcado como concluído por esta rodada.
+Os dois OpenAPI permanecem propostas de contrato. As entregas iniciais de schema e infraestrutura possuem validação própria e estão em PRs de implementação; isso não declara endpoints ou jornadas implementados nem conclui automaticamente os habilitadores. A matriz de 68 cenários E2E e dez verificações técnicas permanece candidata.
 
 ## Responsabilidades por frente
 
@@ -394,3 +394,10 @@ Para concluir: código revisado e integrado pelo fluxo aprovado, documentação/
 Branches de implementação seguem `feature/<ID>-<nome-da-historia>` a partir de `develop`, com PR para `develop` e merge commit. Se já existir PR aberto para o mesmo trabalho, atualizá-lo. Discovery mantém branch documental e PR para `main`.
 
 Este catálogo não cria issues nos repositórios de implementação, não provisiona ambientes, não publica aplicações e não encerra o refinamento técnico.
+
+## Evidência da implementação inicial
+
+- [Backend PR #3](https://github.com/AuronForge/turma-bolao-backend/pull/3): [Schema aprovado](https://github.com/AuronForge/turma-bolao-backend/actions/runs/52132234506), com 18 casos SQL e ciclo dbmate na imagem MariaDB 11.4.14.
+- [Infra PR #2](https://github.com/AuronForge/turma-bolao-infra/pull/2): [Local infrastructure aprovado](https://github.com/AuronForge/turma-bolao-infra/actions/runs/52132046088), com seis testes, Compose/Nginx, inicialização e smoke HTTPS/Mailpit.
+
+São entregas de schema e dependências locais em PRs para develop. Os endpoints e as jornadas de aplicação ainda não estão implementados; a matriz E2E segue candidata. Os PRs permanecem sujeitos à revisão e integração por merge commit.

@@ -63,11 +63,13 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 TB-EN-001 possui um primeiro recorte de [contrato de acesso](api/acesso-organizador.md), [OpenAPI](api/openapi-acesso.json) e [modelo de dados](modelo-dados-acesso.md), todos em proposta. Os limites, schemas, códigos, mecanismos de sessão, contagem e transações apresentados precisam ser revisados com as frentes; não substituem as regras aprovadas nem encerram o habilitador.
 
-TB-EN-002 possui um [plano local](infra/ambiente-local.md) com interfaces e critérios. Compose/Nginx executáveis, versões, certificado local e configuração concreta ainda serão implementados no infra.
+TB-EN-002 possui [plano local](infra/ambiente-local.md) e implementação inicial no [infra PR #2](https://github.com/AuronForge/turma-bolao-infra/pull/2): Compose, imagens versionadas, TLS/gateway, caixa de captura e comandos locais. O PR ainda precisa de revisão/merge; as aplicações ainda não foram integradas.
 
 Bolões/participações/conferência/rateio agora possuem [contrato proposto](api/dominio-mvp.md), [OpenAPI](api/openapi-dominio.json) e [modelo de dados](modelo-dados-dominio.md). A proposta detalha revisões, idempotência/segredo do comprovante, snapshots e cálculo exato, preservando as regras de produto.
 
-Na sequência, revisar contratos e modelos com as frentes, fechar proteção adicional por IP, bibliotecas/ferramenta de migrações e parâmetros de PNG e implementar a base local. Proposta não é decisão aprovada automaticamente. O backlog não declara implementação ou testes da aplicação concluídos.
+A estrutura inicial do banco está implementada em duas migrações dbmate 2.37.0, com 23 tabelas e 18 testes SQL, no [backend PR #3](https://github.com/AuronForge/turma-bolao-backend/pull/3). A validação de SQL e infraestrutura é separada da matriz E2E; endpoints e transações de negócio ainda serão implementados.
+
+Na sequência, revisar/mergear as entregas, integrar os componentes locais e iniciar cadastro/ativação/acesso (TB-US-001/TB-US-002), fechando bibliotecas e proteção adicional por IP. Parâmetros de PNG permanecem na história de participação. Propostas técnicas não se tornam aprovadas automaticamente por terem uma implementação em PR.
 
 ## Fora do MVP
 
