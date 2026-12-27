@@ -62,7 +62,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-035 | J08 | Envios encerrados e todos os comprovantes confirmados ou cancelados permitem finalizar e gerar uma versão da composição que identifica participantes, comprovantes e jogos considerados; alterações simultâneas não permitem ignorar pré-requisitos ou congelar dados desatualizados | S |
 | E2E-036 | J08/J09 | Resultado e apuração ficam indisponíveis antes da finalização da conferência | R |
 | E2E-037 | J08/J09 | Reabrir conferência registra a ação, invalida a apuração vigente e preserva a anterior no histórico, mantendo novos envios bloqueados. Nova finalização gera outra versão da composição; um novo cálculo deve referenciá-la | R |
-| E2E-038 | J09 | Resultado manual válido apura acertos e jogos premiados conforme a modalidade e a composição finalizada; a apuração registra a versão da composição, o resultado e o valor utilizados no cálculo | S |
+| E2E-038 | J09 | Resultado manual válido classifica cada jogo válido da composição finalizada: Mega-Sena com 4, 5 ou 6 acertos; Lotofácil com 11, 12, 13, 14 ou 15; Quina com 2, 3, 4 ou 5. Cobrir todas as faixas; a apuração registra a versão da composição, o resultado e o valor informado pelo organizador | S |
 | E2E-039 | J09 | Rateio igual considera cada e-mail elegível uma vez, mesmo com vários comprovantes confirmados | S |
 | E2E-040 | J09 | Rateio proporcional soma apenas os jogos dos comprovantes confirmados de cada e-mail | S |
 | E2E-041 | J09 | Nos dois modelos de rateio, parcelas são arredondadas para baixo em centavos; o resíduo fica destacado para o organizador e, somado às parcelas, reconcilia o total. Cobrir resíduo zero e positivo e organizador com ou sem participação elegível, sem duplicar sua cota regular | R |
@@ -79,7 +79,7 @@ Na coluna Suite, S = smoke candidato; R = regressão candidata. Os cenários sã
 | E2E-052 | J05/J06 | Comprovante com divergência sinalizada não permite confirmar pagamento sem conferência manual registrada e observação preenchida | R |
 | E2E-053 | J05/J06 | Organizador registra a conferência e a observação e pode confirmar o pagamento integral; histórico identifica ação, responsável e data/hora, mantendo dados originais e agrupamento por e-mail | R |
 | E2E-054 | J08/J09 | Composição finalizada sem participantes confirmados bloqueia o cálculo do rateio e não atribui automaticamente o total ao organizador | R |
-| E2E-055 | J09 | Ausência de jogos válidos premiados registra Sem premiação, com parcelas e resíduo zerados | R |
+| E2E-055 | J09 | Ausência de jogos válidos premiados registra Sem premiação, com parcelas e resíduo zerados; jogos com menos de 4 acertos na Mega-Sena, 11 na Lotofácil ou 2 na Quina não são classificados como premiados | R |
 | E2E-056 | J09 | Jogos válidos premiados e participantes elegíveis exigem valor positivo para calcular o rateio; zero ou ausência de valor impedem concluir o cálculo | R |
 | E2E-057 | J09 | Valor negativo ou inválido impede concluir a apuração financeira | R |
 | E2E-058 | J02 | A quinta tentativa de login incorreta em uma janela de 15 minutos por conta aciona uma pausa de 15 minutos nas novas tentativas; as sessões já abertas permanecem válidas e outra conta mantém sua contagem independente | R |
