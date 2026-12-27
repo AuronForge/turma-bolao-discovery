@@ -1,6 +1,6 @@
 # Backlog de evoluções
 
-Os itens abaixo são posteriores ao MVP. A prioridade e a versão de entrega ainda não foram definidas.
+Os itens abaixo são posteriores ao MVP. A prioridade e a versão numérica de entrega ainda não foram definidas; EVOL-005 já tem o estudo de custos previsto para a próxima versão. O trabalho do MVP está no [backlog inicial de entrega](backlog-mvp.md).
 
 ## EVOL-001 — Jogos com mais dezenas
 

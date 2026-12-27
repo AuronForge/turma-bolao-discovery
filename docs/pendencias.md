@@ -2,7 +2,7 @@
 
 Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
-P01 a P05 estão resolvidas no refinamento de produto. As decisões estão registradas abaixo para rastreabilidade; o refinamento técnico continua em andamento.
+P01 a P05 estão resolvidas no refinamento de produto. As decisões estão registradas abaixo para rastreabilidade. Consolidação candidata v1.0, em revisão por PR; o detalhamento técnico segue no [backlog inicial do MVP](backlog-mvp.md).
 
 ## P01 — Resolvida
 
@@ -45,4 +45,32 @@ Sem participantes elegíveis, o cálculo do rateio fica bloqueado; não se atrib
 
 ## Refinamento técnico
 
-Políticas de sessão e senha, expiração de links, normalização de contatos, limites de payload e imagem, concorrência e contratos de erro serão definidos no refinamento técnico. Esses detalhes devem ser rastreáveis às jornadas e às decisões correspondentes.
+As políticas de senha, sessão, links, tentativas, reenvios e normalização já estão aprovadas nas jornadas. Também estão aprovados os comportamentos de concorrência, histórico atômico, versionamento, recuperação do PNG e padrão de erros. O que falta é definir e implementar seus mecanismos, sem reabrir as decisões de produto.
+
+| Frente | Detalhamento remanescente | Destino no backlog |
+| --- | --- | --- |
+| Contratos e dados | Endpoints/schemas OpenAPI, status e códigos de erro, modelo MariaDB, migrações, identificadores, instantes e representação monetária | TB-EN-001 |
+| Acesso | Caracteres especiais, atividade da sessão, revogação, janelas dos limites, proteção adicional por IP e textos/contratos | TB-US-001, TB-US-002 |
+| Consistência e versões | Transações, concorrência, idempotência, persistência de histórico e versões | TB-EN-001, TB-US-005 a TB-US-009 |
+| E-mail | Serviço, configuração por ambiente, caixa de testes e mecanismos de falha/reenvio | TB-EN-003, TB-US-001, TB-US-002 |
+| Participação e PNG | Payload, limites de campos, acesso ao comprovante e parâmetros de geração/legibilidade | TB-US-005 |
+| CI/CD e validação | Ferramentas/comandos, configuração dos checks, cobertura, GHCR, testes, evidências e permissões | TB-EN-004, TB-EN-005 |
+| Operação | Servidor/runner, endereços, Access, manifesto/registros, migrações, backups, alertas e procedimentos de recuperação | TB-EN-006 |
+
+As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp.md#refinamento-técnico-posterior) e [Pontos a fechar](planejamento-ci-cd.md#pontos-a-fechar). Cada detalhe deve ser resolvido antes de implementar ou liberar o comportamento afetado; não é necessário transformar escolhas rotineiras de implementação em nova entrevista de produto.
+
+## Próxima etapa
+
+TB-EN-001 possui um primeiro recorte de [contrato de acesso](api/acesso-organizador.md), [OpenAPI](api/openapi-acesso.json) e [modelo de dados](modelo-dados-acesso.md), todos em proposta. Os limites, schemas, códigos, mecanismos de sessão, contagem e transações apresentados precisam ser revisados com as frentes; não substituem as regras aprovadas nem encerram o habilitador.
+
+TB-EN-002 possui [plano local](infra/ambiente-local.md) e implementação inicial no [infra PR #2](https://github.com/AuronForge/turma-bolao-infra/pull/2): Compose, imagens versionadas, TLS/gateway, caixa de captura e comandos locais. O PR ainda precisa de revisão/merge; as aplicações ainda não foram integradas.
+
+Bolões/participações/conferência/rateio agora possuem [contrato proposto](api/dominio-mvp.md), [OpenAPI](api/openapi-dominio.json) e [modelo de dados](modelo-dados-dominio.md). A proposta detalha revisões, idempotência/segredo do comprovante, snapshots e cálculo exato, preservando as regras de produto.
+
+A estrutura inicial do banco está implementada em duas migrações dbmate 2.37.0, com 23 tabelas e 18 testes SQL, no [backend PR #3](https://github.com/AuronForge/turma-bolao-backend/pull/3). A validação de SQL e infraestrutura é separada da matriz E2E; endpoints e transações de negócio ainda serão implementados.
+
+Na sequência, revisar/mergear as entregas, integrar os componentes locais e iniciar cadastro/ativação/acesso (TB-US-001/TB-US-002), fechando bibliotecas e proteção adicional por IP. Parâmetros de PNG permanecem na história de participação. Propostas técnicas não se tornam aprovadas automaticamente por terem uma implementação em PR.
+
+## Fora do MVP
+
+EVOL-001 a EVOL-004 permanecem pós-MVP. EVOL-005 é o estudo de custos de armazenamento externo de backups planejado para a próxima versão, sem fornecedor ou contratação escolhidos. Esses itens estão no [backlog de evoluções](backlog-evolucoes.md) e não são pendências de decisão de P01 a P05.

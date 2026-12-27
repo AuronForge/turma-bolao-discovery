@@ -22,9 +22,12 @@ Situação: planejamento em refinamento. O acionamento das publicações, as ver
 | Desenvolvimento | Somente na máquina de cada desenvolvedor, com ambiente e dados próprios |
 | Homologação e produção iniciais | Mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos |
 | Acesso e dados de homologação | Cloudflare Access para pessoas autorizadas e credencial técnica específica para testes automatizados; somente dados sintéticos |
+| E-mails de ativação e recuperação | Capturados em desenvolvimento, CI e homologação, sem entrega externa; envio real aos destinatários em produção |
 | Entrada externa | Cloudflare Tunnel |
 | Proteção da entrada da API | Nginx como gateway |
 | Contrato HTTP | API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway |
+| Documentação dos endpoints | OpenAPI |
+| Padrão de erros da API | `code`, `message`, `fields` quando aplicável e `requestId` |
 | Definição dos ambientes | Docker Compose para serviços, redes e volumes dos ambientes locais e temporários |
 | Estrutura | Repositórios separados para backend, frontend, infraestrutura e e2e |
 | Fluxo de branches dos repositórios de implementação | feature → develop → release → main, com hotfix a partir de main |
@@ -79,6 +82,14 @@ Homologação e produção serão instalações separadas, com projetos Compose,
 O backend de cada ambiente utilizará somente seu banco correspondente. Os testes e a limpeza de homologação atuarão somente nesse ambiente. A promoção leva para produção as imagens aprovadas, sem copiar o banco ou os dados fictícios de homologação.
 
 Os dois ambientes compartilham CPU, memória, disco e disponibilidade do servidor. Limites de recursos, endereços e parâmetros de provisionamento serão detalhados, preservando a possibilidade de hospedá-los em máquinas diferentes no futuro.
+
+## E-mails de ativação e recuperação por ambiente aprovados
+
+Em desenvolvimento, no CI e em homologação, as mensagens de ativação e recuperação de senha serão capturadas em uma caixa de testes consultável pela equipe, sem entrega externa. A validação dos links e das falhas usa dados sintéticos.
+
+Em produção, as mensagens serão enviadas aos destinatários reais pelo serviço configurado. O serviço específico, as configurações por ambiente e o acesso à caixa de testes serão detalhados na implementação.
+
+A política de alertas técnicos de backup permanece na seção correspondente; esta separação trata dos e-mails de ativação e recuperação da aplicação.
 
 ## Controle de acesso à homologação aprovado
 
@@ -394,6 +405,8 @@ Os nomes dos workflows, as permissões, o detalhamento dos eventos e as ferramen
 O fluxo de branches, o uso de merge commit em todos os PRs de implementação e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, as proteções, as permissões e os comandos e configurações dos checks continuam em refinamento.
 
 ## Pontos a fechar
+
+O [backlog inicial do MVP](backlog-mvp.md) encaminha estes itens principalmente aos habilitadores TB-EN-002 a TB-EN-006. A divisão e a ordem de execução são propostas; as políticas já aprovadas abaixo permanecem preservadas.
 
 - Formato técnico e caminhos do manifesto; armazenamento, consulta e mecanismo de expiração dos registros e evidências, preservando os conteúdos e prazos de retenção aprovados.
 - Ferramentas, comandos e configurações dos checks de infraestrutura e E2E, incluindo a seleção de cenários, o navegador e as referências das aplicações para o smoke de PR. As verificações obrigatórias dos quatro repositórios e a distribuição E2E por etapa já estão aprovadas.

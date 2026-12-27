@@ -1,0 +1,1375 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "TurmaBolão — Acesso do organizador (proposta)",
+    "version": "0.1.0",
+    "description": "Recorte técnico de TB-EN-001 para TB-US-001 e TB-US-002. Em revisão no discovery; não representa endpoints implementados nem o contrato completo do MVP. Políticas numéricas aprovadas são preservadas; nomes, schemas, status, cookie/sessão e mecanismos são propostas técnicas."
+  },
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "Mesma origem do frontend, através do gateway Nginx."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Acesso",
+      "description": "Cadastro, ativação e sessão do organizador."
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/auth/registrations": {
+      "post": {
+        "operationId": "registerOrganizer",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Cadastrar organizador e solicitar ativação",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Solicitação processada sem revelar existência/estado da conta ou resultado do envio ao provedor.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptedMessage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/RequestTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "description": "Conta nova fica pendente. Endereço já existente preserva cadastro, nome e senha originais; a resposta é genérica. Caso pendente, pode emitir novo link sob os mesmos limites de ativação. Nenhuma conta é ativada automaticamente.",
+        "x-backlog": [
+          "TB-US-001"
+        ]
+      }
+    },
+    "/auth/activation-requests": {
+      "post": {
+        "operationId": "requestActivation",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Solicitar ou reenviar ativação",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Solicitação processada sem revelar existência/estado da conta ou resultado do envio ao provedor.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptedMessage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/RequestTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-backlog": [
+          "TB-US-001"
+        ]
+      }
+    },
+    "/auth/activations": {
+      "post": {
+        "operationId": "activateOrganizer",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Consumir link de ativação",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Conta ativada e link consumido; sem login automático.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON malformado ou link inválido/expirado; distinguir por code sem revelar o motivo do link.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/RequestTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-backlog": [
+          "TB-US-001"
+        ]
+      }
+    },
+    "/auth/password-reset-requests": {
+      "post": {
+        "operationId": "requestPasswordReset",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Solicitar recuperação sem encerrar sessões",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Solicitação processada sem revelar existência/estado da conta ou resultado do envio ao provedor.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptedMessage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/RequestTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-backlog": [
+          "TB-US-002"
+        ]
+      }
+    },
+    "/auth/password-resets": {
+      "post": {
+        "operationId": "resetPassword",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Redefinir senha e revogar todas as sessões",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Senha alterada, link consumido e todas as sessões revogadas.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON malformado ou link inválido/expirado; distinguir por code sem revelar o motivo do link.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/RequestTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-backlog": [
+          "TB-US-002"
+        ]
+      }
+    },
+    "/auth/session": {
+      "post": {
+        "operationId": "loginOrganizer",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Autenticar organizador ativo",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sessão criada; segredo enviado somente no cookie.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Set-Cookie": {
+                "description": "Sessão opaca, HttpOnly; Secure; SameSite=Lax; Path=/; sem Domain. Max-Age não excede 3600. Limites também são aplicados pelo servidor.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "description": "Conta inativa, inexistente ou senha incorreta: AUTHENTICATION_FAILED, com mesma mensagem e tratamento de tempo equivalente.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/RequestTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-backlog": [
+          "TB-US-002"
+        ]
+      },
+      "get": {
+        "operationId": "getCurrentSession",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Consultar sessão sem renovar atividade",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "description": "Permite restaurar o estado do frontend e obter o token anti-CSRF. Não altera last_activity_at nem estende qualquer prazo.",
+        "x-backlog": [
+          "TB-US-002"
+        ],
+        "responses": {
+          "200": {
+            "description": "Sessão válida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "logoutOrganizer",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Encerrar a sessão atual",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {}
+        ],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "Token obtido no login ou GET /auth/session, ligado à sessão corrente.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "description": "Com sessão válida, exigir token anti-CSRF e revogar a sessão corrente. Se a sessão já estiver ausente/expirada/revogada, devolver 204 e limpar cookie, sem erro de existência. O header anti-CSRF ainda deve ser enviado; não precisa corresponder a uma sessão inexistente.",
+        "x-backlog": [
+          "TB-US-002"
+        ],
+        "responses": {
+          "204": {
+            "description": "Sessão encerrada ou já inativa.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Set-Cookie": {
+                "description": "Cookie vazio com Max-Age=0 e mesmos atributos de escopo.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/auth/session/activity": {
+      "post": {
+        "operationId": "recordSessionActivity",
+        "tags": [
+          "Acesso"
+        ],
+        "summary": "Registrar atividade explícita sem estender uma hora",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "Origem exata do gateway configurado para o ambiente; o navegador envia automaticamente. Clientes de teste devem informá-la.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "Token obtido no login ou GET /auth/session, ligado à sessão corrente.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "description": "Sem corpo. Frontend chama após interação qualificada na tela visível, com no máximo uma chamada por minuto. Servidor valida a sessão e atualiza sua atividade pelo próprio relógio; jamais aceita tempo enviado pelo cliente. Não ressuscita sessão expirada.",
+        "x-backlog": [
+          "TB-US-002"
+        ],
+        "responses": {
+          "200": {
+            "description": "Atividade registrada; limite absoluto preservado.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Respostas de acesso não devem ser armazenadas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Mesmo identificador do corpo, quando houver.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-tb_session",
+        "description": "Token opaco com registro e revogação no servidor. Sem renovação além de uma hora."
+      }
+    },
+    "schemas": {
+      "Email": {
+        "type": "string",
+        "format": "email",
+        "maxLength": 254,
+        "description": "Aplicar trim externo e comparação em minúsculas, preservando pontos e sufixos +; validar após normalização. O limite refere-se ao endereço normalizado."
+      },
+      "NewPassword": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 64,
+        "writeOnly": true,
+        "description": "Nova senha, preservada sem trim ou normalização. Exigir ao menos uma letra Unicode maiúscula, um algarismo ASCII e um sinal de pontuação ASCII (U+0021–002F, U+003A–0040, U+005B–0060 ou U+007B–007E). Regras semânticas são validadas pelo servidor além deste schema.",
+        "x-password-policy": {
+          "uppercase": "Unicode General_Category=Lu",
+          "number": "0-9",
+          "special": "ASCII punctuation",
+          "lengthUnit": "Unicode code points"
+        }
+      },
+      "RegistrationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Nome obrigatório; rejeitar apenas espaços após trim."
+          },
+          "email": {
+            "$ref": "#/components/schemas/Email"
+          },
+          "password": {
+            "$ref": "#/components/schemas/NewPassword"
+          },
+          "passwordConfirmation": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "writeOnly": true,
+            "description": "Deve ser idêntica a password, sem transformação."
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password",
+          "passwordConfirmation"
+        ]
+      },
+      "EmailRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "$ref": "#/components/schemas/Email"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "LinkRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "writeOnly": true,
+            "description": "Token opaco de uso único, gerado a partir de 32 bytes aleatórios por biblioteca estabelecida. Não registrar em logs."
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "PasswordResetRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "writeOnly": true,
+            "description": "Token opaco de uso único, gerado a partir de 32 bytes aleatórios por biblioteca estabelecida. Não registrar em logs."
+          },
+          "password": {
+            "$ref": "#/components/schemas/NewPassword"
+          },
+          "passwordConfirmation": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "writeOnly": true,
+            "description": "Idêntica a password."
+          }
+        },
+        "required": [
+          "token",
+          "password",
+          "passwordConfirmation"
+        ]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "$ref": "#/components/schemas/Email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "writeOnly": true,
+            "description": "Credencial apresentada sem trim; a política de composição é aplicada ao definir a senha, não para distinguir falhas de login."
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "AcceptedMessage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "type": "string",
+            "const": "Se a solicitação puder ser atendida, enviaremos as instruções ao e-mail informado."
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "message",
+          "requestId"
+        ],
+        "description": "Mesmo status e conteúdo para endereços existentes, inexistentes e falhas do provedor após a gravação; o requestId varia por requisição."
+      },
+      "Organizer": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "$ref": "#/components/schemas/Email"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email"
+        ]
+      },
+      "SessionView": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "organizer": {
+            "$ref": "#/components/schemas/Organizer"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Limite absoluto de uma hora, fixo desde o login."
+          },
+          "idleExpiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Última atividade válida +30 minutos; o primeiro limite atingido encerra a sessão."
+          },
+          "csrfToken": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "description": "Valor anti-CSRF ligado à sessão; manter somente em memória no frontend."
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "organizer",
+          "expiresAt",
+          "idleExpiresAt",
+          "csrfToken",
+          "requestId"
+        ]
+      },
+      "FieldError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Nome do campo ou JSON Pointer, sem ecoar seu conteúdo."
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "code",
+          "message"
+        ]
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_JSON",
+              "VALIDATION_ERROR",
+              "REQUEST_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "ORIGIN_REJECTED",
+              "CSRF_REJECTED",
+              "AUTHENTICATION_FAILED",
+              "AUTHENTICATION_REQUIRED",
+              "INVALID_OR_EXPIRED_LINK",
+              "RATE_LIMITED",
+              "INTERNAL_ERROR",
+              "SERVICE_UNAVAILABLE",
+              "NOT_FOUND",
+              "PRECONDITION_REQUIRED",
+              "STALE_VERSION",
+              "POOL_NOT_OPEN",
+              "POOL_ALREADY_CLOSED",
+              "IMMUTABLE_CONFIGURATION",
+              "INVALID_DEADLINES",
+              "DUPLICATE_GAME",
+              "IDEMPOTENCY_CONFLICT",
+              "CONFERENCE_NOT_FINALIZED",
+              "CONFERENCE_ALREADY_FINALIZED",
+              "ENTRIES_NOT_CLOSED",
+              "PENDING_PARTICIPATIONS",
+              "CONTACT_REVIEW_REQUIRED",
+              "INVALID_PARTICIPATION_STATE",
+              "FULL_PAYMENT_REQUIRED",
+              "LATE_PAYMENT_DECISION_REQUIRED",
+              "NO_ELIGIBLE_PARTICIPANTS",
+              "PRIZE_VALUE_REQUIRED",
+              "INVALID_RESULT",
+              "STALE_COMPOSITION",
+              "IMAGE_GENERATION_FAILED"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ]
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "JSON malformado: INVALID_JSON.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "Campos inválidos: VALIDATION_ERROR, com fields quando aplicável.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Origem ou token anti-CSRF recusado: ORIGIN_REJECTED ou CSRF_REJECTED.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Limite por endereço/finalidade, conta ou IP: RATE_LIMITED. A resposta não revela existência da conta.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "description": "Segundos inteiros até a próxima tentativa elegível; quando houver múltiplos limites, usar a maior espera aplicável.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "InvalidLink": {
+        "description": "Link desconhecido, vencido, consumido, substituído ou de finalidade incorreta: INVALID_OR_EXPIRED_LINK.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "Sessão ausente, revogada ou expirada: AUTHENTICATION_REQUIRED.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Falha interna genérica: INTERNAL_ERROR. Não retornar detalhes sensíveis.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Dependência essencial indisponível antes de confirmar a gravação: SERVICE_UNAVAILABLE.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "RequestTooLarge": {
+        "description": "Corpo acima do limite proposto de 16 KiB: REQUEST_TOO_LARGE.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "Requer Content-Type application/json: UNSUPPORTED_MEDIA_TYPE.",
+        "headers": {
+          "Cache-Control": {
+            "description": "Respostas de acesso não devem ser armazenadas.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Mesmo identificador do corpo, quando houver.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-status": "proposta-em-revisao",
+  "x-source-backlog": [
+    "TB-EN-001",
+    "TB-US-001",
+    "TB-US-002"
+  ]
+}
