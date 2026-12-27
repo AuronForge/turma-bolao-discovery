@@ -18,7 +18,7 @@ Este documento registra comportamentos acordados e identifica pendências. Não 
 | Lotofácil | 15 | 01 a 25 |
 | Quina | 5 | 01 a 80 |
 
-As quantidades da tabela delimitam o formato aceito no MVP. A validação específica das faixas de premiação será detalhada com a implementação da apuração.
+As quantidades da tabela delimitam o formato aceito no MVP. As faixas de premiação por quantidade de acertos estão aprovadas em J09; os detalhes de implementação da validação serão definidos posteriormente.
 
 ## Padronização de contatos aprovada
 
@@ -303,6 +303,20 @@ Os mecanismos de controle de concorrência, o formato das versões e os contrato
 7. O organizador comunica o resultado e o rateio pelo WhatsApp.
 
 O total destinado ao rateio é informado pelo organizador; sua obtenção automática a partir de um provedor não foi definida. O pagamento do prêmio aos participantes não é automatizado por esta jornada.
+
+### Classificação dos jogos na apuração aprovada
+
+Cada jogo válido da composição finalizada será classificado pela modalidade e pela quantidade de acertos em relação ao resultado informado manualmente pelo organizador.
+
+| Modalidade | Quantidades de acertos premiadas | Referência oficial |
+| --- | --- | --- |
+| Mega-Sena | 4, 5 ou 6 | [CAIXA — Mega-Sena](https://loterias.caixa.gov.br/Paginas/mega-sena.aspx) |
+| Lotofácil | 11, 12, 13, 14 ou 15 | [CAIXA — Lotofácil](https://loterias.caixa.gov.br/paginas/lotofacil.aspx) |
+| Quina | 2, 3, 4 ou 5 | [CAIXA — Quina](https://loterias.caixa.gov.br/Paginas/Quina.aspx) |
+
+As regras acima aplicam-se às apostas simples já delimitadas para o MVP. Quantidades de acertos abaixo da menor faixa premiada não classificam o jogo como premiado.
+
+O resultado e o valor total destinado ao rateio permanecem informados manualmente pelo organizador. A classificação dos acertos não substitui essa informação financeira nem altera a regra de rateio configurada no bolão.
 
 **Condições de apuração e cálculo:**
 
