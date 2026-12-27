@@ -2,7 +2,7 @@
 
 Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
-P01 a P05 estão resolvidas no refinamento de produto. As decisões estão registradas abaixo para rastreabilidade. Consolidação candidata v1.0, em revisão por PR; o detalhamento técnico segue no [backlog inicial do MVP](backlog-mvp.md).
+P01 a P05 estão resolvidas no refinamento de produto. As decisões estão registradas abaixo para rastreabilidade. Consolidação v1.0 incorporada pelo PR #13; o detalhamento técnico segue no [backlog inicial do MVP](backlog-mvp.md).
 
 ## P01 — Resolvida
 
@@ -61,15 +61,13 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-TB-EN-001 possui um primeiro recorte de [contrato de acesso](api/acesso-organizador.md), [OpenAPI](api/openapi-acesso.json) e [modelo de dados](modelo-dados-acesso.md), todos em proposta. Os limites, schemas, códigos, mecanismos de sessão, contagem e transações apresentados precisam ser revisados com as frentes; não substituem as regras aprovadas nem encerram o habilitador.
+O discovery PR #13 e as bases [backend #3](https://github.com/AuronForge/turma-bolao-backend/pull/3) e [infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2) foram integrados. Contratos/modelos cobrem todas as jornadas, sem representar implementação de todas elas.
 
-TB-EN-002 possui [plano local](infra/ambiente-local.md) e implementação inicial no [infra PR #2](https://github.com/AuronForge/turma-bolao-infra/pull/2): Compose, imagens versionadas, TLS/gateway, caixa de captura e comandos locais. O PR ainda precisa de revisão/merge; as aplicações ainda não foram integradas.
+Cadastro, reenvio e ativação já possuem API, telas, SMTP de captura, testes unitários/transacionais e imagens privadas nos PRs da TB-US-001. A revisão técnica apresenta Argon2id, janela por IP e encaminhamento pelo proxy como escolhas concretas da implementação. Veja [registro, evidências e PRs](entregas/tb-us-001.md).
 
-Bolões/participações/conferência/rateio agora possuem [contrato proposto](api/dominio-mvp.md), [OpenAPI](api/openapi-dominio.json) e [modelo de dados](modelo-dados-dominio.md). A proposta detalha revisões, idempotência/segredo do comprovante, snapshots e cálculo exato, preservando as regras de produto.
+A validação integrada ainda depende de autorizar leitura dos três pacotes GHCR privados para o Actions do repositório E2E. A execução que falhou parou no download da configuração, antes das jornadas. Isso não é reprovação dos testes de negócio nem sucesso de E2E. A autorização amplia acesso entre repositórios e está sendo solicitada ao responsável.
 
-A estrutura inicial do banco está implementada em duas migrações dbmate 2.37.0, com 23 tabelas e 18 testes SQL, no [backend PR #3](https://github.com/AuronForge/turma-bolao-backend/pull/3). A validação de SQL e infraestrutura é separada da matriz E2E; endpoints e transações de negócio ainda serão implementados.
-
-Na sequência, revisar/mergear as entregas, integrar os componentes locais e iniciar cadastro/ativação/acesso (TB-US-001/TB-US-002), fechando bibliotecas e proteção adicional por IP. Parâmetros de PNG permanecem na história de participação. Propostas técnicas não se tornam aprovadas automaticamente por terem uma implementação em PR.
+Depois do smoke e da revisão/integração da TB-US-001, seguir para TB-US-002. Permanecem pendentes demais jornadas, serviço de e-mail de produção, regressão completa e preparação operacional. Propostas técnicas não se tornam aprovadas automaticamente por terem uma implementação em PR.
 
 ## Fora do MVP
 

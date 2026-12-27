@@ -2,7 +2,7 @@
 
 Data: 27/12/2026. Escopo: TB-EN-001, TB-US-001 e TB-US-002.
 
-As políticas das [jornadas J01/J02](../jornadas-mvp.md) estão aprovadas. Este documento propõe endpoints, schemas, status HTTP e mecanismos para implementá-las; esses detalhes estão em revisão no PR do discovery. O [OpenAPI 3.1.2](openapi-acesso.json) cobre somente acesso, com nove operações em sete caminhos. O contrato dos bolões e demais jornadas ainda será acrescentado.
+As políticas das [jornadas J01/J02](../jornadas-mvp.md) estão aprovadas. Este documento propõe endpoints, schemas, status HTTP e mecanismos para implementá-las; a referência foi incorporada no discovery PR #13. A implementação de cadastro/ativação está em revisão nos [PRs da TB-US-001](../entregas/tb-us-001.md); sessão e recuperação permanecem para TB-US-002. O [OpenAPI 3.1.2](openapi-acesso.json) cobre somente acesso, com nove operações em sete caminhos. Bolões e demais jornadas estão no [contrato de domínio](dominio-mvp.md).
 
 ## Operações propostas
 
@@ -46,7 +46,7 @@ A emissão de um novo link incrementa a geração daquela finalidade sob bloquei
 
 O frontend recebe o segredo no fragmento da URL da tela, remove-o do endereço visível e o envia no corpo do POST somente após ação da pessoa. O GET da página não consome o link, evitando consumo por pré-visualização de e-mail. Não carregar recursos de terceiros nessas telas; aplicar `Referrer-Policy: no-referrer`.
 
-Depois do commit, a requisição tenta enviar a mensagem com o segredo mantido apenas em memória. Não há reenvio automático com token persistido em claro nesta proposta. Falha ou interrupção requer reemissão explícita, respeitando limites. Registrar apenas metadados da tentativa de entrega; não registrar senha, segredo, cookie ou URL completa do link.
+Depois do commit e da resposta genérica, o serviço tenta enviar a mensagem em segundo plano com o segredo mantido apenas em memória. Não há reenvio automático com token persistido em claro nesta proposta. Falha ou interrupção requer reemissão explícita, respeitando limites. Registrar apenas metadados da tentativa de entrega; não registrar senha, segredo, cookie ou URL completa do link.
 
 ## Sessão proposta
 
@@ -98,7 +98,7 @@ As regras semânticas de senha, igualdade da confirmação e normalização comp
 - Login bem-sucedido limpa a contagem de falhas daquele endereço. Encerrada a pausa, reiniciar a janela de tentativas. Contas e finalidades têm contagens independentes.
 - Usar bloqueio da linha do contador para impedir ultrapassagem por chamadas simultâneas.
 - `Retry-After` informa a maior espera aplicável em segundos, arredondada para cima.
-- O detalhamento adicional por IP e os critérios para interpretar endereços encaminhados pelo proxy permanecem pendentes; não inventar limites numéricos como decisões aprovadas.
+- A implementação TB-US-001 acrescenta 30 solicitações por minuto/IP/rota em memória por processo, com um hop confiável e X-Forwarded-For sobrescrito pelo gateway. É parâmetro técnico submetido à revisão dos PRs, sem alterar a regra transacional por endereço/finalidade. O backend permanece sem porta externa.
 
 ## Erros propostos
 
@@ -120,7 +120,7 @@ As regras semânticas de senha, igualdade da confirmação e normalização comp
 
 Este recorte detalha TB-US-001/TB-US-002 e parte de TB-EN-001. Referências candidatas: E2E-001 a E2E-005, E2E-058 a E2E-063 e E2E-068; TEC-001, TEC-007, TEC-009 e TEC-010.
 
-Continuam para implementação/revisão: escolha de bibliotecas e parâmetros de armazenamento de senha, política adicional por IP, tamanhos/índices e DDL final das tabelas, configuração do serviço de e-mail e a revisão dos [contratos de bolões/participações/conferência/rateio](dominio-mvp.md) já propostos. Os dois OpenAPI compartilham o mesmo schema de erro, com catálogo ampliado pelos códigos do domínio. TB-EN-001 não está concluído.
+TB-US-001 utiliza Argon2id por biblioteca estabelecida (64 MiB, três passagens, paralelismo 1), contadores transacionais e os três endpoints de cadastro/ativação. Migrações iniciais foram integradas por backend #3. Continuam pendentes sessão/recuperação, serviço de e-mail de produção e implementação dos [contratos de bolões/participações/conferência/rateio](dominio-mvp.md) já propostos. Os dois OpenAPI compartilham o mesmo schema de erro, com catálogo ampliado pelos códigos do domínio. TB-EN-001 não está concluído.
 
 ## Referências técnicas
 

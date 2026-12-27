@@ -1,10 +1,10 @@
 # Backlog inicial de entrega do MVP — TurmaBolão
 
-Consolidação de trabalho em 27/12/2026, vinculada à candidata v1.0 do discovery.
+Consolidação de trabalho em 27/12/2026, vinculada à v1.0 incorporada pelo discovery PR #13.
 
 ## Situação e fontes
 
-Este catálogo contém **nove histórias funcionais e seis habilitadores técnicos**, propostos para organizar a entrega. Os critérios funcionais derivam das decisões registradas; a divisão do trabalho, as dependências e a ordem sugerida ainda estão em revisão no mesmo PR do discovery. Nenhum item é declarado implementado ou pronto para implementação apenas por constar aqui.
+Este catálogo contém **nove histórias funcionais e seis habilitadores técnicos**, propostos para organizar a entrega. Os critérios funcionais derivam das decisões registradas; a divisão do trabalho, as dependências e a ordem sugerida foram incorporadas no discovery PR #13. Nenhum item é declarado implementado ou pronto para implementação apenas por constar aqui.
 
 Fontes: [jornadas e regras](jornadas-mvp.md), [matriz de cenários](cenarios-e2e-mvp.md), [planejamento de CI/CD](planejamento-ci-cd.md) e [pendências consolidadas](pendencias.md). Evoluções fora do MVP continuam no [backlog próprio](backlog-evolucoes.md).
 
@@ -14,12 +14,14 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 
 | Item | Situação documental em 27/12/2026 | Material |
 | --- | --- | --- |
-| TB-EN-001 | Contratos/modelos em revisão; duas migrações iniciais e 18 testes SQL implementados em PR para develop; revisão e integração pendentes | [Backend PR #3](https://github.com/AuronForge/turma-bolao-backend/pull/3), [acesso](api/acesso-organizador.md), [domínio](api/dominio-mvp.md) e [modelo](modelo-dados-dominio.md) |
-| TB-EN-002 | Compose, TLS/Nginx, captura de e-mail e comandos implementados em PR para develop; integração das aplicações ainda pendente | [Infra PR #2](https://github.com/AuronForge/turma-bolao-infra/pull/2) e [plano local](infra/ambiente-local.md) |
-| TB-US-001 / TB-US-002 | Critérios funcionais preservados; proposta técnica de cadastro, ativação, sessão e recuperação disponível para revisão | [Contrato de acesso](api/acesso-organizador.md) |
-| TB-US-003 a TB-US-009 | Critérios funcionais preservados; proposta de gestão, envio/PNG, conferência e rateio disponível para revisão | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
+| TB-EN-001 | Contratos e modelos incorporados no discovery; schema inicial integrado em develop por backend #3. Validação das regras em runtime evolui por história | [Backend #3](https://github.com/AuronForge/turma-bolao-backend/pull/3), [contrato de acesso](api/acesso-organizador.md), [domínio](api/dominio-mvp.md) |
+| TB-EN-002 | Base Compose/TLS/Mailpit integrada em develop por infra #2; overlay das aplicações e limpeza em infra #3, ainda em revisão | [Infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) |
+| TB-EN-003 a TB-EN-005 | Captura SMTP, checks de código/coverage e publicação privada implementados no recorte TB-US-001; smoke integrado pendente de acesso GHCR. E-mail de produção e regressão completa permanecem pendentes | [Registro da entrega](entregas/tb-us-001.md) |
+| TB-US-001 | Cadastro/ativação/reenvio implementados em PRs; testes individuais aprovados; integração e revisão ainda pendentes | [PRs e evidências](entregas/tb-us-001.md) |
+| TB-US-002 | Contrato/modelo disponíveis; login, sessão, saída e recuperação ainda sem implementação | [Contrato de acesso](api/acesso-organizador.md) |
+| TB-US-003 a TB-US-009 | Contrato e modelo disponíveis; jornadas de domínio ainda sem implementação | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
 
-Os dois OpenAPI permanecem propostas de contrato. As entregas iniciais de schema e infraestrutura possuem validação própria e estão em PRs de implementação; isso não declara endpoints ou jornadas implementados nem conclui automaticamente os habilitadores. A matriz de 68 cenários E2E e dez verificações técnicas permanece candidata.
+Os dois OpenAPI documentam o contrato de referência. TB-US-001 implementa três das nove operações de acesso. O registro da entrega identifica a cobertura efetiva; nenhuma conclusão automática dos habilitadores, da matriz completa ou da preparação operacional é atribuída aos PRs.
 
 ## Responsabilidades por frente
 
