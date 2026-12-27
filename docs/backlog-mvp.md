@@ -14,11 +14,12 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 
 | Item | Situação documental em 27/12/2026 | Material |
 | --- | --- | --- |
-| TB-EN-001 | Parcial: acesso detalhado em proposta; domínio ainda sem contrato/modelo físico completo | [Contrato](api/acesso-organizador.md), [OpenAPI](api/openapi-acesso.json) e [modelo](modelo-dados-acesso.md) |
+| TB-EN-001 | Propostas de contrato/modelo para todas as jornadas; revisão cruzada, DDL e escolhas finais pendentes | [Acesso](api/acesso-organizador.md), [domínio](api/dominio-mvp.md), [modelo de acesso](modelo-dados-acesso.md) e [modelo do domínio](modelo-dados-dominio.md) |
 | TB-EN-002 | Parcial: interfaces e critérios definidos em proposta; Compose/Nginx ainda não implementados | [Plano local](infra/ambiente-local.md) |
 | TB-US-001 / TB-US-002 | Critérios funcionais preservados; proposta técnica de cadastro, ativação, sessão e recuperação disponível para revisão | [Contrato de acesso](api/acesso-organizador.md) |
+| TB-US-003 a TB-US-009 | Critérios funcionais preservados; proposta de gestão, envio/PNG, conferência e rateio disponível para revisão | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
 
-O OpenAPI pode ser validado como documento; isso não significa que endpoints ou regras de autenticação foram implementados. Nenhum desses itens é marcado como concluído por esta rodada.
+Os dois OpenAPI podem ser validados como documentos; isso não significa que endpoints ou regras foram implementados. Nenhum desses itens é marcado como concluído por esta rodada.
 
 ## Responsabilidades por frente
 

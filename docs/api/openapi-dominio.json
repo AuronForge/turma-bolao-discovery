@@ -1,0 +1,4230 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "TurmaBolão — Bolões, participações e rateio (proposta)",
+    "version": "0.1.0",
+    "description": "Recorte de TB-EN-001 para J03–J09/TB-US-003–009. Endpoints, schemas e mecanismos em revisão; não representa implementação."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Gestão",
+      "description": "Gestão autenticada e isolada por organizador."
+    },
+    {
+      "name": "Participação pública",
+      "description": "Condições públicas e somente o próprio envio mediante segredo; sem conta/portal de participante."
+    }
+  ],
+  "security": [
+    {
+      "sessionCookie": []
+    }
+  ],
+  "paths": {
+    "/pools": {
+      "get": {
+        "operationId": "listPools",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Listar somente bolões do organizador",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPool",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Criar rascunho de bolão",
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoolCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "ETag forte da representação do bolão; usar no PATCH do mesmo recurso."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-003"
+        ]
+      }
+    },
+    "/pools/{poolId}": {
+      "get": {
+        "operationId": "getPool",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Consultar configuração e revisão do bolão",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "ETag forte da representação do bolão; usar no PATCH do mesmo recurso."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updatePool",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Alterar somente configurações permitidas",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ETag forte exato de GET /pools/{poolId}; não aceitar wildcard, lista ou validador fraco."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoolPatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "ETag forte da representação do bolão; usar no PATCH do mesmo recurso."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Status412"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "428": {
+            "$ref": "#/components/responses/Status428"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-003",
+          "TB-US-004"
+        ],
+        "description": "Campos fixos, sequência de datas e estado são revalidados; alteração, histórico e aviso quando exigido são atômicos."
+      }
+    },
+    "/pools/{poolId}/opening": {
+      "post": {
+        "operationId": "openPool",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Abrir bolão e fixar condições",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "ETag forte da representação do bolão; usar no PATCH do mesmo recurso."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-004"
+        ],
+        "description": "Exigir configuração completa e envios <= pagamento < sorteio. Não contornar prazo já atingido; nesse caso o estado efetivo está encerrado."
+      }
+    },
+    "/pools/{poolId}/submission-closure": {
+      "post": {
+        "operationId": "closeSubmissions",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Encerrar definitivamente os envios",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "ETag forte da representação do bolão; usar no PATCH do mesmo recurso."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-008"
+        ],
+        "description": "Encerramento manual antecipado com histórico; vencimento fecha efetivamente mesmo sem job. Não reabrir envios."
+      }
+    },
+    "/public/pools/{publicCode}": {
+      "get": {
+        "operationId": "getPublicPool",
+        "tags": [
+          "Participação pública"
+        ],
+        "summary": "Consultar apenas condições públicas",
+        "parameters": [
+          {
+            "name": "publicCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Condições publicadas; rascunho não é público.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPool"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          }
+        },
+        "security": []
+      }
+    },
+    "/public/pools/{publicCode}/participations": {
+      "post": {
+        "operationId": "submitParticipation",
+        "tags": [
+          "Participação pública"
+        ],
+        "summary": "Registrar envio ou recuperar o mesmo comprovante",
+        "parameters": [
+          {
+            "name": "publicCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Gerar uma vez por envio, antes da primeira tentativa; repetir com mesmo corpo e segredo."
+          },
+          {
+            "name": "X-Receipt-Secret",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "description": "Segredo gerado no navegador antes do envio, somente em armazenamento desta sessão; nunca em URL, logs ou PNG."
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParticipationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Mesmo comprovante; nenhuma participação nova.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-005"
+        ],
+        "description": "Replay autorizado do mesmo corpo retorna 200 inclusive após encerramento; resolver replay antes de prazo/repetição. Nova gravação exige aberto, jogos válidos e valor recalculado no backend.",
+        "security": []
+      }
+    },
+    "/public/pools/{publicCode}/receipts/{receiptId}/image": {
+      "post": {
+        "operationId": "generateReceiptImage",
+        "tags": [
+          "Participação pública"
+        ],
+        "summary": "Gerar/regenerar PNG do comprovante gravado",
+        "parameters": [
+          {
+            "name": "publicCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "receiptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Receipt-Secret",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "description": "Segredo gerado no navegador antes do envio, somente em armazenamento desta sessão; nunca em URL, logs ou PNG."
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PNG do comprovante original.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-005"
+        ],
+        "description": "Exigir segredo específico; nunca criar participação ou permitir consulta por e-mail. Falha mantém resumo/identificador e permite nova tentativa.",
+        "security": []
+      }
+    },
+    "/pools/{poolId}/participations": {
+      "get": {
+        "operationId": "listParticipations",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Listar comprovantes do próprio bolão",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParticipationPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/pools/{poolId}/participations/{receiptId}": {
+      "get": {
+        "operationId": "getParticipation",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Consultar situação privada do comprovante",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "receiptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateParticipation"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/pools/{poolId}/participations/{receiptId}/contact-review": {
+      "post": {
+        "operationId": "reviewContactDivergence",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Registrar conferência manual da divergência",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "receiptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateParticipation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-006"
+        ],
+        "description": "Observação obrigatória; não reescrever originais ou confirmar pagamento automaticamente."
+      }
+    },
+    "/pools/{poolId}/participations/{receiptId}/payment-confirmation": {
+      "post": {
+        "operationId": "confirmParticipationPayment",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Confirmar recebimento integral manual",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "receiptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentConfirmationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateParticipation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-006"
+        ],
+        "description": "Exigir pendente e conferência prévia se divergente. Pagamento atrasado exige acceptLatePayment=true e histórico; composição finalizada exige reabertura."
+      }
+    },
+    "/pools/{poolId}/participations/{receiptId}/cancellation": {
+      "post": {
+        "operationId": "cancelParticipation",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Cancelar comprovante com motivo",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "receiptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancellationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateParticipation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-007"
+        ],
+        "description": "Permitir pendente/confirmado; exigir motivo e histórico. Não afetar outros comprovantes; composição finalizada exige reabertura."
+      }
+    },
+    "/pools/{poolId}/conference/finalizations": {
+      "post": {
+        "operationId": "finalizeConference",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Finalizar composição consistente e versionada",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Composition"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-008"
+        ],
+        "description": "Exigir envios encerrados e zero pendências. Sem nova finalização antes de reabrir. Pode congelar composição sem elegíveis; rateio posterior nesse caso é bloqueado."
+      }
+    },
+    "/pools/{poolId}/conference/reopening": {
+      "post": {
+        "operationId": "reopenConference",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Reabrir conferência e invalidar apuração",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "ETag forte da representação do bolão; usar no PATCH do mesmo recurso."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoolDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-008"
+        ],
+        "description": "Registrar histórico; preservar versões e manter recebimento encerrado."
+      }
+    },
+    "/pools/{poolId}/compositions": {
+      "get": {
+        "operationId": "listCompositions",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Listar versões finalizadas",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompositionPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/pools/{poolId}/compositions/{version}": {
+      "get": {
+        "operationId": "getComposition",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Consultar snapshot da composição",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Composition"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/pools/{poolId}/apportionments": {
+      "post": {
+        "operationId": "createApportionment",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Apurar resultado manual e novo rateio",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Origem exata do gateway."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Pool-Revision",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApportionmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Operação concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Apportionment"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Status400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Status403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Status409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Status413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Status415"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Status429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        },
+        "x-backlog": [
+          "TB-US-009"
+        ],
+        "description": "Somente composição vigente/finalizada e elegíveis confirmados. Nova correção gera nova apuração. Sem premiados: valores zero; sem elegíveis: bloquear."
+      },
+      "get": {
+        "operationId": "listApportionments",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Listar apurações históricas",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApportionmentPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/pools/{poolId}/apportionments/{apportionmentId}": {
+      "get": {
+        "operationId": "getApportionment",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Consultar cálculo e referências originais",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "apportionmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Apportionment"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    },
+    "/pools/{poolId}/history": {
+      "get": {
+        "operationId": "listPoolHistory",
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Consultar histórico privado",
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Pool-Revision": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Revisão corrente do agregado."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Status401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Status404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Status500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-tb_session",
+        "description": "Token opaco com registro e revogação no servidor. Sem renovação além de uma hora."
+      }
+    },
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_JSON",
+              "VALIDATION_ERROR",
+              "REQUEST_TOO_LARGE",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "ORIGIN_REJECTED",
+              "CSRF_REJECTED",
+              "AUTHENTICATION_FAILED",
+              "AUTHENTICATION_REQUIRED",
+              "INVALID_OR_EXPIRED_LINK",
+              "RATE_LIMITED",
+              "INTERNAL_ERROR",
+              "SERVICE_UNAVAILABLE",
+              "NOT_FOUND",
+              "PRECONDITION_REQUIRED",
+              "STALE_VERSION",
+              "POOL_NOT_OPEN",
+              "POOL_ALREADY_CLOSED",
+              "IMMUTABLE_CONFIGURATION",
+              "INVALID_DEADLINES",
+              "DUPLICATE_GAME",
+              "IDEMPOTENCY_CONFLICT",
+              "CONFERENCE_NOT_FINALIZED",
+              "CONFERENCE_ALREADY_FINALIZED",
+              "ENTRIES_NOT_CLOSED",
+              "PENDING_PARTICIPATIONS",
+              "CONTACT_REVIEW_REQUIRED",
+              "INVALID_PARTICIPATION_STATE",
+              "FULL_PAYMENT_REQUIRED",
+              "LATE_PAYMENT_DECISION_REQUIRED",
+              "NO_ELIGIBLE_PARTICIPANTS",
+              "PRIZE_VALUE_REQUIRED",
+              "INVALID_RESULT",
+              "STALE_COMPOSITION",
+              "IMAGE_GENERATION_FAILED"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ]
+      },
+      "FieldError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Nome do campo ou JSON Pointer, sem ecoar seu conteúdo."
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "code",
+          "message"
+        ]
+      },
+      "Email": {
+        "type": "string",
+        "format": "email",
+        "maxLength": 254,
+        "description": "Aplicar trim externo e comparação em minúsculas, preservando pontos e sufixos +; validar após normalização. O limite refere-se ao endereço normalizado."
+      },
+      "MoneyCents": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,17})$",
+        "description": "Centavos como string inteira decimal, sem zeros à esquerda; aritmética inteira exata e teto técnico proposto de 18 dígitos."
+      },
+      "PoolConfiguration": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "modality": {
+            "type": "string",
+            "enum": [
+              "MEGA_SENA",
+              "LOTOFACIL",
+              "QUINA"
+            ]
+          },
+          "contestNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "drawAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "pricePerGameCents": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,17}$",
+            "description": "Centavos como string inteira decimal, sem zeros à esquerda; aritmética inteira exata e teto técnico proposto de 18 dígitos."
+          },
+          "sharingRule": {
+            "type": "string",
+            "enum": [
+              "EQUAL_PER_PERSON",
+              "PROPORTIONAL_TO_PAID_GAMES"
+            ]
+          },
+          "maxGamesPerSubmission": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "submissionDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paymentDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pixKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "pixBeneficiary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "organizerWhatsApp": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 32,
+            "description": "Contato com DDD, validado no backend."
+          }
+        },
+        "required": [],
+        "description": "Parcial em rascunho; abertura exige configuração completa."
+      },
+      "CompletePoolConfiguration": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "modality": {
+            "type": "string",
+            "enum": [
+              "MEGA_SENA",
+              "LOTOFACIL",
+              "QUINA"
+            ]
+          },
+          "contestNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "drawAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "pricePerGameCents": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,17}$",
+            "description": "Centavos como string inteira decimal, sem zeros à esquerda; aritmética inteira exata e teto técnico proposto de 18 dígitos."
+          },
+          "sharingRule": {
+            "type": "string",
+            "enum": [
+              "EQUAL_PER_PERSON",
+              "PROPORTIONAL_TO_PAID_GAMES"
+            ]
+          },
+          "maxGamesPerSubmission": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "submissionDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paymentDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pixKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "pixBeneficiary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "organizerWhatsApp": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 32,
+            "description": "Contato com DDD, validado no backend."
+          }
+        },
+        "required": [
+          "modality",
+          "contestNumber",
+          "drawAt",
+          "pricePerGameCents",
+          "sharingRule",
+          "maxGamesPerSubmission",
+          "submissionDeadline",
+          "paymentDeadline",
+          "pixKey",
+          "pixBeneficiary",
+          "organizerWhatsApp"
+        ]
+      },
+      "PoolCreateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "modality": {
+            "type": "string",
+            "enum": [
+              "MEGA_SENA",
+              "LOTOFACIL",
+              "QUINA"
+            ]
+          },
+          "contestNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "drawAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "pricePerGameCents": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,17}$",
+            "description": "Centavos como string inteira decimal, sem zeros à esquerda; aritmética inteira exata e teto técnico proposto de 18 dígitos."
+          },
+          "sharingRule": {
+            "type": "string",
+            "enum": [
+              "EQUAL_PER_PERSON",
+              "PROPORTIONAL_TO_PAID_GAMES"
+            ]
+          },
+          "maxGamesPerSubmission": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "submissionDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paymentDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pixKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "pixBeneficiary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "organizerWhatsApp": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 32,
+            "description": "Contato com DDD, validado no backend."
+          }
+        },
+        "required": [],
+        "description": "Permite iniciar rascunho incompleto, sem estado/proprietário vindo do cliente."
+      },
+      "PoolPatchRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "modality": {
+            "type": "string",
+            "enum": [
+              "MEGA_SENA",
+              "LOTOFACIL",
+              "QUINA"
+            ]
+          },
+          "contestNumber": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "drawAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "pricePerGameCents": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,17}$",
+            "description": "Centavos como string inteira decimal, sem zeros à esquerda; aritmética inteira exata e teto técnico proposto de 18 dígitos."
+          },
+          "sharingRule": {
+            "type": "string",
+            "enum": [
+              "EQUAL_PER_PERSON",
+              "PROPORTIONAL_TO_PAID_GAMES"
+            ]
+          },
+          "maxGamesPerSubmission": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "submissionDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paymentDeadline": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pixKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "pixBeneficiary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "organizerWhatsApp": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 32,
+            "description": "Contato com DDD, validado no backend."
+          }
+        },
+        "required": [],
+        "minProperties": 1,
+        "description": "Backend restringe campos conforme estado e regras de prazos."
+      },
+      "PoolSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "publicCode": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "modality": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "MEGA_SENA",
+              "LOTOFACIL",
+              "QUINA",
+              null
+            ]
+          },
+          "contestNumber": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "entryStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "conferenceStatus": {
+            "type": "string",
+            "enum": [
+              "CHECKING",
+              "FINALIZED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "publicCode",
+          "modality",
+          "contestNumber",
+          "entryStatus",
+          "conferenceStatus",
+          "revision",
+          "createdAt"
+        ]
+      },
+      "PoolDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "publicCode": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/PoolConfiguration"
+          },
+          "entryStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "conferenceStatus": {
+            "type": "string",
+            "enum": [
+              "CHECKING",
+              "FINALIZED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "latestCompositionVersion": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "currentCompositionVersion": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "currentApportionmentId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "publicCode",
+          "configuration",
+          "entryStatus",
+          "conferenceStatus",
+          "revision",
+          "latestCompositionVersion",
+          "currentCompositionVersion",
+          "currentApportionmentId",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "PoolPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoolSummary"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "requestId"
+        ]
+      },
+      "PublicNotice": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "submissionDeadline",
+              "drawAt",
+              "organizerWhatsApp"
+            ]
+          },
+          "changedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "changedAt",
+          "message"
+        ]
+      },
+      "PublicPool": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "publicCode": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/CompletePoolConfiguration"
+          },
+          "entryStatus": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "acceptingSubmissions": {
+            "type": "boolean"
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicNotice"
+            }
+          }
+        },
+        "required": [
+          "publicCode",
+          "configuration",
+          "entryStatus",
+          "acceptingSubmissions",
+          "notices"
+        ],
+        "description": "Condições publicadas, sem conta/proprietário, participações ou observações internas."
+      },
+      "GameInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "numbers": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 15,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 80
+            }
+          }
+        },
+        "required": [
+          "numbers"
+        ],
+        "description": "Transporte geral; backend aplica exatamente a quantidade/faixa da modalidade. Ordem não distingue combinações."
+      },
+      "ParticipationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "participant": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "whatsApp": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 32
+              },
+              "email": {
+                "$ref": "#/components/schemas/Email"
+              }
+            },
+            "required": [
+              "name",
+              "whatsApp",
+              "email"
+            ]
+          },
+          "games": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/GameInput"
+            }
+          }
+        },
+        "required": [
+          "participant",
+          "games"
+        ],
+        "description": "Sem preço/total, proprietário ou situação fornecidos pelo cliente."
+      },
+      "ReceiptGame": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "numbers": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 15,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 80
+            }
+          }
+        },
+        "required": [
+          "id",
+          "numbers"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "participant": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "whatsApp": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "whatsApp",
+              "email"
+            ]
+          },
+          "poolSnapshot": {
+            "$ref": "#/components/schemas/CompletePoolConfiguration"
+          },
+          "games": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/ReceiptGame"
+            }
+          },
+          "totalCents": {
+            "$ref": "#/components/schemas/MoneyCents"
+          },
+          "issuedPaymentStatus": {
+            "type": "string",
+            "const": "PENDING"
+          }
+        },
+        "required": [
+          "id",
+          "issuedAt",
+          "participant",
+          "poolSnapshot",
+          "games",
+          "totalCents",
+          "issuedPaymentStatus"
+        ],
+        "description": "Resumo original/imutável; não é consulta pública de situação atual."
+      },
+      "PrivateParticipation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "CONFIRMED",
+              "CANCELLED"
+            ]
+          },
+          "contactDivergence": {
+            "type": "boolean"
+          },
+          "contactReview": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "observation": {
+                "type": "string"
+              },
+              "reviewedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "reviewedBy": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "observation",
+              "reviewedAt",
+              "reviewedBy"
+            ],
+            "additionalProperties": false
+          },
+          "paidAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "confirmedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "cancelledAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "cancellationReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "receipt",
+          "paymentStatus",
+          "contactDivergence",
+          "contactReview",
+          "paidAt",
+          "confirmedAt",
+          "cancelledAt",
+          "cancellationReason"
+        ]
+      },
+      "ParticipationPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrivateParticipation"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "poolRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "poolRevision",
+          "requestId"
+        ]
+      },
+      "ContactReviewRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "observation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Obrigatória, não somente espaços; não reescreve os dados originais."
+          }
+        },
+        "required": [
+          "observation"
+        ]
+      },
+      "PaymentConfirmationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fullAmountReceived": {
+            "type": "boolean",
+            "const": true
+          },
+          "paidAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "acceptLatePayment": {
+            "type": "boolean",
+            "description": "Obrigatório e true se paidAt for posterior ao prazo."
+          }
+        },
+        "required": [
+          "fullAmountReceived",
+          "paidAt"
+        ]
+      },
+      "CancellationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "latePaymentRejected": {
+            "type": "boolean",
+            "description": "Registrar true quando a decisão recusa pagamento atrasado."
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "CompositionSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "finalizedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finalizedBy": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eligibleParticipants": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confirmedReceipts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confirmedGames": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "version",
+          "finalizedAt",
+          "finalizedBy",
+          "eligibleParticipants",
+          "confirmedReceipts",
+          "confirmedGames"
+        ]
+      },
+      "CompositionParticipant": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "emailNormalized": {
+            "type": "string"
+          },
+          "weightInGames": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confirmedReceiptIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "emailNormalized",
+          "weightInGames",
+          "confirmedReceiptIds"
+        ]
+      },
+      "CompositionReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "receipt",
+          "paymentStatus"
+        ]
+      },
+      "Composition": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/CompositionSummary"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompositionParticipant"
+            }
+          },
+          "receipts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompositionReceipt"
+            }
+          },
+          "sharingRule": {
+            "type": "string",
+            "enum": [
+              "EQUAL_PER_PERSON",
+              "PROPORTIONAL_TO_PAID_GAMES"
+            ]
+          }
+        },
+        "required": [
+          "summary",
+          "participants",
+          "receipts",
+          "sharingRule"
+        ],
+        "description": "Cancelados explicam exclusão, mas não geram elegíveis/pesos."
+      },
+      "CompositionPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompositionSummary"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "requestId"
+        ]
+      },
+      "ApportionmentRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "compositionVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "result": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modality": {
+                    "type": "string",
+                    "const": "MEGA_SENA"
+                  },
+                  "numbers": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 60
+                    }
+                  }
+                },
+                "required": [
+                  "modality",
+                  "numbers"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modality": {
+                    "type": "string",
+                    "const": "LOTOFACIL"
+                  },
+                  "numbers": {
+                    "type": "array",
+                    "minItems": 15,
+                    "maxItems": 15,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 25
+                    }
+                  }
+                },
+                "required": [
+                  "modality",
+                  "numbers"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modality": {
+                    "type": "string",
+                    "const": "QUINA"
+                  },
+                  "numbers": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 80
+                    }
+                  }
+                },
+                "required": [
+                  "modality",
+                  "numbers"
+                ]
+              }
+            ]
+          },
+          "totalPrizeCents": {
+            "$ref": "#/components/schemas/MoneyCents"
+          }
+        },
+        "required": [
+          "compositionVersion",
+          "result"
+        ],
+        "description": "Versão vigente. Valor positivo havendo premiados; sem premiados, omitir ou 0. Sem elegíveis, bloquear."
+      },
+      "GameClassification": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gameId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "prizeTier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "MEGA_SENA_4",
+              "MEGA_SENA_5",
+              "MEGA_SENA_6",
+              "LOTOFACIL_11",
+              "LOTOFACIL_12",
+              "LOTOFACIL_13",
+              "LOTOFACIL_14",
+              "LOTOFACIL_15",
+              "QUINA_2",
+              "QUINA_3",
+              "QUINA_4",
+              "QUINA_5",
+              null
+            ]
+          }
+        },
+        "required": [
+          "receiptId",
+          "gameId",
+          "hits",
+          "prizeTier"
+        ]
+      },
+      "Share": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "participantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "emailNormalized": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "amountCents": {
+            "$ref": "#/components/schemas/MoneyCents"
+          }
+        },
+        "required": [
+          "participantId",
+          "emailNormalized",
+          "weight",
+          "amountCents"
+        ]
+      },
+      "Apportionment": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "compositionVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "result": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modality": {
+                    "type": "string",
+                    "const": "MEGA_SENA"
+                  },
+                  "numbers": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 60
+                    }
+                  }
+                },
+                "required": [
+                  "modality",
+                  "numbers"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modality": {
+                    "type": "string",
+                    "const": "LOTOFACIL"
+                  },
+                  "numbers": {
+                    "type": "array",
+                    "minItems": 15,
+                    "maxItems": 15,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 25
+                    }
+                  }
+                },
+                "required": [
+                  "modality",
+                  "numbers"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modality": {
+                    "type": "string",
+                    "const": "QUINA"
+                  },
+                  "numbers": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 80
+                    }
+                  }
+                },
+                "required": [
+                  "modality",
+                  "numbers"
+                ]
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PRIZE",
+              "NO_PRIZE"
+            ]
+          },
+          "validity": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "SUPERSEDED",
+              "INVALIDATED"
+            ]
+          },
+          "sharingRule": {
+            "type": "string",
+            "enum": [
+              "EQUAL_PER_PERSON",
+              "PROPORTIONAL_TO_PAID_GAMES"
+            ]
+          },
+          "totalPrizeCents": {
+            "$ref": "#/components/schemas/MoneyCents"
+          },
+          "shares": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Share"
+            }
+          },
+          "organizerRemainderCents": {
+            "$ref": "#/components/schemas/MoneyCents"
+          },
+          "classifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GameClassification"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdBy": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id",
+          "compositionVersion",
+          "result",
+          "status",
+          "validity",
+          "sharingRule",
+          "totalPrizeCents",
+          "shares",
+          "organizerRemainderCents",
+          "classifications",
+          "createdAt",
+          "createdBy"
+        ],
+        "description": "Somente jogos confirmados classificados. Inputs/resultados históricos imutáveis; validade muda por nova apuração/reabertura."
+      },
+      "ApportionmentSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "compositionVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PRIZE",
+              "NO_PRIZE"
+            ]
+          },
+          "validity": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "SUPERSEDED",
+              "INVALIDATED"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "compositionVersion",
+          "createdAt",
+          "status",
+          "validity"
+        ]
+      },
+      "ApportionmentPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApportionmentSummary"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "requestId"
+        ]
+      },
+      "HistoryEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actorType": {
+            "type": "string",
+            "enum": [
+              "ORGANIZER",
+              "PARTICIPANT",
+              "SYSTEM"
+            ]
+          },
+          "actorOrganizerId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "description": "Somente campos permitidos pelo servidor; nunca senha, segredo, cookie ou corpo completo.",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "occurredAt",
+          "actorType",
+          "actorOrganizerId",
+          "action",
+          "details"
+        ]
+      },
+      "HistoryPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryEvent"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "requestId"
+        ]
+      }
+    },
+    "responses": {
+      "Status401": {
+        "description": "AUTHENTICATION_REQUIRED.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status404": {
+        "description": "NOT_FOUND: recurso desconhecido ou pertencente a outro organizador; resposta equivalente.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status422": {
+        "description": "VALIDATION_ERROR ou erro semântico conforme code/fields.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status500": {
+        "description": "INTERNAL_ERROR.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status503": {
+        "description": "SERVICE_UNAVAILABLE ou IMAGE_GENERATION_FAILED; gravações já confirmadas permanecem.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status400": {
+        "description": "INVALID_JSON.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status403": {
+        "description": "ORIGIN_REJECTED ou CSRF_REJECTED.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status409": {
+        "description": "Conflito de estado/regra, inclusive STALE_VERSION em ações com X-Pool-Revision.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status413": {
+        "description": "REQUEST_TOO_LARGE.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status415": {
+        "description": "UNSUPPORTED_MEDIA_TYPE.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status429": {
+        "description": "RATE_LIMITED: limites adicionais ainda a definir.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status412": {
+        "description": "STALE_VERSION: If-Match não corresponde à representação atual no PATCH do bolão.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Status428": {
+        "description": "PRECONDITION_REQUIRED: falta If-Match no PATCH do bolão.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-status": "proposta-em-revisao"
+}

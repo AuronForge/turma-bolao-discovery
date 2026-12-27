@@ -65,7 +65,9 @@ TB-EN-001 possui um primeiro recorte de [contrato de acesso](api/acesso-organiza
 
 TB-EN-002 possui um [plano local](infra/ambiente-local.md) com interfaces e critérios. Compose/Nginx executáveis, versões, certificado local e configuração concreta ainda serão implementados no infra.
 
-Na sequência, completar contratos e modelo de bolões/participações/conferência/rateio, fechar os detalhes adicionais de proteção por IP e bibliotecas de acesso e implementar a base local. O backlog não declara implementação ou testes da aplicação concluídos.
+Bolões/participações/conferência/rateio agora possuem [contrato proposto](api/dominio-mvp.md), [OpenAPI](api/openapi-dominio.json) e [modelo de dados](modelo-dados-dominio.md). A proposta detalha revisões, idempotência/segredo do comprovante, snapshots e cálculo exato, preservando as regras de produto.
+
+Na sequência, revisar contratos e modelos com as frentes, fechar proteção adicional por IP, bibliotecas/ferramenta de migrações e parâmetros de PNG e implementar a base local. Proposta não é decisão aprovada automaticamente. O backlog não declara implementação ou testes da aplicação concluídos.
 
 ## Fora do MVP
 

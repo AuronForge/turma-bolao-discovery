@@ -120,7 +120,7 @@ As regras semânticas de senha, igualdade da confirmação e normalização comp
 
 Este recorte detalha TB-US-001/TB-US-002 e parte de TB-EN-001. Referências candidatas: E2E-001 a E2E-005, E2E-058 a E2E-063 e E2E-068; TEC-001, TEC-007, TEC-009 e TEC-010.
 
-Continuam para implementação/revisão: escolha de bibliotecas e parâmetros de armazenamento de senha, política adicional por IP, tamanhos/índices e DDL final das tabelas, configuração do serviço de e-mail e todos os contratos de bolões/participações/conferência/rateio. TB-EN-001 não está concluído.
+Continuam para implementação/revisão: escolha de bibliotecas e parâmetros de armazenamento de senha, política adicional por IP, tamanhos/índices e DDL final das tabelas, configuração do serviço de e-mail e a revisão dos [contratos de bolões/participações/conferência/rateio](dominio-mvp.md) já propostos. Os dois OpenAPI compartilham o mesmo schema de erro, com catálogo ampliado pelos códigos do domínio. TB-EN-001 não está concluído.
 
 ## Referências técnicas
 

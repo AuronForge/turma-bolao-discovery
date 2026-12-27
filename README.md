@@ -22,6 +22,8 @@ Consolidação candidata v1.0 do MVP em revisão por PR. P01 a P05 estão resolv
 | [Backlog inicial do MVP](docs/backlog-mvp.md) | Nove histórias funcionais e seis habilitadores, com tarefas por frente, critérios, dependências e rastreabilidade |
 | [Contrato de acesso](docs/api/acesso-organizador.md) | Proposta técnica de cadastro, ativação, sessão e recuperação, com [OpenAPI](docs/api/openapi-acesso.json) |
 | [Modelo de dados de acesso](docs/modelo-dados-acesso.md) | Tabelas, índices, transações e plano de migrações propostos para contas e sessões |
+| [Contrato de domínio](docs/api/dominio-mvp.md) | Bolões, participações, conferência e rateio, com [OpenAPI](docs/api/openapi-dominio.json) |
+| [Modelo de dados do domínio](docs/modelo-dados-dominio.md) | 16 tabelas propostas, snapshots, idempotência, concorrência e precisão financeira |
 | [Plano de execução local](docs/infra/ambiente-local.md) | Interfaces e critérios para implementar Compose/gateway no repositório de infraestrutura |
 
 ## Repositórios de implementação
@@ -44,4 +46,4 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 ## Próximo trabalho
 
-Revisar a consolidação e o primeiro recorte técnico de acesso no PR aberto. TB-EN-001 e TB-EN-002 estão parcialmente refinados: há proposta de contrato/modelo de acesso e plano local, mas faltam contratos/modelo do domínio e arquivos executáveis de infraestrutura. A ordem sugerida e as dependências estão no [backlog do MVP](docs/backlog-mvp.md). A versão candidata não representa implantação, testes executados ou aprovação dos detalhes explicitamente pendentes.
+Revisar a consolidação e os contratos/modelos de todas as jornadas no PR aberto. Os dois OpenAPI propõem 31 operações (nove de acesso e 22 do domínio). TB-EN-001 ainda depende de revisão cruzada, DDL e escolhas de implementação; TB-EN-002 tem plano local, mas os arquivos executáveis de infraestrutura ainda faltam. A ordem sugerida e as dependências estão no [backlog do MVP](docs/backlog-mvp.md). A versão candidata não representa implantação, testes executados ou aprovação dos detalhes explicitamente pendentes.

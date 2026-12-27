@@ -156,7 +156,7 @@ Duas ativações/recuperações simultâneas aceitam apenas um consumo. Qualquer
 
 O DDL e a ferramenta de migração pertencem ao refinamento/implementação do backend. Nenhum comando SQL é aplicado por este documento. Integridade deve ser verificada no banco e na aplicação; IDs/FKs não dispensam autorização.
 
-## Entidades do domínio ainda a detalhar
+## Entidades do domínio
 
 | Agregado | Conteúdo previsto pelas jornadas |
 | --- | --- |
@@ -166,7 +166,7 @@ O DDL e a ferramenta de migração pertencem ao refinamento/implementação do b
 | Composição | Versões congeladas de participantes, comprovantes e jogos |
 | Apuração/rateio | Resultado/valor, referência à composição, parcelas e resíduo |
 
-Esses agregados ainda não têm modelo físico/contrato completo neste recorte. Regras monetárias, idempotência de participação e concorrência de finalização continuam no escopo restante de TB-EN-001.
+Esses agregados estão detalhados na proposta complementar de [modelo do domínio](modelo-dados-dominio.md) e [contrato de domínio](api/dominio-mvp.md). O conjunto permanece em revisão; DDL, implementação e verificação transacional continuam no escopo de TB-EN-001.
 
 ## Referências técnicas
 
