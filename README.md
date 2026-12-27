@@ -8,7 +8,7 @@ Alterações de documentação são propostas em branch própria e submetidas po
 
 ## Estado do trabalho
 
-Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação está implementado em PRs separados por frente. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, validação integrada pendente e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
+Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação está implementado em PRs separados por frente. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
 
 ## Documentos
 
@@ -47,4 +47,4 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 ## Próximo trabalho
 
-Concluir o smoke integrado de cadastro/ativação e revisar os PRs [backend #4](https://github.com/AuronForge/turma-bolao-backend/pull/4), [frontend #1](https://github.com/AuronForge/turma-bolao-frontend/pull/1), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) e [E2E #1](https://github.com/AuronForge/turma-bolao-e2e/pull/1). O acesso de leitura do E2E aos pacotes privados está pendente de autorização. Depois da integração, a próxima história é TB-US-002 (login, sessão, saída e recuperação). Homologação, produção e demais jornadas ainda não foram liberadas.
+Revisar e integrar os PRs de cadastro/ativação, com smoke integrado aprovado: [backend #4](https://github.com/AuronForge/turma-bolao-backend/pull/4), [frontend #1](https://github.com/AuronForge/turma-bolao-frontend/pull/1), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) e [E2E #1](https://github.com/AuronForge/turma-bolao-e2e/pull/1). O E2E possui acesso somente de leitura aos pacotes privados e seus três cenários Chromium passaram. Depois da integração, a próxima história é TB-US-002 (login, sessão, saída e recuperação). Homologação, produção e demais jornadas ainda não foram liberadas.

@@ -65,9 +65,9 @@ O discovery PR #13 e as bases [backend #3](https://github.com/AuronForge/turma-b
 
 Cadastro, reenvio e ativação já possuem API, telas, SMTP de captura, testes unitários/transacionais e imagens privadas nos PRs da TB-US-001. A revisão técnica apresenta Argon2id, janela por IP e encaminhamento pelo proxy como escolhas concretas da implementação. Veja [registro, evidências e PRs](entregas/tb-us-001.md).
 
-A validação integrada ainda depende de autorizar leitura dos três pacotes GHCR privados para o Actions do repositório E2E. A execução que falhou parou no download da configuração, antes das jornadas. Isso não é reprovação dos testes de negócio nem sucesso de E2E. A autorização amplia acesso entre repositórios e está sendo solicitada ao responsável.
+A leitura dos três pacotes privados foi autorizada e concedida somente ao Actions do repositório E2E, com função Read. A nova execução passou nos três cenários Chromium e na limpeza da stack. A falha anterior no download ocorreu antes das jornadas; o registro da entrega contém o link da execução aprovada e as evidências.
 
-Depois do smoke e da revisão/integração da TB-US-001, seguir para TB-US-002. Permanecem pendentes demais jornadas, serviço de e-mail de produção, regressão completa e preparação operacional. Propostas técnicas não se tornam aprovadas automaticamente por terem uma implementação em PR.
+Depois da revisão/integração da TB-US-001, seguir para TB-US-002. Permanecem pendentes demais jornadas, serviço de e-mail de produção, regressão completa e preparação operacional. Propostas técnicas não se tornam aprovadas automaticamente por terem uma implementação em PR.
 
 ## Fora do MVP
 
