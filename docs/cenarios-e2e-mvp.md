@@ -143,8 +143,12 @@ No CI isolado, o gateway é testado na rede temporária. A entrada real pelo Clo
 
 Política de repetições aprovada: até uma repetição automática por teste E2E que falhar, para diagnóstico, totalizando no máximo duas tentativas. As evidências da falha original e da repetição, quando realizada, são preservadas. Um teste que falha inicialmente e passa na repetição é classificado como instável (flaky).
 
-Em homologação, tanto testes reprovados quanto instáveis bloqueiam a promoção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação de imagens; passar somente na repetição não qualifica a versão. A retenção e o formato das evidências continuam em refinamento.
+Em homologação, tanto testes reprovados quanto instáveis bloqueiam a promoção. O desbloqueio exige investigação e nova execução aprovada da suíte exigida para a mesma combinação de imagens; passar somente na repetição não qualifica a versão. A retenção das evidências detalhadas está aprovada em 30 dias; formato, armazenamento e mecanismo de expiração continuam em refinamento.
 
 Os casos longos e de concorrência podem ser distribuídos entre integração de backend e E2E, mantendo rastreabilidade nesta matriz.
 
-A promoção deverá aguardar o resultado da suíte; o simples disparo de uma execução não comprova sua aprovação. Detalhes dos eventos, proteções de branch, aprovações, retenção e budgets ainda serão fechados no planejamento de CI/CD.
+A promoção deverá aguardar o resultado da suíte; o simples disparo de uma execução não comprova sua aprovação. Detalhes dos eventos, proteções de branch, aprovações e configuração da retenção serão fechados no planejamento de CI/CD, preservando os prazos já aprovados.
+
+## Rastreabilidade para a entrega
+
+O [backlog inicial do MVP](backlog-mvp.md) relaciona os 68 cenários às nove histórias funcionais e as dez verificações aos habilitadores e histórias correspondentes. A referência orienta implementação e revisão; não significa teste automatizado existente ou resultado aprovado. A base de automação e a distribuição por suíte são tratadas em TB-EN-005.

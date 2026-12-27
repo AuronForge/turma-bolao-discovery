@@ -406,6 +406,8 @@ O fluxo de branches, o uso de merge commit em todos os PRs de implementação e 
 
 ## Pontos a fechar
 
+O [backlog inicial do MVP](backlog-mvp.md) encaminha estes itens principalmente aos habilitadores TB-EN-002 a TB-EN-006. A divisão e a ordem de execução são propostas; as políticas já aprovadas abaixo permanecem preservadas.
+
 - Formato técnico e caminhos do manifesto; armazenamento, consulta e mecanismo de expiração dos registros e evidências, preservando os conteúdos e prazos de retenção aprovados.
 - Ferramentas, comandos e configurações dos checks de infraestrutura e E2E, incluindo a seleção de cenários, o navegador e as referências das aplicações para o smoke de PR. As verificações obrigatórias dos quatro repositórios e a distribuição E2E por etapa já estão aprovadas.
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.

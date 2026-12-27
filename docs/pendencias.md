@@ -2,7 +2,7 @@
 
 Referência de produto: [jornadas-mvp.md](jornadas-mvp.md).
 
-P01 a P05 estão resolvidas no refinamento de produto. As decisões estão registradas abaixo para rastreabilidade; o refinamento técnico continua em andamento.
+P01 a P05 estão resolvidas no refinamento de produto. As decisões estão registradas abaixo para rastreabilidade. Consolidação candidata v1.0, em revisão por PR; o detalhamento técnico segue no [backlog inicial do MVP](backlog-mvp.md).
 
 ## P01 — Resolvida
 
@@ -45,4 +45,24 @@ Sem participantes elegíveis, o cálculo do rateio fica bloqueado; não se atrib
 
 ## Refinamento técnico
 
-Políticas de sessão e senha, expiração de links, normalização de contatos, limites de payload e imagem, concorrência e contratos de erro serão definidos no refinamento técnico. Esses detalhes devem ser rastreáveis às jornadas e às decisões correspondentes.
+As políticas de senha, sessão, links, tentativas, reenvios e normalização já estão aprovadas nas jornadas. Também estão aprovados os comportamentos de concorrência, histórico atômico, versionamento, recuperação do PNG e padrão de erros. O que falta é definir e implementar seus mecanismos, sem reabrir as decisões de produto.
+
+| Frente | Detalhamento remanescente | Destino no backlog |
+| --- | --- | --- |
+| Contratos e dados | Endpoints/schemas OpenAPI, status e códigos de erro, modelo MariaDB, migrações, identificadores, instantes e representação monetária | TB-EN-001 |
+| Acesso | Caracteres especiais, atividade da sessão, revogação, janelas dos limites, proteção adicional por IP e textos/contratos | TB-US-001, TB-US-002 |
+| Consistência e versões | Transações, concorrência, idempotência, persistência de histórico e versões | TB-EN-001, TB-US-005 a TB-US-009 |
+| E-mail | Serviço, configuração por ambiente, caixa de testes e mecanismos de falha/reenvio | TB-EN-003, TB-US-001, TB-US-002 |
+| Participação e PNG | Payload, limites de campos, acesso ao comprovante e parâmetros de geração/legibilidade | TB-US-005 |
+| CI/CD e validação | Ferramentas/comandos, configuração dos checks, cobertura, GHCR, testes, evidências e permissões | TB-EN-004, TB-EN-005 |
+| Operação | Servidor/runner, endereços, Access, manifesto/registros, migrações, backups, alertas e procedimentos de recuperação | TB-EN-006 |
+
+As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp.md#refinamento-técnico-posterior) e [Pontos a fechar](planejamento-ci-cd.md#pontos-a-fechar). Cada detalhe deve ser resolvido antes de implementar ou liberar o comportamento afetado; não é necessário transformar escolhas rotineiras de implementação em nova entrevista de produto.
+
+## Próxima etapa
+
+Revisar a consolidação no PR aberto e refinar as histórias por frente, começando por TB-EN-001 e TB-EN-002. O backlog contém critérios derivados das regras, tarefas e dependências propostas; não declara implementação ou testes concluídos.
+
+## Fora do MVP
+
+EVOL-001 a EVOL-004 permanecem pós-MVP. EVOL-005 é o estudo de custos de armazenamento externo de backups planejado para a próxima versão, sem fornecedor ou contratação escolhidos. Esses itens estão no [backlog de evoluções](backlog-evolucoes.md) e não são pendências de decisão de P01 a P05.

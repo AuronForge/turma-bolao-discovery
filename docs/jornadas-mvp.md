@@ -1,6 +1,6 @@
 # Jornadas do MVP — Turma Bolão
 
-Versão de trabalho: 0.1. Consolidação das decisões tomadas no refinamento de produto em 22/12/2026.
+Consolidação candidata v1.0, atualizada em 27/12/2026 a partir das decisões de produto e técnicas registradas. A incorporação desta consolidação permanece em revisão por PR.
 
 Este documento registra comportamentos acordados e identifica pendências. Não representa implementação, execução de testes ou aprovação das decisões ainda abertas. A matriz derivada está em [cenarios-e2e-mvp.md](cenarios-e2e-mvp.md).
 
@@ -359,7 +359,7 @@ O formato dos identificadores, a representação das versões, a persistência e
 
 As pendências P01 a P05 foram resolvidas no refinamento de produto. As decisões estão consolidadas abaixo e seguem o processo de revisão por PR. O refinamento técnico permanece em andamento.
 
-Essas pendências não têm opção escolhida neste documento. Não devem ser convertidas em critérios aprovados ou em checks obrigatórios que presumam uma decisão.
+Não há decisão em aberto em P01 a P05. Os detalhes técnicos remanescentes estão relacionados abaixo e serão tratados nas histórias correspondentes do [backlog inicial do MVP](backlog-mvp.md), preservando as regras aprovadas.
 
 ## Decisões de pendências resolvidas
 
@@ -402,7 +402,7 @@ O catálogo de endpoints, os schemas, os tipos e a estrutura detalhada de `field
 
 **Confirmado na conversa:** React + TypeScript; Node.js + Fastify; MariaDB; desenvolvimento somente na máquina de cada desenvolvedor, com ambiente e dados próprios e separado do ambiente temporário do CI; homologação e produção inicialmente no mesmo servidor local, com serviços, redes, bancos, volumes e credenciais separados e endereços distintos; homologação com acesso restrito via Cloudflare Access para pessoas autorizadas e credencial técnica específica para testes automatizados, usando somente dados sintéticos; Cloudflare Tunnel; Nginx como gateway entre a entrada pública e o backend; API versionada com prefixo `/api/v1`, acessada pelo frontend através do gateway; Docker Compose para definir serviços, redes e volumes dos ambientes locais e temporários; GitHub Actions como orquestrador, CI nos runners do GitHub e publicação manual em runner local dedicado; imagens Docker privadas da AuronForge no GHCR, geradas pelo CI e baixadas pelo servidor local; promoção das mesmas imagens homologadas para produção, sem novo build; infra responsável por prover e operar os ambientes e executar o deploy das versões elegíveis, preservando builds e testes nos respectivos repositórios; Playwright Test + TypeScript para E2E, com smoke na integração em develop, regressão completa em homologação e smoke não destrutivo após deploy em produção; regressão reprovada bloqueia a promoção; até uma repetição automática por teste E2E que falhar, para diagnóstico e com preservação das evidências; teste instável em homologação bloqueia a promoção até investigação e nova execução aprovada; falha no smoke de produção reprova a implantação e preserva evidências, com retorno manual à última versão estável condicionado à compatibilidade das migrações e restauração do banco tratada separadamente; Chromium na integração e no smoke de produção, Chromium/Firefox/WebKit em homologação e emulação de celular nas jornadas dos participantes em homologação; cobertura mínima de 85% por métrica (linhas, instruções, funções e ramificações) separadamente para frontend e backend.
 
-**Proposto e ainda a detalhar:** configurações de Compose por ambiente e regras detalhadas do gateway; convenções de nomes e tags das imagens; formato do registro de implantação e das evidências de validação; seleção de cenários por suíte, perfis de emulação móvel e políticas de execução; configuração dos runners, instrumentação e escopo da cobertura.
+**Ainda a detalhar tecnicamente:** configurações de Compose e gateway; convenções de nomes e tags das imagens; formatos e armazenamento do manifesto, registro de implantação e evidências; seleção de cenários por suíte e perfis móveis; configuração dos runners, instrumentação e escopo da cobertura. As políticas já aprovadas — incluindo acionamento, retenção, navegadores, repetições e critérios de promoção — permanecem no [planejamento de CI/CD](planejamento-ci-cd.md). O [backlog inicial](backlog-mvp.md) organiza sua execução.
 
 O refinamento das jornadas antecede a criação dos workflows. Este registro não cria pipelines, provisiona ambientes ou publica aplicações.
 

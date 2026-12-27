@@ -8,7 +8,7 @@ Alterações de documentação são propostas em branch própria e submetidas po
 
 ## Estado do trabalho
 
-Refinamento em andamento. A documentação distingue decisões confirmadas, propostas técnicas e pendências. Os cenários E2E são uma matriz candidata; não são testes implementados ou executados.
+Consolidação candidata v1.0 do MVP em revisão por PR. P01 a P05 estão resolvidas; o trabalho passa à organização e ao refinamento técnico das histórias de entrega. A documentação distingue decisões confirmadas, propostas de planejamento e detalhes pendentes. Os cenários E2E são uma matriz candidata; não são testes implementados ou executados.
 
 ## Documentos
 
@@ -18,7 +18,8 @@ Refinamento em andamento. A documentação distingue decisões confirmadas, prop
 | [Cenários E2E](docs/cenarios-e2e-mvp.md) | 68 cenários funcionais candidatos e dez verificações técnicas propostas |
 | [Pendências](docs/pendencias.md) | P01 a P05 resolvidas; refinamento técnico em andamento |
 | [Backlog de evoluções](docs/backlog-evolucoes.md) | Expansões pós-MVP e intenção de cobrança futura |
-| [Planejamento de CI/CD](docs/planejamento-ci-cd.md) | Contexto técnico confirmado e fluxos ainda propostos |
+| [Planejamento de CI/CD](docs/planejamento-ci-cd.md) | Políticas aprovadas e configurações técnicas a detalhar |
+| [Backlog inicial do MVP](docs/backlog-mvp.md) | Nove histórias funcionais e seis habilitadores, com tarefas por frente, critérios, dependências e rastreabilidade |
 
 ## Repositórios de implementação
 
@@ -36,4 +37,8 @@ Refinamento em andamento. A documentação distingue decisões confirmadas, prop
 
 As jornadas e os cenários foram recuperados do commit `843e22118a1840cf64bccedc3f43a253479699f9` da branch documental do repositório de infraestrutura. O [PR de origem](https://github.com/AuronForge/turma-bolao-infra/pull/1) foi fechado sem merge para concentrar o discovery neste repositório.
 
-O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser prorrogado enquanto o bolão estiver aberto, com histórico e aviso na página; o encerramento continua definitivo. Modalidade e número do concurso ficam fixos após a abertura; para mudar esses campos, o organizador cria outro bolão. A data/hora do sorteio pode ser corrigida com histórico e aviso na página. O WhatsApp do organizador pode ser atualizado com histórico e aviso na página. As datas configuradas devem respeitar: prazo de envios menor ou igual ao prazo de pagamento, e prazo de pagamento anterior ao sorteio. Essa sequência também vale nas prorrogações e correções de datas. Divergências de nome ou WhatsApp no mesmo e-mail exigem conferência manual e observação antes da confirmação, preservando os dados originais. As parcelas individuais serão arredondadas para baixo em centavos, e o resíduo ficará com o organizador, destacado no demonstrativo. Sem participantes confirmados, o cálculo do rateio fica bloqueado. Sem jogos válidos premiados, registra-se Sem premiação com valores zerados. Jogos válidos premiados exigem valor positivo para rateio; valores negativos ou inválidos impedem concluir. P01 a P05 estão resolvidas; as propostas técnicas e o planejamento de CI/CD continuam em refinamento.
+O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser prorrogado enquanto o bolão estiver aberto, com histórico e aviso na página; o encerramento continua definitivo. Modalidade e número do concurso ficam fixos após a abertura; para mudar esses campos, o organizador cria outro bolão. A data/hora do sorteio pode ser corrigida com histórico e aviso na página. O WhatsApp do organizador pode ser atualizado com histórico e aviso na página. As datas configuradas devem respeitar: prazo de envios menor ou igual ao prazo de pagamento, e prazo de pagamento anterior ao sorteio. Essa sequência também vale nas prorrogações e correções de datas. Divergências de nome ou WhatsApp no mesmo e-mail exigem conferência manual e observação antes da confirmação, preservando os dados originais. As parcelas individuais serão arredondadas para baixo em centavos, e o resíduo ficará com o organizador, destacado no demonstrativo. Sem participantes confirmados, o cálculo do rateio fica bloqueado. Sem jogos válidos premiados, registra-se Sem premiação com valores zerados. Jogos válidos premiados exigem valor positivo para rateio; valores negativos ou inválidos impedem concluir. P01 a P05 estão resolvidas; o backlog inicial organiza o detalhamento técnico e a entrega das regras aprovadas.
+
+## Próximo trabalho
+
+Revisar a consolidação no PR aberto e detalhar contratos/modelo de dados e execução local (TB-EN-001 e TB-EN-002). A ordem sugerida e as dependências estão no [backlog do MVP](docs/backlog-mvp.md). A versão candidata não representa implantação, testes executados ou aprovação dos detalhes explicitamente pendentes.
