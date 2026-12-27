@@ -8,7 +8,7 @@ Alterações de documentação são propostas em branch própria e submetidas po
 
 ## Estado do trabalho
 
-Consolidação candidata v1.0 do MVP em revisão por PR. P01 a P05 estão resolvidas; o trabalho passa à organização e ao refinamento técnico das histórias de entrega. A documentação distingue decisões confirmadas, propostas de planejamento e detalhes pendentes. Os cenários E2E são uma matriz candidata; não são testes implementados ou executados.
+Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação está implementado em PRs separados por frente. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
 
 ## Documentos
 
@@ -24,6 +24,7 @@ Consolidação candidata v1.0 do MVP em revisão por PR. P01 a P05 estão resolv
 | [Modelo de dados de acesso](docs/modelo-dados-acesso.md) | Tabelas, índices, transações e plano de migrações propostos para contas e sessões |
 | [Contrato de domínio](docs/api/dominio-mvp.md) | Bolões, participações, conferência e rateio, com [OpenAPI](docs/api/openapi-dominio.json) |
 | [Modelo de dados do domínio](docs/modelo-dados-dominio.md) | 16 tabelas propostas, snapshots, idempotência, concorrência e precisão financeira |
+| [Registro da TB-US-001](docs/entregas/tb-us-001.md) | PRs, evidências, combinação de imagens e pendências da primeira jornada |
 | [Plano de execução local](docs/infra/ambiente-local.md) | Interfaces e critérios para implementar Compose/gateway no repositório de infraestrutura |
 
 ## Repositórios de implementação
@@ -46,4 +47,4 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 ## Próximo trabalho
 
-Revisar a consolidação e os contratos/modelos de todas as jornadas no PR aberto. Os dois OpenAPI propõem 31 operações (nove de acesso e 22 do domínio). A implementação inicial foi encaminhada para [migrações e testes SQL — backend PR #3](https://github.com/AuronForge/turma-bolao-backend/pull/3) e [ambiente local — infra PR #2](https://github.com/AuronForge/turma-bolao-infra/pull/2), ambos para develop e ainda sujeitos a revisão/merge. Os contratos, as regras em runtime e a integração das aplicações continuam em andamento. A ordem sugerida e as dependências estão no [backlog do MVP](docs/backlog-mvp.md). A versão candidata não representa implantação, testes executados ou aprovação dos detalhes explicitamente pendentes.
+Revisar e integrar os PRs de cadastro/ativação, com smoke integrado aprovado: [backend #4](https://github.com/AuronForge/turma-bolao-backend/pull/4), [frontend #1](https://github.com/AuronForge/turma-bolao-frontend/pull/1), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) e [E2E #1](https://github.com/AuronForge/turma-bolao-e2e/pull/1). O E2E possui acesso somente de leitura aos pacotes privados e seus três cenários Chromium passaram. Depois da integração, a próxima história é TB-US-002 (login, sessão, saída e recuperação). Homologação, produção e demais jornadas ainda não foram liberadas.

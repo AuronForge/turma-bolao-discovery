@@ -1,6 +1,6 @@
 # Planejamento de CI/CD
 
-Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias dos quatro repositórios de implementação e a cobertura mínima de frontend/backend estão aprovados; os workflows ainda não foram criados.
+Situação: planejamento em refinamento. O acionamento das publicações, as verificações obrigatórias dos quatro repositórios de implementação e a cobertura mínima de frontend/backend estão aprovados; os workflows de schema/base local estão integrados e os de API/frontend/imagens/smoke estão nos [PRs da TB-US-001](entregas/tb-us-001.md). Publicação de ambientes e promoção permanecem pendentes.
 
 ## Contexto confirmado
 
