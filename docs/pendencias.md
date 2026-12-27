@@ -61,7 +61,11 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-Revisar a consolidação no PR aberto e refinar as histórias por frente, começando por TB-EN-001 e TB-EN-002. O backlog contém critérios derivados das regras, tarefas e dependências propostas; não declara implementação ou testes concluídos.
+TB-EN-001 possui um primeiro recorte de [contrato de acesso](api/acesso-organizador.md), [OpenAPI](api/openapi-acesso.json) e [modelo de dados](modelo-dados-acesso.md), todos em proposta. Os limites, schemas, códigos, mecanismos de sessão, contagem e transações apresentados precisam ser revisados com as frentes; não substituem as regras aprovadas nem encerram o habilitador.
+
+TB-EN-002 possui um [plano local](infra/ambiente-local.md) com interfaces e critérios. Compose/Nginx executáveis, versões, certificado local e configuração concreta ainda serão implementados no infra.
+
+Na sequência, completar contratos e modelo de bolões/participações/conferência/rateio, fechar os detalhes adicionais de proteção por IP e bibliotecas de acesso e implementar a base local. O backlog não declara implementação ou testes da aplicação concluídos.
 
 ## Fora do MVP
 

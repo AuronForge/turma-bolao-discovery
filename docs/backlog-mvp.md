@@ -10,6 +10,16 @@ Fontes: [jornadas e regras](jornadas-mvp.md), [matriz de cenários](cenarios-e2e
 
 Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-los abaixo não representa execução ou aprovação de testes.
 
+## Andamento do refinamento técnico
+
+| Item | Situação documental em 27/12/2026 | Material |
+| --- | --- | --- |
+| TB-EN-001 | Parcial: acesso detalhado em proposta; domínio ainda sem contrato/modelo físico completo | [Contrato](api/acesso-organizador.md), [OpenAPI](api/openapi-acesso.json) e [modelo](modelo-dados-acesso.md) |
+| TB-EN-002 | Parcial: interfaces e critérios definidos em proposta; Compose/Nginx ainda não implementados | [Plano local](infra/ambiente-local.md) |
+| TB-US-001 / TB-US-002 | Critérios funcionais preservados; proposta técnica de cadastro, ativação, sessão e recuperação disponível para revisão | [Contrato de acesso](api/acesso-organizador.md) |
+
+O OpenAPI pode ser validado como documento; isso não significa que endpoints ou regras de autenticação foram implementados. Nenhum desses itens é marcado como concluído por esta rodada.
+
 ## Responsabilidades por frente
 
 | Frente | Responsabilidade na história |
