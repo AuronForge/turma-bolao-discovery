@@ -2,7 +2,7 @@
 
 Data: 27/12/2026. Escopo: TB-EN-001 e TB-US-003 a TB-US-009 (J03 a J09).
 
-Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md), integrada em develop, implementa cinco operações privadas de configuração/histórico. A [TB-US-004](../entregas/tb-us-004.md) acrescenta abertura, encerramento e página pública em PRs para revisão. As demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
+Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md), integrada em develop, implementa cinco operações privadas de configuração/histórico. A [TB-US-004](../entregas/tb-us-004.md), integrada em develop, acrescenta abertura, encerramento e página pública. A [TB-US-005](../entregas/tb-us-005.md) acrescenta participação/recuperação e PNG nos PRs para revisão. As demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
 
 Arquivos relacionados: [OpenAPI do domínio](openapi-dominio.json), [contrato de acesso](acesso-organizador.md), [modelo de dados](../modelo-dados-dominio.md) e [backlog](../backlog-mvp.md). O domínio contém 22 operações em 19 caminhos; com as nove operações de acesso, os dois recortes totalizam 31 operações propostas.
 
@@ -86,7 +86,7 @@ O relógio e a sessão são revalidados depois da espera pelo lock. Abertura ven
 
 Encerramento manual usa SUBMISSIONS_CLOSED e exige OPEN. Repetição/rascunho retorna 409 POOL_NOT_OPEN. Esse pré-requisito da TB-US-008 é antecipado; não inclui finalização/reabertura de conferência. CLOSED é permanente.
 
-A consulta pública retorna somente PublicPool e usa no-store. UUID inválido retorna 422; código inexistente/rascunho, o mesmo 404. Limite técnico 60/minuto/IP/rota, sem consulta/atividade de sessão. Condições incluem preço exato, rateio, prazos no fuso do navegador, Pix/favorecido e contato atual. Avisos públicos não incluem histórico/observações privados. O frontend também deixa de apresentar envios abertos no prazo local; a API permanece autoritativa. Atualizar condições consulta o estado e o WhatsApp atuais. Participação e PNG continuam na TB-US-005.
+A consulta pública retorna somente PublicPool e usa no-store. UUID inválido retorna 422; código inexistente/rascunho, o mesmo 404. Limite técnico 60/minuto/IP/rota, sem consulta/atividade de sessão. Condições incluem preço exato, rateio, prazos no fuso do navegador, Pix/favorecido e contato atual. Avisos públicos não incluem histórico/observações privados. O frontend também deixa de apresentar envios abertos no prazo local; a API permanece autoritativa. Atualizar condições consulta o estado e o WhatsApp atuais. Participação e PNG são implementados na TB-US-005 conforme o recorte abaixo.
 
 ## Participação, idempotência e comprovante
 
@@ -118,9 +118,23 @@ A criação retorna primeiro um resumo persistido, com identificador e situaçã
 
 A nova tentativa de imagem exige somente código do bolão, ID do comprovante e o segredo daquele envio. Não registra novos jogos, não recalcula seu preço com dados atuais e não atualiza a situação de pagamento. A imagem e a recuperação mantêm os dados originais do comprovante.
 
-O snapshot do comprovante registra as condições na emissão, enquanto o botão público de contato consulta o WhatsApp atual da página. Não usar a imagem antiga como fonte do contato público atualizado. A geração local/servidor será implementada de modo a preservar esse contrato.
+O snapshot do comprovante registra as condições na emissão, enquanto o botão público de contato consulta o WhatsApp atual da página. Não usar a imagem antiga como fonte do contato público atualizado. A geração é implementada no servidor na TB-US-005, preservando esse contrato.
 
 Resposta da imagem: PNG, Cache-Control no-store; falha retorna 503 IMAGE_GENERATION_FAILED com requestId, mantendo o resumo e o ID já conhecidos. Testar geração/legibilidade com um e dez jogos nas três modalidades.
+
+### Recorte implementado na TB-US-005
+
+As duas operações públicas de registro/recuperação e PNG estão implementadas, sem nova migração. POSTs exigem Origin exata, JSON até 64 KiB e limite técnico de 30/minuto/IP/rota; os GETs/rotas privadas de configuração permanecem com seus limites anteriores.
+
+A criação bloqueia o agregado, resolve replay autenticado antes de validar corpo/tempo/duplicidade e usa o relógio depois da espera. A normalização preserva pontos/sufixos + e os contatos originais. Jogos, reservas, participante, recibo, digests, revisão e histórico PARTICIPATION_SUBMITTED são atômicos. Total é calculado em BigInt e recusado quando excede o teto técnico de 18 dígitos, sem ajuste automático do preço.
+
+A imagem usa sharp 0.35.6, fontes DejaVu/fontconfig no contêiner e texto Pango escapado. Largura 1080 px, quebra de texto sem inserção de hífens em e-mails/identificadores, fonte base 30 e horários explicitamente America/Sao_Paulo. Geração com um/dez jogos por modalidade e instruções longas foi validada; falha preserva o recibo e retorna IMAGE_GENERATION_FAILED. Não revela situação financeira atual.
+
+A interface seleciona/revisa os jogos, gera UUID v4 e segredo de 32 bytes com Web Crypto e salva chave/segredo/corpo em sessionStorage antes do POST. Sem armazenamento disponível, não envia. Resposta perdida ou inesperada mantém os mesmos dados para recuperação explícita, inclusive após recarregar ou fechar envios. Respostas definitivas de validação/duplicidade permitem correção explícita; não há retry com nova chave em falha incerta.
+
+PNG e resumo usam o snapshot original; após gerar a imagem, a página atualiza as condições para o link do WhatsApp usar o contato público atual. O encaminhamento é manual. Outra aba sem as credenciais não tem portal por e-mail. Fazer outro envio remove a recuperação anterior após orientar a guardar imagem/ID. Trace de rede é desativado nos testes de recibo, preservando capturas/PNGs sintéticos e relatório por 30 dias.
+
+Divergências são aceitas e persistidas como sinalização; conferência/cancelamento/composição/rateio seguem nas próximas histórias. Fixtures de confirmado/cancelado/finalizado validam compatibilidade do replay/reservas, sem declarar esses fluxos implementados.
 
 ## Conferência e cancelamento
 
@@ -202,7 +216,9 @@ Verificações relacionadas: TEC-001 a TEC-006, TEC-008 e TEC-009. Os 68 cenári
 
 ## Próximo trabalho técnico
 
-Revisar contratos/modelo com frontend, backend e QA; escolher ferramenta de migração; produzir DDL e testes transacionais; implementar serviços, PNG e arquivos concretos de execução local nos repositórios de implementação. Configuração de e-mail, limites adicionais por IP, proteção do gateway e bibliotecas de acesso continuam nas suas frentes. TB-EN-001 possui agora proposta para todas as jornadas, mas seu critério de conclusão ainda depende da revisão cruzada e da resolução dos detalhes apontados.
+Após revisão/integração da TB-US-005, seguir para TB-US-006: listagem privada, conferência de divergências e confirmação manual de pagamentos, com autorização, versão e histórico atômico. Cancelamento, composição e rateio continuam nas histórias seguintes.
+
+DDL/dbmate, execução local, código/coverage, publicação privada, acesso, configuração, abertura e participação/PNG já possuem entregas e evidências nos respectivos registros. O contrato completo continua sendo referência para os comportamentos ainda pendentes; a conclusão global dos habilitadores depende também da regressão restante, revisão cruzada e preparação operacional. E-mail de produção e implantação/recuperação permanecem nas suas frentes.
 
 ## Referências
 

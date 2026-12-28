@@ -8,7 +8,7 @@ Alterações de documentação são propostas em branch própria e submetidas po
 
 ## Estado do trabalho
 
-Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação foi integrado em develop e acesso/recuperação foi integrado em develop. A configuração dos bolões (TB-US-003) foi integrada em develop por merge commit. A TB-US-004 implementa abertura, compartilhamento e página pública; PRs/evidências constam no seu registro de entrega. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
+Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação foi integrado em develop e acesso/recuperação foi integrado em develop. A configuração dos bolões (TB-US-003) foi integrada em develop por merge commit. A TB-US-004 foi integrada por merge commit. A TB-US-005 implementa participação, recuperação do envio e PNG; seus PRs/evidências estão no registro da entrega. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
 
 ## Documentos
 
@@ -24,6 +24,7 @@ Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resol
 | [Modelo de dados de acesso](docs/modelo-dados-acesso.md) | Tabelas, índices, transações e plano de migrações propostos para contas e sessões |
 | [Contrato de domínio](docs/api/dominio-mvp.md) | Bolões, participações, conferência e rateio, com [OpenAPI](docs/api/openapi-dominio.json) |
 | [Modelo de dados do domínio](docs/modelo-dados-dominio.md) | 16 tabelas propostas, snapshots, idempotência, concorrência e precisão financeira |
+| [Registro da TB-US-005](docs/entregas/tb-us-005.md) | Participação sem login, recuperação, PNG e evidências |
 | [Registro da TB-US-004](docs/entregas/tb-us-004.md) | Abertura, página pública, avisos e encerramento definitivo |
 | [Registro da TB-US-003](docs/entregas/tb-us-003.md) | Configuração, histórico, isolamento e concorrência dos bolões |
 | [Registro da TB-US-002](docs/entregas/tb-us-002.md) | Login, sessão, recuperação e evidências da segunda jornada |
@@ -50,4 +51,4 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 ## Próximo trabalho
 
-Revisar e integrar a TB-US-004: [backend #7](https://github.com/AuronForge/turma-bolao-backend/pull/7), [frontend #4](https://github.com/AuronForge/turma-bolao-frontend/pull/4) e [E2E #4](https://github.com/AuronForge/turma-bolao-e2e/pull/4). O [registro da entrega](docs/entregas/tb-us-004.md) delimita o recorte e suas evidências. As histórias TB-US-001 a TB-US-003 já foram integradas por merge commit. Depois da integração da publicação, seguir para TB-US-005 (envio de jogos e comprovante PNG). Demais jornadas e operação de homologação/produção continuam no backlog.
+Revisar e integrar a TB-US-005: [backend #8](https://github.com/AuronForge/turma-bolao-backend/pull/8), [frontend #5](https://github.com/AuronForge/turma-bolao-frontend/pull/5) e [E2E #5](https://github.com/AuronForge/turma-bolao-e2e/pull/5). O [registro da entrega](docs/entregas/tb-us-005.md) delimita o recorte e suas evidências. TB-US-001 a TB-US-004 já foram integradas por merge commit. Após a participação, seguir para TB-US-006 (conferência de pagamentos e divergências). Cancelamento, composição/rateio e operação de homologação/produção continuam no backlog.
