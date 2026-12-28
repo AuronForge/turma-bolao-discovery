@@ -1068,7 +1068,10 @@
           "503": {
             "$ref": "#/components/responses/Status503"
           }
-        }
+        },
+        "x-backlog": [
+          "TB-US-006"
+        ]
       }
     },
     "/pools/{poolId}/participations/{receiptId}": {
@@ -1144,7 +1147,10 @@
           "503": {
             "$ref": "#/components/responses/Status503"
           }
-        }
+        },
+        "x-backlog": [
+          "TB-US-006"
+        ]
       }
     },
     "/pools/{poolId}/participations/{receiptId}/contact-review": {
@@ -1553,6 +1559,7 @@
           }
         },
         "x-backlog": [
+          "TB-US-006",
           "TB-US-007"
         ],
         "description": "Permitir pendente/confirmado; exigir motivo e histórico. Não afetar outros comprovantes; composição finalizada exige reabertura."

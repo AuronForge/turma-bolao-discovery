@@ -1,8 +1,8 @@
 # Bolões, participações, conferência e rateio — contrato proposto
 
-Data: 27/12/2026. Escopo: TB-EN-001 e TB-US-003 a TB-US-009 (J03 a J09).
+Data: 28/12/2026. Escopo: TB-EN-001 e TB-US-003 a TB-US-009 (J03 a J09).
 
-Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md), integrada em develop, implementa cinco operações privadas de configuração/histórico. A [TB-US-004](../entregas/tb-us-004.md), integrada em develop, acrescenta abertura, encerramento e página pública. A [TB-US-005](../entregas/tb-us-005.md) acrescenta participação/recuperação e PNG nos PRs para revisão. As demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
+Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md), integrada em develop, implementa cinco operações privadas de configuração/histórico. A [TB-US-004](../entregas/tb-us-004.md), integrada em develop, acrescenta abertura, encerramento e página pública. A [TB-US-005](../entregas/tb-us-005.md), integrada em develop, acrescenta participação/recuperação e PNG. A [TB-US-006](../entregas/tb-us-006.md) acrescenta cinco operações de conferência privada nos PRs para revisão; cancelamento é antecipado como pré-requisito da recusa de atraso. São 15 das 22 operações de domínio implementadas. As demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
 
 Arquivos relacionados: [OpenAPI do domínio](openapi-dominio.json), [contrato de acesso](acesso-organizador.md), [modelo de dados](../modelo-dados-dominio.md) e [backlog](../backlog-mvp.md). O domínio contém 22 operações em 19 caminhos; com as nove operações de acesso, os dois recortes totalizam 31 operações propostas.
 
@@ -134,7 +134,21 @@ A interface seleciona/revisa os jogos, gera UUID v4 e segredo de 32 bytes com We
 
 PNG e resumo usam o snapshot original; após gerar a imagem, a página atualiza as condições para o link do WhatsApp usar o contato público atual. O encaminhamento é manual. Outra aba sem as credenciais não tem portal por e-mail. Fazer outro envio remove a recuperação anterior após orientar a guardar imagem/ID. Trace de rede é desativado nos testes de recibo, preservando capturas/PNGs sintéticos e relatório por 30 dias.
 
-Divergências são aceitas e persistidas como sinalização; conferência/cancelamento/composição/rateio seguem nas próximas histórias. Fixtures de confirmado/cancelado/finalizado validam compatibilidade do replay/reservas, sem declarar esses fluxos implementados.
+Divergências são aceitas e persistidas como sinalização. Conferência e API de cancelamento são implementadas na TB-US-006 abaixo; interface geral de cancelamentos, composição e rateio seguem nas próximas histórias. O registro da TB-US-005 preserva as evidências de compatibilidade por fixtures desse recorte anterior.
+
+### Recorte implementado na TB-US-006
+
+As duas consultas privadas, revisão de contato, confirmação integral e cancelamento estão implementados sem nova migração. A API de cancelamento prevista na TB-US-007 é antecipada para permitir a recusa de atraso e a disputa real entre confirmar/cancelar; a interface geral de cancelamentos continua nessa história. Mantêm-se JSON de 64 KiB, limite técnico de 60/minuto/IP/rota, sessão, Origin e CSRF nas escritas.
+
+A listagem pagina por issued_at/id (20 padrão, 100 máximo) com cursor vinculado ao proprietário/bolão. Consulta, versão e dados são lidos na mesma transação; X-Pool-Revision acompanha lista, detalhe e ações, com poolRevision no corpo paginado. A interface exige a mesma revisão ao combinar comprovante/lista e configuração, antes de habilitar uma ação. 404 não revela comprovantes de outro bolão/organizador.
+
+Escritas revalidam sessão, propriedade e revisão sob lock do agregado, persistindo dados, revisão e histórico juntos. Fechamento automático por prazo é materializado e pode devolver STALE_POOL_REVISION, preservando somente o encerramento do sistema e exigindo revisão. Envios CLOSED permitem conferência; conferência FINALIZED bloqueia as três alterações. A primeira confirmação/cancelamento concorrente prevalece, sem sobrescrita da segunda. Falha em dados/histórico/revisão reverte tudo, inclusive reservas.
+
+Revisão de divergência exige comprovante pendente/divergente e observação de até 2.000 caracteres; grava responsável/horário e CONTACT_REVIEWED. Revisões sucessivas são ordenadas pela revisão do histórico, inclusive com timestamps iguais. Não altera contato original nem confirma automaticamente. Confirmação exige fullAmountReceived=true, paidAt explícito e revisão de contato quando necessária; paidAt igual ao prazo é pontual, posterior exige acceptLatePayment=true. PAYMENT_CONFIRMED mantém valor exato e decisão no histórico; o resumo/PNG público permanece original.
+
+Cancelamento exige motivo de até 2.000 caracteres e comprovante pendente/confirmado; registra PARTICIPATION_CANCELLED e libera somente suas reservas. Recusa explícita de atraso usa latePaymentRejected=true. Não executa estorno/devolução nem altera prazos. A interface desta entrega oferece recusa apenas no comprovante pendente; cancelamento geral fica na TB-US-007.
+
+Na interface privada, observação e declarações são manuais, confirmação/recusa têm revisão antes do POST e capturam a revisão observada. Conflito ou resultado incerto bloqueia nova escrita até recarregar; a recarga preserva textos e limpa declarações para nova conferência, sem repetição automática. Não há conciliação bancária, polling ou armazenamento desses dados privados no navegador. A sessão existente continua limitada a uma hora.
 
 ## Conferência e cancelamento
 
@@ -216,7 +230,7 @@ Verificações relacionadas: TEC-001 a TEC-006, TEC-008 e TEC-009. Os 68 cenári
 
 ## Próximo trabalho técnico
 
-Após revisão/integração da TB-US-005, seguir para TB-US-006: listagem privada, conferência de divergências e confirmação manual de pagamentos, com autorização, versão e histórico atômico. Cancelamento, composição e rateio continuam nas histórias seguintes.
+Após revisão/integração da TB-US-006, seguir para TB-US-007: interface geral de cancelamento com motivo e revisão explícita, reutilizando a API antecipada. Finalização/reabertura, composição e rateio continuam nas histórias seguintes.
 
 DDL/dbmate, execução local, código/coverage, publicação privada, acesso, configuração, abertura e participação/PNG já possuem entregas e evidências nos respectivos registros. O contrato completo continua sendo referência para os comportamentos ainda pendentes; a conclusão global dos habilitadores depende também da regressão restante, revisão cruzada e preparação operacional. E-mail de produção e implantação/recuperação permanecem nas suas frentes.
 
