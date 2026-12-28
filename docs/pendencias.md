@@ -61,13 +61,13 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-As histórias TB-US-001, TB-US-002 e TB-US-003 foram integradas por merge commit em develop, e seus registros documentais estão em main. Cadastro, ativação, sessão, recuperação e configuração dos bolões estão implementados e validados.
+TB-US-001 a TB-US-004 estão integradas por merge commit em develop, com registros documentais em main. Abertura, compartilhamento, página pública e encerramento definitivo foram incorporados nos PRs backend #7, frontend #4, E2E #4 e discovery #17.
 
-A TB-US-004 implementa abertura, link público, condições e avisos, além de encerramento automático/manual definitivo. A materialização considera o relógio após obter o lock, grava um evento de sistema único e persiste independentemente da ação recusada por versão desatualizada. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-004.md).
+A TB-US-005 implementa participação sem login, validação de jogos, cálculo de total, agrupamento/duplicidade, recuperação do mesmo envio, resumo original e geração/regeneração protegida de PNG. Divergências de contato são aceitas/sinalizadas no modelo; a interface de conferência fica na história seguinte. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-005.md).
 
-Após revisão/integração da TB-US-004, a próxima história é TB-US-005: envio de jogos e comprovante PNG, incluindo acesso específico, idempotência e recuperação da imagem. Encerramento manual dos envios foi antecipado como pré-requisito da TB-US-008; finalização/reabertura da conferência continuam pendentes.
+Após revisão/integração da TB-US-005, seguir para TB-US-006: conferir pagamentos e divergências. Cancelamento, finalização/reabertura da conferência e apuração/rateio continuam pendentes. A compatibilidade com cancelamento/finalização foi verificada por fixtures MariaDB; não implementa esses fluxos antecipadamente.
 
-Continuam pendentes participação/PNG, conferência, composição/rateio, serviço de e-mail de produção, regressão completa e preparação operacional. A conclusão de uma história não representa implantação nem encerramento de todos os habilitadores.
+Continuam pendentes serviço de e-mail de produção, regressão completa e preparação operacional. A conclusão de uma história não representa implantação nem encerramento de todos os habilitadores.
 
 ## Fora do MVP
 

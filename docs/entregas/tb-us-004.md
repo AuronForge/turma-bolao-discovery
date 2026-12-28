@@ -1,6 +1,6 @@
 # TB-US-004 — Abertura, compartilhamento e página pública
 
-Situação em 28/12/2026: implementado e validado nos PRs para develop, prontos para revisão/integração. Não representa implantação de homologação/produção.
+Situação em 28/12/2026: integrado em develop por merge commit nos três repositórios e registro documental em main pelo discovery #17. Não representa implantação de homologação/produção.
 
 ## Entregas
 
@@ -66,4 +66,4 @@ A combinação está em [.ci/images.json](https://github.com/AuronForge/turma-bo
 
 ## Continuidade
 
-Após revisão e integração por merge commit, seguir para TB-US-005: envio de jogos e comprovante PNG, com idempotência, acesso específico e recuperação da imagem. Conferência, cancelamento, composição, rateio, e-mail de produção, regressão completa e preparação operacional continuam pendentes. As mesmas imagens devem ser promovidas somente após os gates aplicáveis; nenhum ambiente foi implantado por esta entrega.
+Integrações: backend `2fe6193c6c8e635b50520787de4dc008d6acd0b9`, frontend `7fc95b24a88dd125b100ce1e19d06759c139b4cb`, E2E `dd651cbb8271e0d1947aae9a4036a55dfb3f4975` e discovery `c7dd1ece4fe770217958d6715fa03896c293e765`. Continuidade na [TB-US-005](tb-us-005.md): envio de jogos e comprovante PNG, com idempotência, acesso específico e recuperação da imagem. Conferência, cancelamento, composição, rateio, e-mail de produção, regressão completa e preparação operacional continuam pendentes. As mesmas imagens devem ser promovidas somente após os gates aplicáveis; nenhum ambiente foi implantado por esta entrega.
