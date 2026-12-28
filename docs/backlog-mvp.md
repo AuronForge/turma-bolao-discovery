@@ -21,10 +21,12 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 | TB-US-002 | Login, sessão, saída e recuperação integrados em develop por merge commit, com testes individuais e seis cenários integrados aprovados | [PRs e evidências](entregas/tb-us-002.md) e [contrato de acesso](api/acesso-organizador.md) |
 | TB-US-003 | Configuração, histórico e isolamento integrados em develop por merge commit; nove cenários integrados aprovados | [PRs e evidências](entregas/tb-us-003.md) |
 | TB-US-004 | Abertura, compartilhamento, página pública e encerramento definitivo integrados por merge commit | [PRs e evidências](entregas/tb-us-004.md) |
-| TB-US-005 | Participação pública, idempotência, resumo imutável e PNG implementados e validados; PRs para revisão | [PRs e evidências](entregas/tb-us-005.md) |
-| TB-US-006 a TB-US-009 | Contrato/modelo disponíveis; conferência, cancelamento, composição e rateio pendentes. Encerramento dos envios antecipado na TB-US-004 | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
+| TB-US-005 | Participação pública, idempotência, resumo imutável e PNG integrados por merge commit | [PRs e evidências](entregas/tb-us-005.md) |
+| TB-US-006 | Consulta privada, revisão de divergência, confirmação integral e recusa explícita de atraso implementadas e validadas; PRs para revisão | [PRs e evidências](entregas/tb-us-006.md) |
+| TB-US-007 | API de cancelamento antecipada na TB-US-006; interface geral de cancelamento de pendentes/confirmados permanece pendente | [Contrato de domínio](api/dominio-mvp.md) |
+| TB-US-008 e TB-US-009 | Finalização/reabertura, composição, apuração e rateio pendentes. Encerramento dos envios antecipado na TB-US-004 | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
 
-Os dois OpenAPI documentam o contrato de referência. TB-US-001 e TB-US-002 implementam as nove operações de acesso. TB-US-003 acrescenta cinco operações privadas de configuração/histórico; TB-US-004 acrescenta abertura, encerramento e consulta pública; TB-US-005 acrescenta registro/recuperação e PNG, totalizando dez das 22 operações previstas para o domínio. O registro da entrega identifica a cobertura efetiva; nenhuma conclusão automática dos habilitadores, da matriz completa ou da preparação operacional é atribuída aos PRs.
+Os dois OpenAPI documentam o contrato de referência. TB-US-001 e TB-US-002 implementam as nove operações de acesso. TB-US-003 acrescenta cinco operações privadas de configuração/histórico; TB-US-004 acrescenta abertura, encerramento e consulta pública; TB-US-005 acrescenta registro/recuperação e PNG, totalizando dez operações. TB-US-006 acrescenta duas consultas privadas, revisão de contato, confirmação e cancelamento (este antecipado como pré-requisito da recusa de atraso): 15 das 22 operações previstas para o domínio, além das nove de acesso. O registro da entrega identifica a cobertura efetiva; nenhuma conclusão automática dos habilitadores, da matriz completa ou da preparação operacional é atribuída aos PRs.
 
 ## Responsabilidades por frente
 

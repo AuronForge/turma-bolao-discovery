@@ -1,6 +1,6 @@
 # TB-US-005 — Participação pública e comprovante PNG
 
-Situação em 28/12/2026: implementado e validado nos PRs para develop, prontos para revisão e integração. Não representa implantação de homologação/produção nem conclusão de todo o MVP.
+Situação em 28/12/2026: integrado por merge commit em develop; documentação integrada em main pelo discovery #18. Não representa implantação de homologação/produção nem conclusão de todo o MVP.
 
 ## Entregas
 
@@ -11,6 +11,8 @@ Situação em 28/12/2026: implementado e validado nos PRs para develop, prontos 
 | E2E | [#5](https://github.com/AuronForge/turma-bolao-e2e/pull/5) | Dez casos novos e 13 anteriores em stacks isoladas; seis PNGs e capturas móveis sintéticos |
 
 A TB-US-004 foi integrada por merge commit, contendo os heads revisados: backend #7 (`2fe6193c6c8e635b50520787de4dc008d6acd0b9`), frontend #4 (`7fc95b24a88dd125b100ce1e19d06759c139b4cb`), E2E #4 (`dd651cbb8271e0d1947aae9a4036a55dfb3f4975`) e discovery #17 (`c7dd1ece4fe770217958d6715fa03896c293e765`). O registro anterior foi atualizado. Não há nova migração nem mudança no bundle de infraestrutura; fontes/fontconfig fazem parte da imagem do backend.
+
+Merges da TB-US-005 confirmados: backend #8 (`ca9bc64aaedc9a0403d27d14cf9a332330224d76`), frontend #5 (`f0358bdc0feadf7da8cb175b06b4103efffed8dd`), E2E #5 (`41a0f5404d4a0d87265b34f2ee893527b83bb3af`) e discovery #18 (`42eb5f120219dc4779232a16473558c0ffd06a16`). Evidências abaixo são históricas deste recorte; a [TB-US-006](tb-us-006.md) registra os fluxos subsequentes.
 
 ## Comportamentos e limites
 
@@ -73,4 +75,4 @@ A combinação está em [.ci/images.json](https://github.com/AuronForge/turma-bo
 
 ## Continuidade
 
-Após revisão e integração por merge commit, seguir para TB-US-006: conferência de pagamentos e divergências. Cancelamento, finalização/reabertura de conferência, apuração/rateio, e-mail de produção, regressão completa e preparação operacional continuam no backlog. Nenhum ambiente foi implantado por esta entrega.
+Após a integração, a TB-US-006 implementa conferência de pagamentos e divergências, conforme seu registro próprio. Cancelamento, finalização/reabertura de conferência, apuração/rateio, e-mail de produção, regressão completa e preparação operacional continuam no backlog. Nenhum ambiente foi implantado por esta entrega.
