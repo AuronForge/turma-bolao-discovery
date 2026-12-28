@@ -1,6 +1,6 @@
 # TB-US-006 — Conferência de pagamentos e divergências
 
-Situação em 28/12/2026: implementado nos PRs para develop, com documentação em PR para main. Sujeito à revisão e integração por merge commit. Não representa implantação de homologação/produção nem conclusão do MVP.
+Situação em 28/12/2026: integrado por merge commit em develop, com documentação em main pelo discovery #19. Não representa implantação de homologação/produção nem conclusão do MVP.
 
 ## Entregas
 
@@ -11,6 +11,8 @@ Situação em 28/12/2026: implementado nos PRs para develop, com documentação 
 | E2E | [#6](https://github.com/AuronForge/turma-bolao-e2e/pull/6) | Sete casos novos de conferência, captura móvel e repetição dos 23 casos anteriores |
 
 A [TB-US-005](tb-us-005.md) foi integrada por merge commit, contendo os heads revisados, nos PRs backend #8, frontend #5, E2E #5 e discovery #18. Esta entrega parte desses merges. Não há nova migração, dependência ou alteração da infraestrutura.
+
+Merges da TB-US-006 confirmados: backend #9 (`4487ed47c7ae970950eac177600f395f5f232917`), frontend #6 (`1744ad27828b3d12c19a9e7b1964a207ddc5e08d`), E2E #6 (`4b888e3cfc786c2df2cc9caf8f062be830450e87`) e discovery #19 (`6e1d1942b7e24816a76aecbd4cf38eecfa192d99`). Todos contêm dois pais e o head revisado. Evidências e limites abaixo descrevem esse recorte histórico; a [TB-US-007](tb-us-007.md) registra a interface geral subsequente.
 
 ## Comportamentos e limites
 
@@ -74,4 +76,4 @@ A combinação está em [.ci/images.json](https://github.com/AuronForge/turma-bo
 
 ## Continuidade
 
-Após revisão e integração por merge commit, seguir para TB-US-007: interface geral de cancelamentos de pendentes/confirmados, com motivo, revisão explícita e histórico, reutilizando a API antecipada. Finalização/reabertura da conferência, apuração/rateio, e-mail de produção, regressão completa e preparação operacional continuam no backlog. Nenhum ambiente foi implantado por esta entrega.
+Após a integração, a TB-US-007 implementa a interface geral de cancelamentos de pendentes/confirmados, com motivo, revisão explícita e histórico, reutilizando a API antecipada. Finalização/reabertura da conferência, apuração/rateio, e-mail de produção, regressão completa e preparação operacional continuam no backlog. Nenhum ambiente foi implantado por esta entrega.

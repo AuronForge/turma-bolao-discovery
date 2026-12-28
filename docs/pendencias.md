@@ -61,11 +61,11 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-TB-US-001 a TB-US-005 estão integradas por merge commit em develop, com registros documentais em main. Os merges da participação/PNG foram confirmados nos PRs backend #8, frontend #5, E2E #5 e discovery #18.
+TB-US-001 a TB-US-006 estão integradas por merge commit em develop, com registros documentais em main. Os merges da conferência foram confirmados nos PRs backend #9, frontend #6, E2E #6 e discovery #19.
 
-A TB-US-006 implementa listagem/detalhe privado, revisão de contato com observação, confirmação manual integral e aceitação/recusa explícita de pagamento atrasado. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-006.md). A API de cancelamento foi antecipada como pré-requisito da recusa e da concorrência entre confirmação/cancelamento; não conclui a TB-US-007.
+A TB-US-007 implementa a interface geral de cancelamento de pendentes/confirmados, motivo obrigatório, declaração e revisão antes do POST. Reutiliza a API antecipada na TB-US-006 e preserva o fluxo específico de recusa de atraso. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-007.md).
 
-Após revisão/integração da TB-US-006, seguir para TB-US-007: interface geral de cancelamentos pendentes/confirmados, motivo, revisão explícita e histórico. Finalização/reabertura da conferência e apuração/rateio continuam pendentes. Bloqueio de alterações com conferência finalizada foi verificado por fixture MariaDB; finalização e reabertura são TB-US-008.
+Após revisão/integração da TB-US-007, seguir para TB-US-008: finalização/reabertura da conferência e composição versionada. Apuração/rateio permanecem na TB-US-009. Bloqueio de alterações com conferência finalizada foi verificado por fixture MariaDB e estado da interface; finalização/reabertura ainda não estão implementadas. A exclusão efetiva de cancelados nos cálculos deverá ser exercitada nessas histórias.
 
 Continuam pendentes serviço de e-mail de produção, regressão completa e preparação operacional. A conclusão de uma história não representa implantação nem encerramento de todos os habilitadores.
 
