@@ -1,6 +1,6 @@
 # TB-US-003 — Configuração dos bolões do organizador
 
-Situação em 28/12/2026: implementado e validado nos PRs para develop, prontos para revisão e integração.
+Situação em 28/12/2026: integrado em develop por merge commit nos três repositórios; registro documental integrado em main pelo discovery #16.
 
 ## Entregas
 
@@ -48,4 +48,4 @@ A combinação imutável está em [.ci/images.json](https://github.com/AuronForg
 
 O smoke cobre o recorte de configuração com a aplicação real, preservando os casos anteriores de cadastro/acesso. Não equivale à matriz completa de homologação.
 
-Após revisão/integração, seguir para TB-US-004. As demais jornadas, e-mail de produção, regressão completa e operação de homologação/produção permanecem no backlog.
+Integrações: backend `02f3f8af478b76e1b4c6cf36cac940b412299c7f`, frontend `2e78bbd11d1287cb3310377f47b138475539cbe2`, E2E `77336fd12bbead6e4b04f7686e822924f8af0758` e discovery `eabc9a0f16bcdc03bb120807968c0b9af0c070c8`. A continuidade está na [TB-US-004](tb-us-004.md). As demais jornadas, e-mail de produção, regressão completa e operação de homologação/produção permanecem no backlog.

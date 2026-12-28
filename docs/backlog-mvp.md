@@ -19,10 +19,11 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 | TB-EN-003 a TB-EN-005 | Captura SMTP, checks de código/coverage, publicação privada e smoke integrado aprovados no recorte TB-US-001 e ampliados na TB-US-002. E-mail de produção e regressão completa permanecem pendentes | [Registro da entrega](entregas/tb-us-001.md) |
 | TB-US-001 | Cadastro/ativação/reenvio integrados em develop por merge commit, com testes individuais e três cenários de integração aprovados | [PRs e evidências](entregas/tb-us-001.md) |
 | TB-US-002 | Login, sessão, saída e recuperação integrados em develop por merge commit, com testes individuais e seis cenários integrados aprovados | [PRs e evidências](entregas/tb-us-002.md) e [contrato de acesso](api/acesso-organizador.md) |
-| TB-US-003 | Configuração, histórico e isolamento implementados e validados; nove cenários integrados aprovados; PRs prontos para revisão/merge | [PRs e evidências](entregas/tb-us-003.md) |
-| TB-US-004 a TB-US-009 | Contrato e modelo disponíveis; abertura/página pública e demais jornadas ainda sem implementação | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
+| TB-US-003 | Configuração, histórico e isolamento integrados em develop por merge commit; nove cenários integrados aprovados | [PRs e evidências](entregas/tb-us-003.md) |
+| TB-US-004 | Abertura, compartilhamento, página pública e encerramento definitivo implementados; PRs para revisão | [PRs e evidências](entregas/tb-us-004.md) |
+| TB-US-005 a TB-US-009 | Contrato e modelo disponíveis; demais jornadas ainda pendentes. Encerramento dos envios, pré-requisito da TB-US-008, antecipado na TB-US-004 | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
 
-Os dois OpenAPI documentam o contrato de referência. TB-US-001 e TB-US-002 implementam as nove operações de acesso. TB-US-003 acrescenta cinco operações privadas de configuração/histórico, dentre as 22 operações previstas para o domínio. O registro da entrega identifica a cobertura efetiva; nenhuma conclusão automática dos habilitadores, da matriz completa ou da preparação operacional é atribuída aos PRs.
+Os dois OpenAPI documentam o contrato de referência. TB-US-001 e TB-US-002 implementam as nove operações de acesso. TB-US-003 acrescenta cinco operações privadas de configuração/histórico; TB-US-004 acrescenta abertura, encerramento e consulta pública, totalizando oito das 22 operações previstas para o domínio. O registro da entrega identifica a cobertura efetiva; nenhuma conclusão automática dos habilitadores, da matriz completa ou da preparação operacional é atribuída aos PRs.
 
 ## Responsabilidades por frente
 
