@@ -61,11 +61,11 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-As histórias TB-US-001 e TB-US-002 foram integradas por merge commit em develop, e seus registros documentais estão em main. Cadastro, ativação, sessão e recuperação estão implementados e validados.
+As histórias TB-US-001, TB-US-002 e TB-US-003 foram integradas por merge commit em develop, e seus registros documentais estão em main. Cadastro, ativação, sessão, recuperação e configuração dos bolões estão implementados e validados.
 
-A TB-US-003 implementa configuração dos bolões próprios, histórico privado, revisão por ETag, isolamento e gravação atômica. Os PRs [backend #6](https://github.com/AuronForge/turma-bolao-backend/pull/6), [frontend #3](https://github.com/AuronForge/turma-bolao-frontend/pull/3) e [E2E #3](https://github.com/AuronForge/turma-bolao-e2e/pull/3) e suas evidências estão no [registro da entrega](entregas/tb-us-003.md).
+A TB-US-004 implementa abertura, link público, condições e avisos, além de encerramento automático/manual definitivo. A materialização considera o relógio após obter o lock, grava um evento de sistema único e persiste independentemente da ação recusada por versão desatualizada. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-004.md).
 
-A próxima história é TB-US-004: abertura, compartilhamento e página pública, incluindo a materialização do encerramento automático. As restrições de edição após abertura da configuração já possuem testes MariaDB por fixtures, sem endpoint de preparação de dados na aplicação.
+Após revisão/integração da TB-US-004, a próxima história é TB-US-005: envio de jogos e comprovante PNG, incluindo acesso específico, idempotência e recuperação da imagem. Encerramento manual dos envios foi antecipado como pré-requisito da TB-US-008; finalização/reabertura da conferência continuam pendentes.
 
 Continuam pendentes participação/PNG, conferência, composição/rateio, serviço de e-mail de produção, regressão completa e preparação operacional. A conclusão de uma história não representa implantação nem encerramento de todos os habilitadores.
 

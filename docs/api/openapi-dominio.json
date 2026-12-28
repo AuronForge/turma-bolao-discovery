@@ -463,7 +463,7 @@
               "type": "integer",
               "minimum": 1
             },
-            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem aplicar a ação. Encerramento automático independente pode ser materializado; recarregar/revisar."
           }
         ],
         "responses": {
@@ -587,7 +587,7 @@
               "type": "integer",
               "minimum": 1
             },
-            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem alterar dados."
+            "description": "Revisão observada na gestão. Dado desatualizado retorna 409 STALE_VERSION sem aplicar a ação. Encerramento automático independente pode ser materializado; recarregar/revisar."
           }
         ],
         "responses": {
@@ -662,6 +662,7 @@
           }
         },
         "x-backlog": [
+          "TB-US-004",
           "TB-US-008"
         ],
         "description": "Encerramento manual antecipado com histórico; vencimento fecha efetivamente mesmo sem job. Não reabrir envios."
@@ -717,9 +718,18 @@
           },
           "500": {
             "$ref": "#/components/responses/Status500"
+          },
+          "422": {
+            "$ref": "#/components/responses/Status422"
+          },
+          "503": {
+            "$ref": "#/components/responses/Status503"
           }
         },
-        "security": []
+        "security": [],
+        "x-backlog": [
+          "TB-US-004"
+        ]
       }
     },
     "/public/pools/{publicCode}/participations": {
@@ -2377,7 +2387,8 @@
               "PRIZE_VALUE_REQUIRED",
               "INVALID_RESULT",
               "STALE_COMPOSITION",
-              "IMAGE_GENERATION_FAILED"
+              "IMAGE_GENERATION_FAILED",
+              "POOL_NOT_DRAFT"
             ]
           },
           "message": {
@@ -4093,6 +4104,13 @@
             "schema": {
               "type": "string"
             }
+          },
+          "X-Pool-Revision": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão atual quando a recusa refere-se à versão do bolão, inclusive encerramento de sistema materializado."
           }
         },
         "content": {
@@ -4191,6 +4209,13 @@
             "schema": {
               "type": "string"
             }
+          },
+          "X-Pool-Revision": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Revisão atual quando a recusa refere-se à versão do bolão, inclusive encerramento de sistema materializado."
           }
         },
         "content": {

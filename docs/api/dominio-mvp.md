@@ -2,7 +2,7 @@
 
 Data: 27/12/2026. Escopo: TB-EN-001 e TB-US-003 a TB-US-009 (J03 a J09).
 
-Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md) implementa cinco operações privadas de configuração/histórico em PRs para revisão. Abertura/página pública e demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
+Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md), integrada em develop, implementa cinco operações privadas de configuração/histórico. A [TB-US-004](../entregas/tb-us-004.md) acrescenta abertura, encerramento e página pública em PRs para revisão. As demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
 
 Arquivos relacionados: [OpenAPI do domínio](openapi-dominio.json), [contrato de acesso](acesso-organizador.md), [modelo de dados](../modelo-dados-dominio.md) e [backlog](../backlog-mvp.md). O domínio contém 22 operações em 19 caminhos; com as nove operações de acesso, os dois recortes totalizam 31 operações propostas.
 
@@ -74,7 +74,19 @@ Listagem/criação, detalhe/PATCH e histórico privado estão implementados. Con
 
 PATCH vazio é recusado. Alteração sem diferença após normalização preserva revisão/histórico. A interface envia somente campos alterados, preserva edições em conflito e requer recarregamento/revisão; condições que ficaram bloqueadas após abertura são recarregadas do servidor.
 
-As validações de datas também são aplicadas quando pares de prazos estão presentes em rascunho incompleto. Não é adicionada antecedência mínima. Abertura, página pública e encerramento automático permanecem na TB-US-004; restrições de configuração após OPEN/CLOSED são validadas em fixtures MariaDB nesta entrega.
+As validações de datas também são aplicadas quando pares de prazos estão presentes em rascunho incompleto. Não é adicionada antecedência mínima. O recorte original validou restrições OPEN/CLOSED por fixtures MariaDB. A TB-US-004 passa a percorrer abertura, fechamento e consulta pública na aplicação real.
+
+### Recorte implementado na TB-US-004
+
+O link de compartilhamento é `/bolao/{publicCode}` na origem do frontend. O código UUID é estável e não concede acesso privado. A gestão oferece cópia com seleção manual de fallback e abertura da página em outra aba.
+
+Abertura exige a configuração completa e revisão positiva/segura no X-Pool-Revision. DRAFT é o único estado de origem; nova abertura em OPEN/CLOSED retorna 409 POOL_NOT_DRAFT. A revisão divergente retorna 409 STALE_VERSION. A interface exige confirmação, desabilita ação com edição não salva e pede recarga/revisão/nova confirmação em conflito.
+
+O relógio e a sessão são revalidados depois da espera pelo lock. Abertura vencida registra POOL_OPENED e SUBMISSIONS_EXPIRED na mesma transação, com resultado CLOSED. O fechamento automático registra apenas uma vez actorType SYSTEM, occurredAt/effectiveAt no prazo e recordedAt na gravação. É materializado por consulta pública, detalhe/lista/histórico privado e antes de alteração/ação. Uma recusa por materialização informa X-Pool-Revision atualizado, preserva somente o fechamento de sistema e não aplica a ação solicitada (PATCH 412, ações 409).
+
+Encerramento manual usa SUBMISSIONS_CLOSED e exige OPEN. Repetição/rascunho retorna 409 POOL_NOT_OPEN. Esse pré-requisito da TB-US-008 é antecipado; não inclui finalização/reabertura de conferência. CLOSED é permanente.
+
+A consulta pública retorna somente PublicPool e usa no-store. UUID inválido retorna 422; código inexistente/rascunho, o mesmo 404. Limite técnico 60/minuto/IP/rota, sem consulta/atividade de sessão. Condições incluem preço exato, rateio, prazos no fuso do navegador, Pix/favorecido e contato atual. Avisos públicos não incluem histórico/observações privados. O frontend também deixa de apresentar envios abertos no prazo local; a API permanece autoritativa. Atualizar condições consulta o estado e o WhatsApp atuais. Participação e PNG continuam na TB-US-005.
 
 ## Participação, idempotência e comprovante
 

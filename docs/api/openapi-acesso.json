@@ -1081,7 +1081,8 @@
               "PRIZE_VALUE_REQUIRED",
               "INVALID_RESULT",
               "STALE_COMPOSITION",
-              "IMAGE_GENERATION_FAILED"
+              "IMAGE_GENERATION_FAILED",
+              "POOL_NOT_DRAFT"
             ]
           },
           "message": {
