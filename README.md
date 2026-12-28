@@ -8,7 +8,7 @@ Alterações de documentação são propostas em branch própria e submetidas po
 
 ## Estado do trabalho
 
-Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação foi integrado em develop e acesso/recuperação está implementado nos PRs da TB-US-002. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
+Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação foi integrado em develop e acesso/recuperação foi integrado em develop. A configuração dos bolões está implementada nos PRs da TB-US-003. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
 
 ## Documentos
 
@@ -24,6 +24,7 @@ Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resol
 | [Modelo de dados de acesso](docs/modelo-dados-acesso.md) | Tabelas, índices, transações e plano de migrações propostos para contas e sessões |
 | [Contrato de domínio](docs/api/dominio-mvp.md) | Bolões, participações, conferência e rateio, com [OpenAPI](docs/api/openapi-dominio.json) |
 | [Modelo de dados do domínio](docs/modelo-dados-dominio.md) | 16 tabelas propostas, snapshots, idempotência, concorrência e precisão financeira |
+| [Registro da TB-US-003](docs/entregas/tb-us-003.md) | Configuração, histórico, isolamento e concorrência dos bolões |
 | [Registro da TB-US-002](docs/entregas/tb-us-002.md) | Login, sessão, recuperação e evidências da segunda jornada |
 | [Registro da TB-US-001](docs/entregas/tb-us-001.md) | PRs, evidências, combinação de imagens e pendências da primeira jornada |
 | [Plano de execução local](docs/infra/ambiente-local.md) | Interfaces e critérios para implementar Compose/gateway no repositório de infraestrutura |
@@ -48,4 +49,4 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 ## Próximo trabalho
 
-Revisar e integrar a TB-US-002: [backend #5](https://github.com/AuronForge/turma-bolao-backend/pull/5), [frontend #2](https://github.com/AuronForge/turma-bolao-frontend/pull/2) e [E2E #2](https://github.com/AuronForge/turma-bolao-e2e/pull/2). O [registro da entrega](docs/entregas/tb-us-002.md) apresenta as evidências e o estado da validação integrada. A TB-US-001 já foi integrada por merge commit. Depois da revisão e integração da TB-US-002, seguir para TB-US-003 (configuração dos bolões do organizador). Homologação, produção e demais jornadas continuam no backlog.
+Revisar e integrar a TB-US-003: [backend #6](https://github.com/AuronForge/turma-bolao-backend/pull/6), [frontend #3](https://github.com/AuronForge/turma-bolao-frontend/pull/3) e [E2E #3](https://github.com/AuronForge/turma-bolao-e2e/pull/3). O [registro da entrega](docs/entregas/tb-us-003.md) contém escopo e evidências. As duas histórias de acesso já foram integradas por merge commit. Depois da integração da configuração, seguir para TB-US-004 (abertura, compartilhamento e página pública). Demais jornadas e operação de homologação/produção continuam no backlog.

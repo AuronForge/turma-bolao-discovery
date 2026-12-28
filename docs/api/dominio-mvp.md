@@ -2,7 +2,7 @@
 
 Data: 27/12/2026. Escopo: TB-EN-001 e TB-US-003 a TB-US-009 (J03 a J09).
 
-Este documento detalha mecanismos técnicos para as [regras aprovadas nas jornadas](../jornadas-mvp.md), em revisão no mesmo PR do discovery. Endpoints, schemas, limites de transporte, controle de versão e forma de recuperação são propostas. Não representa aplicação implementada ou aceite técnico concluído.
+Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md) implementa cinco operações privadas de configuração/histórico em PRs para revisão. Abertura/página pública e demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
 
 Arquivos relacionados: [OpenAPI do domínio](openapi-dominio.json), [contrato de acesso](acesso-organizador.md), [modelo de dados](../modelo-dados-dominio.md) e [backlog](../backlog-mvp.md). O domínio contém 22 operações em 19 caminhos; com as nove operações de acesso, os dois recortes totalizam 31 operações propostas.
 
@@ -67,6 +67,14 @@ A revisão do agregado é um inteiro crescente e não se confunde com a versão 
 Nas operações autenticadas de alteração, exigir Origin e X-CSRF-Token segundo o contrato de acesso. O backend revalida sessão e propriedade na transação antes de efetivar a alteração.
 
 A materialização de um encerramento por relógio pode ocorrer antes da avaliação de uma ação; nesse caso, retornar a revisão atual para a gestão recarregar. Seu histórico de sistema é independente do sucesso da ação recusada.
+
+### Recorte implementado na TB-US-003
+
+Listagem/criação, detalhe/PATCH e histórico privado estão implementados. Configuração aceita 64 KiB de JSON e o domínio tem limite técnico adicional de 60 requisições/minuto/IP/rota em memória; acesso continua em 16 KiB e com seus limites próprios. Paginação padrão de 20 e máximo de 100, com cursor vinculado ao proprietário/recurso.
+
+PATCH vazio é recusado. Alteração sem diferença após normalização preserva revisão/histórico. A interface envia somente campos alterados, preserva edições em conflito e requer recarregamento/revisão; condições que ficaram bloqueadas após abertura são recarregadas do servidor.
+
+As validações de datas também são aplicadas quando pares de prazos estão presentes em rascunho incompleto. Não é adicionada antecedência mínima. Abertura, página pública e encerramento automático permanecem na TB-US-004; restrições de configuração após OPEN/CLOSED são validadas em fixtures MariaDB nesta entrega.
 
 ## Participação, idempotência e comprovante
 
