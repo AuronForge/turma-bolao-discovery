@@ -2,7 +2,7 @@
 
 Data: 27/12/2026. Escopo: TB-EN-001, TB-US-001 e TB-US-002.
 
-As políticas das [jornadas J01/J02](../jornadas-mvp.md) estão aprovadas. Este documento propõe endpoints, schemas, status HTTP e mecanismos para implementá-las; a referência foi incorporada no discovery PR #13. A implementação de cadastro/ativação está em revisão nos [PRs da TB-US-001](../entregas/tb-us-001.md); sessão e recuperação permanecem para TB-US-002. O [OpenAPI 3.1.2](openapi-acesso.json) cobre somente acesso, com nove operações em sete caminhos. Bolões e demais jornadas estão no [contrato de domínio](dominio-mvp.md).
+As políticas das [jornadas J01/J02](../jornadas-mvp.md) estão aprovadas. Este documento propõe endpoints, schemas, status HTTP e mecanismos para implementá-las; a referência foi incorporada no discovery PR #13. A implementação de cadastro/ativação foi integrada pelos [PRs da TB-US-001](../entregas/tb-us-001.md); sessão e recuperação estão implementadas nos [PRs da TB-US-002](../entregas/tb-us-002.md). O [OpenAPI 3.1.2](openapi-acesso.json) cobre somente acesso, com nove operações em sete caminhos. Bolões e demais jornadas estão no [contrato de domínio](dominio-mvp.md).
 
 ## Operações propostas
 
@@ -120,7 +120,7 @@ As regras semânticas de senha, igualdade da confirmação e normalização comp
 
 Este recorte detalha TB-US-001/TB-US-002 e parte de TB-EN-001. Referências candidatas: E2E-001 a E2E-005, E2E-058 a E2E-063 e E2E-068; TEC-001, TEC-007, TEC-009 e TEC-010.
 
-TB-US-001 utiliza Argon2id por biblioteca estabelecida (64 MiB, três passagens, paralelismo 1), contadores transacionais e os três endpoints de cadastro/ativação. Migrações iniciais foram integradas por backend #3. Continuam pendentes sessão/recuperação, serviço de e-mail de produção e implementação dos [contratos de bolões/participações/conferência/rateio](dominio-mvp.md) já propostos. Os dois OpenAPI compartilham o mesmo schema de erro, com catálogo ampliado pelos códigos do domínio. TB-EN-001 não está concluído.
+TB-US-001 utiliza Argon2id por biblioteca estabelecida (64 MiB, três passagens, paralelismo 1), contadores transacionais e os três endpoints de cadastro/ativação. Migrações iniciais foram integradas por backend #3. TB-US-002 acrescenta login, sessão, saída e recuperação, preservando os limites aprovados e a revalidação transacional contra redefinição concorrente. Continuam pendentes serviço de e-mail de produção e implementação dos [contratos de bolões/participações/conferência/rateio](dominio-mvp.md) já propostos. Os dois OpenAPI compartilham o mesmo schema de erro, com catálogo ampliado pelos códigos do domínio. TB-EN-001 não está concluído.
 
 ## Referências técnicas
 

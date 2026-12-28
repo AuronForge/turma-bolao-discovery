@@ -1,6 +1,6 @@
 # TB-US-001 — Cadastro e ativação do organizador
 
-Situação em 27/12/2026: implementado e validado em PRs para develop, preparado para revisão e integração. Esta entrega não publica homologação/produção e não implementa login.
+Situação em 27/12/2026: implementado, validado e integrado em develop por merge commit. Esta entrega não publica homologação/produção e não implementa login.
 
 ## Entregas para revisão
 
@@ -11,7 +11,7 @@ Situação em 27/12/2026: implementado e validado em PRs para develop, preparado
 | Infraestrutura | [#3](https://github.com/AuronForge/turma-bolao-infra/pull/3) | apps-up, migrações sob lock, chave estável, proxy e limpeza da stack integrada; bundle privado sem segredos |
 | E2E | [#1](https://github.com/AuronForge/turma-bolao-e2e/pull/1) | Três casos Chromium com aplicação real, captura de e-mail, imagens por digest e evidências por 30 dias |
 
-Os PRs anteriores de base (backend #3 e infra #2) já foram integrados, assim como discovery #13. Os novos PRs desta tabela estão prontos para revisão e exigem integração por merge commit. Atualizações do mesmo trabalho permanecem nesses PRs.
+Os PRs anteriores de base (backend #3 e infra #2) já foram integrados, assim como discovery #13. Os PRs desta tabela foram integrados por merge commit após aprovação. Atualizações do mesmo trabalho permanecem nesses PRs.
 
 ## Evidências obtidas
 
@@ -35,4 +35,4 @@ O smoke de 27/12/2026 executou cadastro pela interface, captura do e-mail, remo�
 
 O artefato registration-evidence está disponível na execução do E2E e é retido por 30 dias. A limpeza removeu os cinco contêineres de serviços, três redes e dois volumes do projeto de teste. Os demais cenários da matriz seguem nas respectivas histórias; este smoke não equivale à regressão completa de homologação.
 
-A próxima ação é revisar e integrar estes PRs por merge commit em develop. Depois, seguir para TB-US-002 (login, sessão de no máximo uma hora/30 minutos de inatividade, saída e recuperação). Demais jornadas, serviço de e-mail de produção e preparação operacional permanecem no backlog.
+A TB-US-001 está integrada; o trabalho seguinte está registrado na [TB-US-002](tb-us-002.md) (login, sessão de no máximo uma hora/30 minutos de inatividade, saída e recuperação). Demais jornadas, serviço de e-mail de produção e preparação operacional permanecem no backlog.

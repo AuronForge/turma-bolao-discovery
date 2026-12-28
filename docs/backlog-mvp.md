@@ -15,13 +15,13 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 | Item | Situação documental em 27/12/2026 | Material |
 | --- | --- | --- |
 | TB-EN-001 | Contratos e modelos incorporados no discovery; schema inicial integrado em develop por backend #3. Validação das regras em runtime evolui por história | [Backend #3](https://github.com/AuronForge/turma-bolao-backend/pull/3), [contrato de acesso](api/acesso-organizador.md), [domínio](api/dominio-mvp.md) |
-| TB-EN-002 | Base Compose/TLS/Mailpit integrada em develop por infra #2; overlay das aplicações e limpeza em infra #3, ainda em revisão | [Infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) |
-| TB-EN-003 a TB-EN-005 | Captura SMTP, checks de código/coverage, publicação privada e smoke integrado aprovados no recorte TB-US-001. E-mail de produção e regressão completa permanecem pendentes | [Registro da entrega](entregas/tb-us-001.md) |
-| TB-US-001 | Cadastro/ativação/reenvio implementados; testes individuais e três cenários de integração aprovados; PRs prontos para revisão e merge | [PRs e evidências](entregas/tb-us-001.md) |
-| TB-US-002 | Contrato/modelo disponíveis; login, sessão, saída e recuperação ainda sem implementação | [Contrato de acesso](api/acesso-organizador.md) |
+| TB-EN-002 | Base Compose/TLS/Mailpit integrada em develop por infra #2; overlay das aplicações e limpeza integrados por infra #3 | [Infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) |
+| TB-EN-003 a TB-EN-005 | Captura SMTP, checks de código/coverage, publicação privada e smoke integrado aprovados no recorte TB-US-001 e ampliados na TB-US-002. E-mail de produção e regressão completa permanecem pendentes | [Registro da entrega](entregas/tb-us-001.md) |
+| TB-US-001 | Cadastro/ativação/reenvio integrados em develop por merge commit, com testes individuais e três cenários de integração aprovados | [PRs e evidências](entregas/tb-us-001.md) |
+| TB-US-002 | Login, sessão, saída e recuperação implementados nos PRs; testes individuais e seis cenários integrados aprovados; PRs prontos para revisão e merge | [PRs e evidências](entregas/tb-us-002.md) e [contrato de acesso](api/acesso-organizador.md) |
 | TB-US-003 a TB-US-009 | Contrato e modelo disponíveis; jornadas de domínio ainda sem implementação | [Contrato de domínio](api/dominio-mvp.md) e [OpenAPI](api/openapi-dominio.json) |
 
-Os dois OpenAPI documentam o contrato de referência. TB-US-001 implementa três das nove operações de acesso. O registro da entrega identifica a cobertura efetiva; nenhuma conclusão automática dos habilitadores, da matriz completa ou da preparação operacional é atribuída aos PRs.
+Os dois OpenAPI documentam o contrato de referência. TB-US-001 e TB-US-002 implementam as nove operações de acesso. O registro da entrega identifica a cobertura efetiva; nenhuma conclusão automática dos habilitadores, da matriz completa ou da preparação operacional é atribuída aos PRs.
 
 ## Responsabilidades por frente
 

@@ -61,13 +61,11 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-O discovery PR #13 e as bases [backend #3](https://github.com/AuronForge/turma-bolao-backend/pull/3) e [infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2) foram integrados. Contratos/modelos cobrem todas as jornadas, sem representar implementação de todas elas.
+A TB-US-001 foi integrada por merge commit: backend #4, frontend #1, infra #3, E2E #1 e discovery #14. O acesso de leitura aos pacotes privados está configurado para o E2E.
 
-Cadastro, reenvio e ativação já possuem API, telas, SMTP de captura, testes unitários/transacionais e imagens privadas nos PRs da TB-US-001. A revisão técnica apresenta Argon2id, janela por IP e encaminhamento pelo proxy como escolhas concretas da implementação. Veja [registro, evidências e PRs](entregas/tb-us-001.md).
+Login, consulta/atividade/logout da sessão e recuperação/redefinição estão implementados nos PRs [backend #5](https://github.com/AuronForge/turma-bolao-backend/pull/5), [frontend #2](https://github.com/AuronForge/turma-bolao-frontend/pull/2) e [E2E #2](https://github.com/AuronForge/turma-bolao-e2e/pull/2). As nove operações do contrato de acesso possuem implementação; as evidências da TB-US-002 estão no [registro da entrega](entregas/tb-us-002.md).
 
-A leitura dos três pacotes privados foi autorizada e concedida somente ao Actions do repositório E2E, com função Read. A nova execução passou nos três cenários Chromium e na limpeza da stack. A falha anterior no download ocorreu antes das jornadas; o registro da entrega contém o link da execução aprovada e as evidências.
-
-Depois da revisão/integração da TB-US-001, seguir para TB-US-002. Permanecem pendentes demais jornadas, serviço de e-mail de produção, regressão completa e preparação operacional. Propostas técnicas não se tornam aprovadas automaticamente por terem uma implementação em PR.
+Os seis cenários Chromium passaram, com evidências retidas por 30 dias. Depois da revisão e integração, seguir para TB-US-003. Permanecem pendentes jornadas de bolões/participação/conferência/rateio, serviço de e-mail de produção, regressão completa e preparação operacional. A implementação não publica ambiente nem conclui todos os habilitadores.
 
 ## Fora do MVP
 
