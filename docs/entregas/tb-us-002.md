@@ -1,6 +1,6 @@
 # TB-US-002 — Acesso e recuperação do organizador
 
-Situação em 27/12/2026: implementado e validado em PRs para develop, prontos para revisão e integração. Nenhum ambiente é publicado por esta entrega.
+Situação em 28/12/2026: implementado, validado e integrado em develop por merge commit. Nenhum ambiente é publicado por esta entrega.
 
 ## Entregas para revisão
 
@@ -47,4 +47,4 @@ As versões imutáveis estão em [.ci/images.json](https://github.com/AuronForge
 
 ## Continuação
 
-Revisar e integrar os PRs por merge commit. A próxima história é TB-US-003, configuração dos bolões do organizador. As demais jornadas e a operação de homologação/produção permanecem no backlog; o smoke não substitui a regressão completa nos navegadores previstos.
+Os PRs foram integrados por merge commit. A configuração dos bolões está registrada na [TB-US-003](tb-us-003.md). As demais jornadas e a operação de homologação/produção permanecem no backlog; o smoke não substitui a regressão completa nos navegadores previstos.

@@ -61,11 +61,13 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-A TB-US-001 foi integrada por merge commit: backend #4, frontend #1, infra #3, E2E #1 e discovery #14. O acesso de leitura aos pacotes privados está configurado para o E2E.
+As histórias TB-US-001 e TB-US-002 foram integradas por merge commit em develop, e seus registros documentais estão em main. Cadastro, ativação, sessão e recuperação estão implementados e validados.
 
-Login, consulta/atividade/logout da sessão e recuperação/redefinição estão implementados nos PRs [backend #5](https://github.com/AuronForge/turma-bolao-backend/pull/5), [frontend #2](https://github.com/AuronForge/turma-bolao-frontend/pull/2) e [E2E #2](https://github.com/AuronForge/turma-bolao-e2e/pull/2). As nove operações do contrato de acesso possuem implementação; as evidências da TB-US-002 estão no [registro da entrega](entregas/tb-us-002.md).
+A TB-US-003 implementa configuração dos bolões próprios, histórico privado, revisão por ETag, isolamento e gravação atômica. Os PRs [backend #6](https://github.com/AuronForge/turma-bolao-backend/pull/6), [frontend #3](https://github.com/AuronForge/turma-bolao-frontend/pull/3) e [E2E #3](https://github.com/AuronForge/turma-bolao-e2e/pull/3) e suas evidências estão no [registro da entrega](entregas/tb-us-003.md).
 
-Os seis cenários Chromium passaram, com evidências retidas por 30 dias. Depois da revisão e integração, seguir para TB-US-003. Permanecem pendentes jornadas de bolões/participação/conferência/rateio, serviço de e-mail de produção, regressão completa e preparação operacional. A implementação não publica ambiente nem conclui todos os habilitadores.
+A próxima história é TB-US-004: abertura, compartilhamento e página pública, incluindo a materialização do encerramento automático. As restrições de edição após abertura da configuração já possuem testes MariaDB por fixtures, sem endpoint de preparação de dados na aplicação.
+
+Continuam pendentes participação/PNG, conferência, composição/rateio, serviço de e-mail de produção, regressão completa e preparação operacional. A conclusão de uma história não representa implantação nem encerramento de todos os habilitadores.
 
 ## Fora do MVP
 
