@@ -674,15 +674,15 @@
           {
             "name": "X-CSRF-Token",
             "in": "header",
-            "required": true,
-            "description": "Token obtido no login ou GET /auth/session, ligado à sessão corrente.",
+            "required": false,
+            "description": "Obrigatório quando há uma sessão ativa. Sem sessão ativa, encerrar é idempotente e retorna 204 sem exigir CSRF.",
             "schema": {
               "type": "string",
               "minLength": 1
             }
           }
         ],
-        "description": "Com sessão válida, exigir token anti-CSRF e revogar a sessão corrente. Se a sessão já estiver ausente/expirada/revogada, devolver 204 e limpar cookie, sem erro de existência. O header anti-CSRF ainda deve ser enviado; não precisa corresponder a uma sessão inexistente.",
+        "description": "Uma sessão ativa exige cookie e X-CSRF-Token válido. Sem sessão ativa, retorna 204 e limpa o cookie sem exigir CSRF. Origin continua obrigatório em todos os casos.",
         "x-backlog": [
           "TB-US-002"
         ],
