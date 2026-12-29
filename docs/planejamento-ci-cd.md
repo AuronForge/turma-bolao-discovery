@@ -425,3 +425,7 @@ As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e 
 O backend #12 propõe usar schema.yml por workflow_call dentro de API, no mesmo commit, e publicar a imagem apenas após sucesso de schema e verify. O schema conserva execução manual isolada e deixa de ter um segundo gatilho de PR. O job emitido é `schema / schema`; verify e image preservam seus nomes. A prova negativa e a positiva estão no registro da revisão.
 
 Essa alteração cobre o gate do backend, preservando runners hospedados, permissões mínimas e bloqueio de publicação por forks. Não implementa implantação de ambientes nem encerra o TB-EN-004. Os quatro repositórios de implementação apresentaram develop sem proteção e as opções de squash/rebase ainda habilitadas na leitura dos metadados de repositórios e branches. Aplicação e verificação das proteções, permissões e recursos do plano continuam pendentes; os merges executados no projeto mantiveram dois pais conforme a política aprovada.
+
+## Preparação da qualificação E2E — TB-EN-005
+
+O E2E #10 propõe cinco perfis, mapeamento dos 68 cenários/dez verificações e seleção distinta de testes com escrita e smoke de produção apenas com GETs. O CI qualifica somente pilhas isoladas; homologação real exige origem, Access/TLS e marcador do gateway antes das escritas. O recibo bloqueia resultados ausentes, falhos, ignorados, instáveis ou de combinações diferentes. Não autoriza deploy nem certifica ambiente real. Evidências, comandos e cinco coberturas parciais constam no [registro do pacote](entregas/tb-en-005.md).

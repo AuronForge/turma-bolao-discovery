@@ -106,3 +106,7 @@ Referências: [critérios dos habilitadores](../backlog-mvp.md#habilitadores-té
 A planilha mantém as nove histórias concluídas e coloca o TB-EN-002 em revisão para encerramento. TB-EN-001/003/004/005 continuam em andamento; TB-EN-006 permanece a fazer. Pontos e agrupamentos continuam propostas. O total entregue permanece em 68/112 SP (60,7%): não somar os cinco pontos propostos do TB-EN-002 antes da integração deste registro, nem os pontos do TB-EN-004 por uma correção parcial.
 
 Após revisar/incorporar os PRs desta etapa, confirmar o fechamento do TB-EN-002 e priorizar a revisão cruzada/rastreabilidade e perfis de homologação, enquanto os dados operacionais são definidos para e-mail e publicação/recuperação.
+
+## Avanço do TB-EN-005 em 29/12/2026
+
+O [pacote de perfis e qualificação](tb-en-005.md) é proposto no E2E #10. Acrescenta projetos desktop/móvel, controles de destino, smoke separado de produção com apenas GETs, mapeamento dos 78 itens e gate que reprova instabilidade ou resultados incompletos/de combinações diferentes. O discovery #23 existente incorpora o registro. Cinco coberturas parciais e a homologação real permanecem explícitas; TB-EN-005 continua em andamento e sem pontos entregues por esse avanço parcial.
