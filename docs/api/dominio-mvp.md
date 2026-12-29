@@ -2,7 +2,7 @@
 
 Data: 28/12/2026. Escopo: TB-EN-001 e TB-US-003 a TB-US-009 (J03 a J09).
 
-Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md), integrada em develop, implementa cinco operações privadas de configuração/histórico. A [TB-US-004](../entregas/tb-us-004.md), integrada em develop, acrescenta abertura, encerramento e página pública. A [TB-US-005](../entregas/tb-us-005.md), integrada em develop, acrescenta participação/recuperação e PNG. A [TB-US-006](../entregas/tb-us-006.md) integrada em develop, acrescenta cinco operações de conferência privada; cancelamento é antecipado como pré-requisito da recusa de atraso. A [TB-US-007](../entregas/tb-us-007.md) implementa a interface geral de cancelamento sobre essa API, sem mudar o contrato. São 15 das 22 operações de domínio implementadas. As demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
+Este documento referencia as [regras aprovadas nas jornadas](../jornadas-mvp.md) e os contratos incorporados no discovery. A [TB-US-003](../entregas/tb-us-003.md), integrada em develop, implementa cinco operações privadas de configuração/histórico. A [TB-US-004](../entregas/tb-us-004.md), integrada em develop, acrescenta abertura, encerramento e página pública. A [TB-US-005](../entregas/tb-us-005.md), integrada em develop, acrescenta participação/recuperação e PNG. A [TB-US-006](../entregas/tb-us-006.md) integrada em develop, acrescenta cinco operações de conferência privada; cancelamento é antecipado como pré-requisito da recusa de atraso. A [TB-US-007](../entregas/tb-us-007.md), integrada em develop, implementa a interface geral de cancelamento. A [TB-US-008](../entregas/tb-us-008.md) acrescenta quatro operações de conferência/composição nos PRs para revisão. São 19 das 22 operações de domínio implementadas, sem mudar o contrato existente. As demais operações seguem nas histórias correspondentes; o catálogo completo não representa implementação de todo o domínio.
 
 Arquivos relacionados: [OpenAPI do domínio](openapi-dominio.json), [contrato de acesso](acesso-organizador.md), [modelo de dados](../modelo-dados-dominio.md) e [backlog](../backlog-mvp.md). O domínio contém 22 operações em 19 caminhos; com as nove operações de acesso, os dois recortes totalizam 31 operações propostas.
 
@@ -134,7 +134,7 @@ A interface seleciona/revisa os jogos, gera UUID v4 e segredo de 32 bytes com We
 
 PNG e resumo usam o snapshot original; após gerar a imagem, a página atualiza as condições para o link do WhatsApp usar o contato público atual. O encaminhamento é manual. Outra aba sem as credenciais não tem portal por e-mail. Fazer outro envio remove a recuperação anterior após orientar a guardar imagem/ID. Trace de rede é desativado nos testes de recibo, preservando capturas/PNGs sintéticos e relatório por 30 dias.
 
-Divergências são aceitas e persistidas como sinalização. Conferência e API de cancelamento são implementadas na TB-US-006 abaixo; interface geral de cancelamentos é implementada na TB-US-007. Composição e rateio seguem nas próximas histórias. O registro da TB-US-005 preserva as evidências de compatibilidade por fixtures desse recorte anterior.
+Divergências são aceitas e persistidas como sinalização. Conferência e API de cancelamento são implementadas na TB-US-006 abaixo; interface geral de cancelamentos é implementada na TB-US-007. Composição é implementada na TB-US-008; apuração/rateio seguem na TB-US-009. O registro da TB-US-005 preserva as evidências de compatibilidade por fixtures desse recorte anterior.
 
 ### Recorte implementado na TB-US-006
 
@@ -184,6 +184,18 @@ O estado de envios (DRAFT/OPEN/CLOSED) e o estado da conferência (CHECKING/FINA
 - Nova finalização gera nova versão. Nenhuma dessas ações reabre envios.
 
 Os endpoints de composições são privados e permitem explicar os dados usados nas apurações, não apenas apontar para situações mutáveis de comprovantes atuais.
+
+### Recorte implementado na TB-US-008
+
+Finalização/reabertura e duas consultas privadas de composição seguem os contratos existentes, sem nova migração, schema ou dependência. As ações aceitam corpo ausente/objeto vazio, exigem sessão, propriedade, Origin, CSRF e X-Pool-Revision. Mantêm JSON até 64 KiB e limite técnico de 60/minuto/IP/rota. Todas as respostas trazem revisão do mesmo snapshot transacional dos dados.
+
+Finalizar exige CLOSED/CHECKING e ausência de PENDING. ENTRIES_NOT_CLOSED orienta encerrar os envios; PENDING_PARTICIPATIONS orienta resolver os comprovantes na lista privada. Sob lock, copia membros elegíveis, todos os comprovantes confirmados/cancelados e seus jogos originais nas tabelas de composição, grava CONFERENCE_FINALIZED e atualiza estado, contador, ponteiro e revisão juntos. Cancelados explicam exclusões, sem gerar membros/pesos. weightInGames soma jogos confirmados do e-mail, e a regra de rateio é congelada separadamente. Composição vazia/sem confirmados é permitida, sem produzir apuração.
+
+As consultas leem exclusivamente as tabelas de snapshot. Lista por versão decrescente, padrão 20/máximo 100, com cursor vinculado ao proprietário/bolão. Consulta de versão inexistente retorna 404. Reabrir grava CONFERENCE_REOPENED, invalida somente a apuração CURRENT preservando seus valores/parcelas, limpa ponteiros vigentes e mantém CLOSED e contador. A invalidação usa fixture MariaDB representativa, pois criar/calcular a apuração será TB-US-009.
+
+Transações e revisão compartilham o lock de pagamentos/cancelamentos. O primeiro commit prevalece; a outra ação exige recarga/revisão. Prazo é reavaliado após espera: se a ação materializa encerramento automático, confirma somente o evento SYSTEM e devolve STALE_VERSION para revisão antes da ação. Falhas nas tabelas de snapshot, histórico, invalidação ou ponteiros desfazem toda a operação pedida.
+
+Na interface, a lista de pendências liga os IDs ao detalhe privado. Havendo outras páginas de comprovantes (100 por consulta), o organizador precisa verificá-las antes de revisar a finalização. Leituras/paginação combinam somente revisões iguais. Finalização/reabertura exigem declaração e segunda confirmação; conflito ou resultado incerto limpa declarações e bloqueia escrita até recarga, sem repetir ações. Versões históricas são distinguidas da vigente e exibem participantes, comprovantes e jogos congelados, com exclusões. A sessão existente é preservada, sem polling ou armazenamento privado no navegador.
 
 ## Apuração e precisão financeira
 
@@ -238,7 +250,7 @@ Verificações relacionadas: TEC-001 a TEC-006, TEC-008 e TEC-009. Os 68 cenári
 
 ## Próximo trabalho técnico
 
-Após revisão/integração da TB-US-007, seguir para TB-US-008: finalização/reabertura da conferência e composição versionada. Apuração e rateio continuam na TB-US-009.
+Após revisão/integração da TB-US-008, seguir para TB-US-009: resultado, classificação de premiação e rateio sobre a composição vigente, preservando cálculos anteriores e invalidação por reabertura.
 
 DDL/dbmate, execução local, código/coverage, publicação privada, acesso, configuração, abertura e participação/PNG já possuem entregas e evidências nos respectivos registros. O contrato completo continua sendo referência para os comportamentos ainda pendentes; a conclusão global dos habilitadores depende também da regressão restante, revisão cruzada e preparação operacional. E-mail de produção e implantação/recuperação permanecem nas suas frentes.
 

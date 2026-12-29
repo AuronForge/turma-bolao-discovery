@@ -61,11 +61,11 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-TB-US-001 a TB-US-006 estão integradas por merge commit em develop, com registros documentais em main. Os merges da conferência foram confirmados nos PRs backend #9, frontend #6, E2E #6 e discovery #19.
+TB-US-001 a TB-US-007 estão integradas por merge commit em develop, com registros documentais em main. Os merges do cancelamento geral foram confirmados nos PRs frontend #7, E2E #7 e discovery #20.
 
-A TB-US-007 implementa a interface geral de cancelamento de pendentes/confirmados, motivo obrigatório, declaração e revisão antes do POST. Reutiliza a API antecipada na TB-US-006 e preserva o fluxo específico de recusa de atraso. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-007.md).
+A TB-US-008 implementa finalização/reabertura e consultas privadas das versões congeladas, com pendências, snapshots de elegíveis/confirmados/cancelados e bloqueio de alterações até reabrir. Invalidação da apuração vigente foi implementada e testada com fixture MariaDB; sua criação e cálculo ainda não estão disponíveis. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-008.md).
 
-Após revisão/integração da TB-US-007, seguir para TB-US-008: finalização/reabertura da conferência e composição versionada. Apuração/rateio permanecem na TB-US-009. Bloqueio de alterações com conferência finalizada foi verificado por fixture MariaDB e estado da interface; finalização/reabertura ainda não estão implementadas. A exclusão efetiva de cancelados nos cálculos deverá ser exercitada nessas histórias.
+Após revisão/integração da TB-US-008, seguir para TB-US-009: registro de resultado, classificação da premiação, elegibilidade/pesos da composição vigente, parcelas e resíduo. O cálculo precisa excluir cancelados, bloquear ausência de elegíveis e tratar Sem premiação conforme o contrato. As versões históricas e a invalidação por reabertura deverão ser exercitadas com apurações reais nessa história.
 
 Continuam pendentes serviço de e-mail de produção, regressão completa e preparação operacional. A conclusão de uma história não representa implantação nem encerramento de todos os habilitadores.
 
