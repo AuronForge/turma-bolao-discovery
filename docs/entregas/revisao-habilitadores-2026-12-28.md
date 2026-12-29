@@ -1,6 +1,6 @@
 # Revisão dos habilitadores e preparação operacional
 
-Data: 28/12/2026. Revisão após integração das nove histórias funcionais. Este registro encaminha o encerramento formal da base local e uma correção do gate de imagem do backend. Não encerra os seis habilitadores em conjunto, não implanta ambientes e não aprova estimativas.
+Revisão iniciada em 28/12/2026 e consolidada em 29/12/2026, após integração das nove histórias funcionais. Este registro encaminha o encerramento formal da base local e uma correção do gate de imagem do backend. Não encerra os seis habilitadores em conjunto, não implanta ambientes e não aprova estimativas.
 
 ## Resultado por item
 
@@ -49,8 +49,11 @@ O commit final remove o arquivo temporário. O diff para develop não contém mi
 ### Prova positiva
 
 - Head final do backend: `c5f53fcf2f7265474d365a84e49a1d13be3cd2e3`.
-- [Execução final](https://github.com/AuronForge/turma-bolao-backend/actions/runs/52433473132): em validação.
-- Deve aprovar os 18 testes SQL e os 300 testes da API, o build e a publicação privada após o término dos dois gates.
+- [Execução final](https://github.com/AuronForge/turma-bolao-backend/actions/runs/52433473132): aprovada.
+- schema / schema: 18 testes SQL e ciclo dbmate aprovados; verify: 300 testes, lint, tipos, quatro métricas de cobertura acima de 96% e build aprovados.
+- image: aprovado. Metadados dos jobs confirmam, em America/Sao_Paulo em 28/12/2026: schema terminou às 23:30:48, verify às 23:30:55 e image iniciou às 23:30:58, depois de ambos. A publicação terminou às 23:31:42.
+- Digest publicado: `ghcr.io/auronforge/turma-bolao-backend@sha256:be213be3ed2a26f234899fa6f9d8af4ec42afd7ac97e42b22d30718e6fd77abc`.
+- O diff final contém seis arquivos de workflows/documentação; nenhuma migração de teste ou alteração de aplicação.
 - A imagem produzida por esse gate não substitui automaticamente a combinação selecionada no E2E e não executa deploy.
 
 ### Controles ainda abertos
