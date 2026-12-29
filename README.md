@@ -68,3 +68,5 @@ Revisar e integrar a TB-US-008: [backend #10](https://github.com/AuronForge/turm
 - [TB-EN-005 — Conteúdo do PNG](docs/entregas/tb-en-005-conteudo-png.md): comparação local do resumo e dos bytes baixados com os dados persistidos.
 
 - [Validação OpenAPI — TB-EN-001/005](docs/entregas/tb-en-005-conformidade-openapi.md): gate das 31 operações, evidências, divergências e pendências.
+
+- [Revisão cruzada — TB-EN-001](docs/entregas/tb-en-001-revisao-modelo-consistencia.md): nove jornadas, 23 tabelas, visibilidade após autorização, prazos após locks e proposta de encerramento após integração.
