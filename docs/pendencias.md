@@ -61,11 +61,15 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-TB-US-001 a TB-US-008 estão integradas por merge commit em develop, com registros documentais em main. Os merges da TB-US-008 foram confirmados: backend #10, frontend #8, E2E #8 e discovery #21.
+As nove histórias funcionais estão integradas por merge commit. A [revisão dos seis habilitadores](entregas/revisao-habilitadores-2026-12-28.md) separa critérios demonstrados e pendências por item.
 
-A TB-US-009 implementa resultado manual, classificação e rateio sobre a composição vigente com centavos exatos. Corrigir resultado/valor preserva o cálculo anterior como substituído; reabrir invalida a vigente. A validação exercita apurações reais, nova composição e consultas históricas. PRs e evidências estão no [registro da entrega](entregas/tb-us-009.md); a conclusão depende de revisão e integração.
+1. Revisar o encerramento formal do TB-EN-002: Compose/gateway/TLS, isolamento e execução integrada já têm evidências dos PRs incorporados.
+2. Revisar o backend #12 no TB-EN-004: publicação de imagem passa a aguardar schema e API. A prova negativa deve bloquear a imagem; o estado final não contém migração de teste. O item completo permanece em andamento.
+3. Completar revisão cruzada de contratos/modelo e resolver as coberturas parciais do mapeamento dos 68 cenários/dez verificações proposto no E2E #10. Os 31 endpoints estão registrados e 52 casos de navegador passaram, mas essas contagens não certificam conformidade completa de schema nem a matriz inteira.
+4. Revisar os perfis Chromium/Firefox/WebKit/móvel, bloqueio por instabilidade e smoke separado de produção propostos no E2E #10; executar a homologação real após provisionamento e resolver as cinco coberturas parciais no TB-EN-005; aplicar/validar proteções e permissões dos repositórios no TB-EN-004.
+5. Definir serviço/remetente de e-mail de produção e validar sua configuração no TB-EN-003. Servidor, endereços dos ambientes, políticas Access, runner, credenciais, cópias/alertas e testes medidos de recuperação permanecem no TB-EN-006.
 
-Depois de integrar a TB-US-009, conferir os critérios remanescentes dos seis habilitadores e a rastreabilidade da matriz completa. Serviço de e-mail de produção e preparação operacional continuam pendentes. Os testes integrados desta história ampliam a regressão das aplicações, sem declarar automaticamente executados os 68 cenários candidatos e dez verificações técnicas. Uma história implementada não representa implantação nem encerramento de todos os habilitadores.
+Nenhum ambiente foi implantado por esta revisão. Encerrar uma história funcional não encerra os habilitadores nem autoriza promover uma combinação sem os gates e a validação do ambiente.
 
 ## Fora do MVP
 
