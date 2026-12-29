@@ -2391,6 +2391,7 @@
               "FULL_PAYMENT_REQUIRED",
               "LATE_PAYMENT_DECISION_REQUIRED",
               "NO_ELIGIBLE_PARTICIPANTS",
+              "NO_PRIZE_VALUE_CONFLICT",
               "PRIZE_VALUE_REQUIRED",
               "INVALID_RESULT",
               "STALE_COMPOSITION",

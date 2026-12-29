@@ -61,13 +61,11 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 ## Próxima etapa
 
-TB-US-001 a TB-US-007 estão integradas por merge commit em develop, com registros documentais em main. Os merges do cancelamento geral foram confirmados nos PRs frontend #7, E2E #7 e discovery #20.
+TB-US-001 a TB-US-008 estão integradas por merge commit em develop, com registros documentais em main. Os merges da TB-US-008 foram confirmados: backend #10, frontend #8, E2E #8 e discovery #21.
 
-A TB-US-008 implementa finalização/reabertura e consultas privadas das versões congeladas, com pendências, snapshots de elegíveis/confirmados/cancelados e bloqueio de alterações até reabrir. Invalidação da apuração vigente foi implementada e testada com fixture MariaDB; sua criação e cálculo ainda não estão disponíveis. Escopo, PRs e evidências estão no [registro da entrega](entregas/tb-us-008.md).
+A TB-US-009 implementa resultado manual, classificação e rateio sobre a composição vigente com centavos exatos. Corrigir resultado/valor preserva o cálculo anterior como substituído; reabrir invalida a vigente. A validação exercita apurações reais, nova composição e consultas históricas. PRs e evidências estão no [registro da entrega](entregas/tb-us-009.md); a conclusão depende de revisão e integração.
 
-Após revisão/integração da TB-US-008, seguir para TB-US-009: registro de resultado, classificação da premiação, elegibilidade/pesos da composição vigente, parcelas e resíduo. O cálculo precisa excluir cancelados, bloquear ausência de elegíveis e tratar Sem premiação conforme o contrato. As versões históricas e a invalidação por reabertura deverão ser exercitadas com apurações reais nessa história.
-
-Continuam pendentes serviço de e-mail de produção, regressão completa e preparação operacional. A conclusão de uma história não representa implantação nem encerramento de todos os habilitadores.
+Depois de integrar a TB-US-009, conferir os critérios remanescentes dos seis habilitadores e a rastreabilidade da matriz completa. Serviço de e-mail de produção e preparação operacional continuam pendentes. Os testes integrados desta história ampliam a regressão das aplicações, sem declarar automaticamente executados os 68 cenários candidatos e dez verificações técnicas. Uma história implementada não representa implantação nem encerramento de todos os habilitadores.
 
 ## Fora do MVP
 

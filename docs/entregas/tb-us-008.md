@@ -1,6 +1,6 @@
 # TB-US-008 — Conferência e composições versionadas
 
-Situação em 28/12/2026: implementado e validado nos PRs para develop, com documentação em PR para main. Sujeito à revisão e integração por merge commit. Não representa implantação de homologação/produção nem conclusão do MVP.
+Situação em 28/12/2026: concluída e integrada por merge commit nos PRs para develop e na documentação para main. Não representa implantação de homologação/produção nem conclusão do MVP.
 
 ## Entregas
 
@@ -79,3 +79,7 @@ A combinação está em [.ci/images.json](https://github.com/AuronForge/turma-bo
 A mesma planilha registra a TB-US-008 como Em revisão, sem contabilizar seus oito pontos propostos antes dos merges. Permanecem sete histórias concluídas e 52 pontos entregues das histórias. Estimativas e agrupamento em épicos seguem como propostas para validação.
 
 Após revisão e integração por merge commit, seguir para TB-US-009: registro de resultado, classificação da premiação e rateio sobre a composição vigente, com parcelas/resíduo e preservação das apurações anteriores. E-mail de produção, regressão completa e preparação operacional continuam no backlog. Nenhum ambiente foi implantado por esta entrega.
+
+## Integração confirmada em 28/12/2026
+
+Backend #10: `49c496a3d4380cd91d208b2f9d5f202794a7e4a2`; frontend #8: `a44ceae99e21e2e313d59830a1114a29e68f896a`; E2E #8: `f9a308716d3206a2dacf8fff44e3a73f30e2e108`; discovery #21: `93447209da2b9f1248f7683cd6fa740058f0422b`. Cada merge tem dois pais e contém o head revisado. A TB-US-008 foi registrada como concluída na planilha. A TB-US-009 acrescenta a apuração real e verifica sua invalidação por reabertura; as evidências anteriores com fixture permanecem históricas desta entrega.
