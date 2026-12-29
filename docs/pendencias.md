@@ -64,10 +64,10 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 As nove histórias funcionais estão integradas por merge commit. A [revisão dos seis habilitadores](entregas/revisao-habilitadores-2026-12-28.md) separa critérios demonstrados e pendências por item.
 
 1. TB-EN-002 concluído pelo discovery #23. Backend #12 incorporou o gate de schema/API e E2E #10 incorporou os perfis, rastreabilidade e qualificação. Esses merges foram confirmados por merge commit.
-2. Revisar o [pacote E2E #11](entregas/tb-en-005-recuperacao-smtp-comunicacao.md): falha real de SMTP com reenvio pela tela e comunicação manual na apuração. A combinação do PR seleciona 110 execuções isoladas.
+2. O [pacote E2E #11](entregas/tb-en-005-recuperacao-smtp-comunicacao.md) foi incorporado com o discovery #24: falha real de SMTP com reenvio pela tela e comunicação manual na apuração. A combinação do PR aprovou 110 execuções isoladas.
 3. Completar a revisão cruzada de contratos/modelo e a conformidade integral OpenAPI (TEC-009). A presença de 31 endpoints e os destinos do inventário não certificam todos os schemas.
 4. Resolver a comparação dos campos do PNG rasterizado (E2E-023), executar a captura e o controle de acesso na homologação real (TEC-010) após provisionamento e validar proteções/permissões e controles de promoção no TB-EN-004.
-5. Definir serviço/remetente de e-mail de produção e validar sua configuração no TB-EN-003. Servidor, endereços dos ambientes, políticas Access, runner, credenciais, cópias/alertas e testes medidos de recuperação permanecem no TB-EN-006.
+5. Brevo Free escolhido para produção no TB-EN-003. Confirmar remetente/domínio, configurar os segredos e validar a integração conforme o [registro Brevo](entregas/tb-en-003-brevo.md). Servidor, endereços dos ambientes, políticas Access, runner, credenciais, cópias/alertas e testes medidos de recuperação permanecem no TB-EN-006.
 
 Nenhum ambiente foi implantado por esta revisão. Encerrar uma história funcional não encerra os habilitadores nem autoriza promover uma combinação sem os gates e a validação do ambiente.
 
