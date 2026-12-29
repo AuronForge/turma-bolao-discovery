@@ -35,7 +35,7 @@ Isso verifica o comportamento observado na interface e na caixa local, sem const
 | Escopo | Casos | Pilhas | Situação desta etapa |
 | --- | --- | --- | --- |
 | Chromium isolado | 54 | Dez grupos | Coletado |
-| PR para develop | 110 | 18 | CI em execução |
+| PR para develop | 110 | 18 | CI aprovado. Zero falhas, flaky ou skipped |
 | Full isolado | 190 | 34 | Configurado/coletado. Não executado integralmente nesta etapa |
 | Homologação remota | 187 | Ambiente real | Coletado com valores sintéticos e --list. Nenhum servidor contatado |
 | Produção | Um teste de leitura | Ambiente real | Configuração separada preservada. Não executado em servidor real |
@@ -44,7 +44,9 @@ Os 54 casos isolados são 52 anteriores mais dois novos. O PR executa 54 em Chro
 
 Validação local: lint/tipos aprovados, 17 testes de política, 15 testes Python (oito de qualificação e sete dos guardas SMTP) e integridade dos 78 destinos com três parciais explícitos. As imagens de .ci/images.json são as mesmas da etapa anterior; nenhuma aplicação foi reconstruída.
 
-Head submetido do E2E: 9ed3f74599a47d8a5126db2cad073aeb86c7a72a. [CI da combinação](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52530747213). Resultado final e recibo serão conferidos antes de liberar o PR para revisão.
+Head submetido do E2E: 9ed3f74599a47d8a5126db2cad073aeb86c7a72a. [CI da combinação](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52530747213). Os 21 jobs e as 18 limpezas passaram. O recibo qualification-receipt foi baixado e conferido: status passed, scope pr, target isolated, 110 casos e 18 suítes, runId 52530747213, ref de merge de teste 7ccb29be5588739670937929259e0595ea070299 e combinação 53d9e017ebfcdcd4b6266b02cfb411ec2b8a4284101d8279e9ee008615eda063. A ref de merge do CI é distinta do head submetido e de um futuro merge definitivo. O recibo declara productionOrHomologationCertified=false.
+
+Os artefatos de core e payout correspondem à mesma ref/execução: dez e cinco casos aprovados, respectivamente, sem flaky/skipped. A prova smtp-recovery-proof registra conta preservada, falha persistida, reenvio aceito e ativação/login aprovados. A captura comunicacao-manual-apuracao.png foi inspecionada. Evidências e recibo são retidos por 30 dias no CI.
 
 ## Pendências preservadas
 
