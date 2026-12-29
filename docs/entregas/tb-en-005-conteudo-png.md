@@ -28,7 +28,9 @@ Cada comparação anexa texto OCR e prova com SHA-256 dos bytes baixados, identi
 
 Validação local: seis PNGs renderizados com um/dez jogos nas três modalidades passaram; lint/tipos, 37 testes Node (17 de política e 20 de comparação) e 15 testes Python aprovados. Os testes negativos usam amostra textual literal independente e comprovam rejeição de campos, jogos e valores divergentes. Não reutilizam o renderer para gerar o texto esperado.
 
-Head submetido: 1ad008541c35da0680aff89677a4aaf6aef508e2. [CI da combinação](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52568883399): em execução. Resultado e 30 provas serão conferidos antes de liberar os PRs para revisão.
+Head submetido: 1ad008541c35da0680aff89677a4aaf6aef508e2. [CI da combinação](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52568883399): aprovado. Foram 110 execuções em 18 pilhas, zero falhas/flaky/skipped, 21 jobs e 18 limpezas aprovados. O artefato qualification-receipt foi baixado e conferido: status passed, scope pr, target isolated, runId 52568883399, testCommit a59d0838c3c4319ea6f4dffa96535e52ad0b8e37 e combinação 53d9e017ebfcdcd4b6266b02cfb411ec2b8a4284101d8279e9ee008615eda063. A ref de merge do CI é distinta do head submetido e do futuro merge definitivo. O recibo registra productionOrHomologationCertified=false.
+
+Os cinco artefatos participation foram baixados e conferidos: seis provas por perfil e 30 identificadores distintos, com um/dez jogos por modalidade. Todos os SHA-256 conferem com os bytes PNG dos próprios artefatos e todas as provas registram os 17 grupos. A versão efetiva no CI foi Tesseract 5.3.4, com eng/PSM 6. Os relatórios dessas suítes registram dez casos aprovados por perfil, zero flaky/skipped e a mesma ref de merge de teste a59d0838c3c4319ea6f4dffa96535e52ad0b8e37. A imagem Lotofácil com dez jogos do mobile-webkit foi inspecionada. As provas específicas pertencem à mesma ref/execução do recibo global aprovado; os dois níveis foram conferidos.
 
 ## Pendências e acompanhamento
 
