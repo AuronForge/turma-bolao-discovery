@@ -1,6 +1,6 @@
 # TB-US-009 — Apuração e rateio
 
-Situação em 28/12/2026: implementada e validada, com PRs prontos para revisão. Checks individuais e integração no navegador aprovados; a conclusão depende de revisão e integração por merge commit. Não representa implantação de homologação/produção ou fechamento dos habilitadores.
+Situação em 28/12/2026: concluída e integrada por merge commit nos quatro PRs. Checks individuais e integração no navegador aprovados. Não representa implantação de homologação/produção ou fechamento dos habilitadores.
 
 ## Entregas
 
@@ -78,3 +78,7 @@ Imagens privadas fixadas em .ci/images.json:
 A planilha mantém TB-US-001 a TB-US-008 concluídas e registra TB-US-009 em revisão. Estimativas e agrupamento de épicos continuam propostas: 60/68 SP das histórias entregues e 60/112 SP incluindo habilitadores. Não somar os oito pontos da TB-US-009 antes dos merges confirmados.
 
 Depois da integração, verificar critérios remanescentes dos seis habilitadores e a rastreabilidade da matriz. E-mail de produção, revisão cruzada e preparação operacional continuam pendentes. Nenhum ambiente foi publicado nesta entrega.
+
+## Integração confirmada
+
+Backend #11: `7e40d8405c9aadf56bfd9ded47a1561e3880826d`; frontend #9: `aa0207c774a5becdef87960090b0c4c74bbb81ec`; E2E #9: `279caede3e77192003d425e2d0e9a1085b5ef6ac`; discovery #22: `6a4eec068304e7626c45717b8238a1202ab3e131`. Os merges têm dois pais e contêm os heads revisados. A planilha registra as nove histórias funcionais concluídas, com 68/68 SP propostos; o MVP incluindo habilitadores permanece com 68/112 SP (60,7%) até seus respectivos encerramentos.

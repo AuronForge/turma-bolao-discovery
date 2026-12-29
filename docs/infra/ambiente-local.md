@@ -53,3 +53,9 @@ As aplicações mantêm seus comandos de instalação, teste e recarga em seus p
 - Nenhum recurso remoto de homologação/produção é necessário para desenvolver.
 
 TB-EN-002 tem base local implementada em PR, com banco, Mailpit, Nginx/TLS e comandos para migração/teste. Os critérios de jornada dependem da implementação das aplicações. A seleção/configuração do serviço real de e-mail permanece em TB-EN-003. Esta atualização não publica homologação ou produção.
+
+## Revisão de encerramento — 28/12/2026
+
+As dependências de jornada foram integradas pelas nove histórias funcionais. A base do infra #2/#3 está incorporada; o CI Local infrastructure validou configuração, sete guardas de comandos, Nginx, TLS e Mailpit. A combinação selecionada da TB-US-009 passou 52 cenários nas aplicações reais, através do gateway, em dez projetos isolados com limpeza confirmada. Não foi necessário ambiente remoto de desenvolvimento.
+
+O [registro da revisão](../entregas/revisao-habilitadores-2026-12-28.md) apresenta as evidências por critério e encaminha o encerramento formal do TB-EN-002 para revisão. Os requisitos específicos de e-mail de produção e de homologação/produção permanecem nos seus habilitadores.
