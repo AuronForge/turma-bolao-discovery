@@ -1,6 +1,6 @@
 # TB-US-009 — Apuração e rateio
 
-Situação em 28/12/2026: implementada, com checks individuais aprovados e integração no navegador em execução. PRs em rascunho para validação; a conclusão depende de revisão e integração por merge commit. Não representa implantação de homologação/produção ou fechamento dos habilitadores.
+Situação em 28/12/2026: implementada e validada, com PRs prontos para revisão. Checks individuais e integração no navegador aprovados; a conclusão depende de revisão e integração por merge commit. Não representa implantação de homologação/produção ou fechamento dos habilitadores.
 
 ## Entregas
 
@@ -35,11 +35,15 @@ Reutiliza três operações do contrato de referência: POST /pools/{id}/apporti
 | Cobertura API | Instruções 98,77%; branches 96,75%; funções 98,30%; linhas 99,83% | Gate de 85% em cada métrica |
 | Schema | 18 cenários SQL, duas migrações existentes e 23 tabelas | [Schema CI](https://github.com/AuronForge/turma-bolao-backend/actions/runs/52420706289) |
 | Frontend | 189 testes, incluindo 36 novos; lint, tipos e build aprovados. Cobertura: 98,99% / 96,83% / 99,38% / 100% | [Frontend CI](https://github.com/AuronForge/turma-bolao-frontend/actions/runs/52420716793) |
-| Integração | Em execução: 52 casos Chromium em dez grupos isolados | [MVP smoke](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52421335288) |
+| Integração | 52 casos Chromium aprovados em dez grupos isolados, sem retries | [MVP smoke](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52421335288) |
 
 Os 37 casos MariaDB adicionais verificam todas as faixas/modalidades, igualdade/proporção, agrupamento, cancelados excluídos, participantes sem jogo premiado, cota regular do organizador, resíduo zero/positivo, teto de 18 dígitos, Sem premiação, entradas e estados inválidos, histórico, paginação com horários iguais, sessão/isolamento, CSRF/revisão, concorrência cálculo/cálculo e cálculo/reabertura. Gatilhos sintéticos em apuração, parcelas, classificações, ponteiro e histórico comprovam rollback integral, incluindo restauração da validade anterior.
 
 Os 36 testes de interface cobrem conversão/formatação exata, validações, bloqueios, declaração/revisão, transporte e cabeçalhos, demonstrativo, histórico/paginação, versões incompatíveis, Sem premiação, correção, 401/404, resultados malformados, conflito e perda de resposta, preservação de campos e descarte de resultados após sair da tela. Não são prova isolada da integração entre aplicações; esta usa o smoke real acima.
+
+A integração concluiu nove casos core, quatro public, dez participation, sete payments, cinco cancellation, quatro conference, três versions, quatro payout, três results e três payout-history. Os dez jobs passaram e removeram cada um seus cinco contêineres, três redes e dois volumes. A inspeção visual das capturas de revisão, demonstrativo vigente e histórico a 390 px confirmou legibilidade e ausência de rolagem horizontal. Trace de rede permanece desativado nas jornadas com segredos de recibo; relatórios e capturas sintéticas são retidos por 30 dias.
+
+A correção real alterou resultado e valor, preservou o cálculo anterior, invalidou a vigente por reabertura e produziu nova apuração sobre composição versão dois. O teste de perda de resposta grava no servidor antes de interromper a resposta no navegador e confirma um único POST/apuração após recarregar.
 
 ## Rastreabilidade dos critérios
 
