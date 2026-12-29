@@ -134,7 +134,7 @@ A interface seleciona/revisa os jogos, gera UUID v4 e segredo de 32 bytes com We
 
 PNG e resumo usam o snapshot original; após gerar a imagem, a página atualiza as condições para o link do WhatsApp usar o contato público atual. O encaminhamento é manual. Outra aba sem as credenciais não tem portal por e-mail. Fazer outro envio remove a recuperação anterior após orientar a guardar imagem/ID. Trace de rede é desativado nos testes de recibo, preservando capturas/PNGs sintéticos e relatório por 30 dias.
 
-Divergências são aceitas e persistidas como sinalização. Conferência e API de cancelamento são implementadas na TB-US-006 abaixo; interface geral de cancelamentos é implementada na TB-US-007. Composição é implementada na TB-US-008; apuração/rateio seguem na TB-US-009. O registro da TB-US-005 preserva as evidências de compatibilidade por fixtures desse recorte anterior.
+Divergências são aceitas e persistidas como sinalização. Conferência e API de cancelamento são implementadas na TB-US-006 abaixo; interface geral de cancelamentos é implementada na TB-US-007. Composição é implementada na TB-US-008; apuração/rateio estão implementados na TB-US-009. O registro da TB-US-005 preserva as evidências de compatibilidade por fixtures desse recorte anterior.
 
 ### Recorte implementado na TB-US-006
 
@@ -156,7 +156,7 @@ O detalhe privado agora permite cancelamento geral de PENDING e CONFIRMED em con
 
 Conflito ou resposta incerta conserva o motivo e bloqueia nova escrita até recarregar, desmarcar a declaração e revisar novamente. Nenhuma ação é repetida automaticamente. Comprovantes cancelados e conferência FINALIZED não oferecem cancelamento; a API mantém os bloqueios autoritativos existentes. A troca de comprovante descarta o formulário anterior.
 
-Reutiliza a API integrada na TB-US-006, sem nova operação, schema, migração ou imagem de backend/infraestrutura. O servidor preserva resumo/PNG original e demais comprovantes, grava histórico e libera somente as reservas canceladas. A interface orienta novo envio para correção apenas enquanto aberto e devolução manual. A composição e os cálculos efetivos de elegibilidade/rateio serão implementados e validados nas TB-US-008/TB-US-009, desconsiderando CANCELLED.
+Reutiliza a API integrada na TB-US-006, sem nova operação, schema, migração ou imagem de backend/infraestrutura. O servidor preserva resumo/PNG original e demais comprovantes, grava histórico e libera somente as reservas canceladas. A interface orienta novo envio para correção apenas enquanto aberto e devolução manual. A composição e os cálculos efetivos de elegibilidade/rateio estão implementados e validados nas TB-US-008/TB-US-009, desconsiderando CANCELLED.
 
 ## Conferência e cancelamento
 
@@ -191,7 +191,7 @@ Finalização/reabertura e duas consultas privadas de composição seguem os con
 
 Finalizar exige CLOSED/CHECKING e ausência de PENDING. ENTRIES_NOT_CLOSED orienta encerrar os envios; PENDING_PARTICIPATIONS orienta resolver os comprovantes na lista privada. Sob lock, copia membros elegíveis, todos os comprovantes confirmados/cancelados e seus jogos originais nas tabelas de composição, grava CONFERENCE_FINALIZED e atualiza estado, contador, ponteiro e revisão juntos. Cancelados explicam exclusões, sem gerar membros/pesos. weightInGames soma jogos confirmados do e-mail, e a regra de rateio é congelada separadamente. Composição vazia/sem confirmados é permitida, sem produzir apuração.
 
-As consultas leem exclusivamente as tabelas de snapshot. Lista por versão decrescente, padrão 20/máximo 100, com cursor vinculado ao proprietário/bolão. Consulta de versão inexistente retorna 404. Reabrir grava CONFERENCE_REOPENED, invalida somente a apuração CURRENT preservando seus valores/parcelas, limpa ponteiros vigentes e mantém CLOSED e contador. A invalidação usa fixture MariaDB representativa, pois criar/calcular a apuração será TB-US-009.
+As consultas leem exclusivamente as tabelas de snapshot. Lista por versão decrescente, padrão 20/máximo 100, com cursor vinculado ao proprietário/bolão. Consulta de versão inexistente retorna 404. Reabrir grava CONFERENCE_REOPENED, invalida somente a apuração CURRENT preservando seus valores/parcelas, limpa ponteiros vigentes e mantém CLOSED e contador. Na validação original da TB-US-008, a invalidação usou fixture MariaDB representativa. A TB-US-009 acrescenta criação/cálculo e valida a invalidação com apuração real.
 
 Transações e revisão compartilham o lock de pagamentos/cancelamentos. O primeiro commit prevalece; a outra ação exige recarga/revisão. Prazo é reavaliado após espera: se a ação materializa encerramento automático, confirma somente o evento SYSTEM e devolve STALE_VERSION para revisão antes da ação. Falhas nas tabelas de snapshot, histórico, invalidação ou ponteiros desfazem toda a operação pedida.
 
@@ -248,11 +248,23 @@ Recursos de um agregado devem ser consultados no mesmo snapshot lógico de leitu
 
 Verificações relacionadas: TEC-001 a TEC-006, TEC-008 e TEC-009. Os 68 cenários e dez verificações existentes não são declarados executados por esta documentação.
 
+## Recorte implementado na TB-US-009
+
+As três operações privadas de apuração completam 22 operações de domínio e 31 incluindo acesso. Sem nova migração/tabela/dependência. POST exige sessão, propriedade, Origin exata, CSRF e revisão; mantém JSON até 64 KiB e 60/minuto/IP/rota. Conferência FINALIZED, composição vigente e modalidade coincidente são revalidadas sob o lock compartilhado do agregado. Sem elegíveis, bloquear. Classificações leem somente jogos incluídos do snapshot; membros/pesos e regra também são congelados.
+
+Mega-Sena aceita seis dezenas distintas de 1–60, Lotofácil quinze de 1–25 e Quina cinco de 1–80. As faixas aprovadas produzem prizeTier; jogos confirmados abaixo da faixa têm null. Havendo premiados, exigir valor positivo. Sem premiados, zero/omissão produz NO_PRIZE e todas as parcelas/resíduo zero; valor positivo incompatível retorna 422 NO_PRIZE_VALUE_CONFLICT, incluído no catálogo de erros.
+
+totalPrizeCents e saídas monetárias são strings inteiras canônicas de até 18 dígitos. BigInt calcula divisão inteira para baixo e resíduo. Participante/e-mail elegível pesa um na regra igual e seus jogos confirmados na proporcional. Todos compartilham, inclusive autores sem jogo premiado. Organizador participante integra uma única cota regular, com resíduo destacado separadamente. O algoritmo persistido é integer-floor-v1.
+
+Cada gravação válida produz outro ID. A anterior CURRENT torna-se SUPERSEDED com referência ao sucessor e horário, preservando inputs/outputs. Apuração, parcelas, classificações, histórico APPORTIONMENT_CREATED, ponteiro e revisão são atômicos. Falha reverte inclusive a validade anterior. Reabertura usa a invalidação já existente e preserva os cálculos; nova finalização exige nova compositionVersion. Concorrência usa a primeira gravação válida, com STALE_VERSION para a outra.
+
+GETs usam snapshots persistidos sem recalcular. Lista por created_at/id decrescentes, inclusive empates de horário, cursor vinculado ao proprietário/bolão, padrão 20/máximo 100. Consulta informa a validade atual, preservando composição, resultado, valores, pesos, parcelas e classificações originais. X-Pool-Revision corresponde à mesma transação dos dados. A vigente é identificada por validade/ponteiro; a ordem com timestamp igual não indica sucessão de correções.
+
+Na tela, dezenas e reais com vírgula decimal são informados manualmente. Conversão e formatação usam inteiros exatos. Declaração manual e revisão precedem a confirmação, mostrando composição, resultado, valor, regra e apuração a substituir. Demonstrativo distingue vigente/substituída/invalidada e mostra parcelas, classificações e resíduo, com link para a composição original. Leituras/paginação exigem revisões iguais. Conflito ou resposta incerta bloqueia escritas até recarga, preserva campos e limpa declarações; não há repetição automática, polling ou armazenamento privado. Pagamento e comunicação permanecem manuais.
+
 ## Próximo trabalho técnico
 
-Após revisão/integração da TB-US-008, seguir para TB-US-009: resultado, classificação de premiação e rateio sobre a composição vigente, preservando cálculos anteriores e invalidação por reabertura.
-
-DDL/dbmate, execução local, código/coverage, publicação privada, acesso, configuração, abertura e participação/PNG já possuem entregas e evidências nos respectivos registros. O contrato completo continua sendo referência para os comportamentos ainda pendentes; a conclusão global dos habilitadores depende também da regressão restante, revisão cruzada e preparação operacional. E-mail de produção e implantação/recuperação permanecem nas suas frentes.
+Após revisão/integração da TB-US-009, verificar os critérios remanescentes dos seis habilitadores e a rastreabilidade da matriz de cenários. A implementação de todas as operações de referência não encerra automaticamente regressão global, revisão cruzada, e-mail de produção ou preparação operacional.
 
 ## Referências
 
