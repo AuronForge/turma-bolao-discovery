@@ -8,7 +8,7 @@ Alterações de documentação são propostas em branch própria e submetidas po
 
 ## Estado do trabalho
 
-Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação foi integrado em develop e acesso/recuperação foi integrado em develop. A configuração dos bolões (TB-US-003) foi integrada em develop por merge commit. A TB-US-004 foi integrada por merge commit. A TB-US-005 foi integrada por merge commit. A TB-US-006 foi integrada por merge commit. A TB-US-007 implementa a interface geral de cancelamentos pendentes/confirmados, com motivo e revisão explícita; seus PRs/evidências estão no registro da entrega. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
+Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resolvidas. A base de schema e ambiente local foi integrada em develop; cadastro/ativação foi integrado em develop e acesso/recuperação foi integrado em develop. A configuração dos bolões (TB-US-003) foi integrada em develop por merge commit. A TB-US-004 foi integrada por merge commit. A TB-US-005 foi integrada por merge commit. A TB-US-006 foi integrada por merge commit. A TB-US-007 foi integrada por merge commit. A TB-US-008 implementa finalização/reabertura da conferência e composições versionadas; seus PRs/evidências estão no registro da entrega. O [registro da TB-US-001](docs/entregas/tb-us-001.md) distingue verificações concluídas, evidências de integração e trabalho seguinte. Os 68 cenários funcionais e dez verificações técnicas continuam sendo a matriz de referência; não representam, em conjunto, testes executados.
 
 ## Documentos
 
@@ -27,6 +27,7 @@ Consolidação v1.0 e contratos incorporados pelo PR #13. P01 a P05 estão resol
 | [Registro da TB-US-005](docs/entregas/tb-us-005.md) | Participação sem login, recuperação, PNG e evidências |
 | [Registro da TB-US-006](docs/entregas/tb-us-006.md) | Conferência privada, pagamentos, divergências e evidências |
 | [Registro da TB-US-007](docs/entregas/tb-us-007.md) | Cancelamento geral com revisão, histórico e evidências |
+| [Registro da TB-US-008](docs/entregas/tb-us-008.md) | Finalização/reabertura, snapshots e versões da composição |
 | [Registro da TB-US-004](docs/entregas/tb-us-004.md) | Abertura, página pública, avisos e encerramento definitivo |
 | [Registro da TB-US-003](docs/entregas/tb-us-003.md) | Configuração, histórico, isolamento e concorrência dos bolões |
 | [Registro da TB-US-002](docs/entregas/tb-us-002.md) | Login, sessão, recuperação e evidências da segunda jornada |
@@ -53,4 +54,4 @@ O prazo de pagamento fica fixo após a abertura. O prazo de envios pode ser pror
 
 ## Próximo trabalho
 
-Revisar e integrar a TB-US-007: [frontend #7](https://github.com/AuronForge/turma-bolao-frontend/pull/7) e [E2E #7](https://github.com/AuronForge/turma-bolao-e2e/pull/7). O [registro da entrega](docs/entregas/tb-us-007.md) delimita escopo e evidências. TB-US-001 a TB-US-006 já foram integradas por merge commit. A API de cancelamento integrada na TB-US-006 é reutilizada, sem novo PR de backend/infraestrutura. Depois, seguir para TB-US-008: finalização/reabertura da conferência e composição. Apuração/rateio e operação de homologação/produção continuam no backlog.
+Revisar e integrar a TB-US-008: [backend #10](https://github.com/AuronForge/turma-bolao-backend/pull/10), [frontend #8](https://github.com/AuronForge/turma-bolao-frontend/pull/8) e [E2E #8](https://github.com/AuronForge/turma-bolao-e2e/pull/8). O [registro da entrega](docs/entregas/tb-us-008.md) delimita escopo e evidências. TB-US-001 a TB-US-007 já foram integradas por merge commit. Depois, seguir para TB-US-009: resultado, classificação da premiação e rateio. E-mail de produção, regressão completa e operação de homologação/produção continuam no backlog.

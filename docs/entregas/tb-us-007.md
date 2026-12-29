@@ -1,6 +1,6 @@
 # TB-US-007 — Cancelamento geral de comprovantes
 
-Situação em 28/12/2026: implementado e validado nos PRs para develop, com documentação em PR para main. Sujeito à revisão e integração por merge commit. Não representa implantação de homologação/produção nem conclusão do MVP.
+Situação em 28/12/2026: integrado por merge commit em develop, com documentação em main pelo discovery #20. Não representa implantação de homologação/produção nem conclusão do MVP.
 
 ## Entregas
 
@@ -12,6 +12,8 @@ Situação em 28/12/2026: implementado e validado nos PRs para develop, com docu
 A [TB-US-006](tb-us-006.md) foi integrada por merge commit nos quatro repositórios. O backend #9 (`4487ed47c7ae970950eac177600f395f5f232917`), frontend #6 (`1744ad27828b3d12c19a9e7b1964a207ddc5e08d`), E2E #6 (`4b888e3cfc786c2df2cc9caf8f062be830450e87`) e discovery #19 (`6e1d1942b7e24816a76aecbd4cf38eecfa192d99`) contêm os heads revisados e dois pais. A planilha de acompanhamento já registrou sua conclusão.
 
 A API de cancelamento foi antecipada na TB-US-006 e é reutilizada. Não há novo PR de backend/infraestrutura, operação OpenAPI, schema, dependência ou migração. Permanecem 15 das 22 operações de domínio implementadas, além das nove de acesso.
+
+Merges da TB-US-007 confirmados: frontend #7 (`f913f276303d3a7e614f239cec9ffa2f9a0f8c10`), E2E #7 (`a46a2a3cbc8022be18b825378a2f9cad21e34c0b`) e discovery #20 (`e8ae7dde75a884162f23d36a637143a528cd9e29`), todos com dois pais e o head revisado. A planilha já registrou a conclusão. Evidências abaixo descrevem esse recorte histórico; a [TB-US-008](tb-us-008.md) registra o trabalho subsequente.
 
 ## Comportamentos e limites
 
@@ -69,6 +71,6 @@ A combinação está em [.ci/images.json](https://github.com/AuronForge/turma-bo
 
 ## Acompanhamento e continuidade
 
-A mesma planilha de acompanhamento registra a TB-US-007 como Em revisão, sem contabilizar seus cinco pontos propostos como entregues antes dos merges. Os pontos e o agrupamento em épicos permanecem propostas para validação.
+Após os merges, a mesma planilha registra a TB-US-007 como Concluído, com seus cinco pontos propostos entregues e totais recalculados. Os pontos e o agrupamento em épicos permanecem propostas para validação.
 
-Após revisão e integração por merge commit, seguir para TB-US-008: finalização/reabertura da conferência e composição versionada. Apuração/rateio, e-mail de produção, regressão completa e preparação operacional continuam no backlog. Nenhum ambiente foi implantado por esta entrega.
+Após a integração, a TB-US-008 implementa finalização/reabertura da conferência e composição versionada. Apuração/rateio, e-mail de produção, regressão completa e preparação operacional continuam no backlog. Nenhum ambiente foi implantado por esta entrega.
