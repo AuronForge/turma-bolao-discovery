@@ -61,3 +61,4 @@ Revisar e integrar a TB-US-008: [backend #10](https://github.com/AuronForge/turm
 - [Revisão dos seis habilitadores](docs/entregas/revisao-habilitadores-2026-12-28.md): critérios, evidências, pendências e encaminhamentos.
 
 - [TB-EN-005 — Perfis e qualificação E2E](docs/entregas/tb-en-005.md): rastreabilidade, controles de destino, instabilidade e recibo da combinação.
+- [TB-EN-005 — Recuperação SMTP e comunicação manual](docs/entregas/tb-en-005-recuperacao-smtp-comunicacao.md): dois cenários integrados adicionais e atualização dos merges.

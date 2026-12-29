@@ -12,13 +12,13 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 
 ## Andamento do refinamento técnico
 
-| Item | Situação documental em 28/12/2026 | Material |
+| Item | Situação documental em 29/12/2026 | Material |
 | --- | --- | --- |
 | TB-EN-001 | Contratos e modelos incorporados no discovery; schema inicial integrado em develop por backend #3. Validação das regras em runtime evolui por história | [Backend #3](https://github.com/AuronForge/turma-bolao-backend/pull/3), [contrato de acesso](api/acesso-organizador.md), [domínio](api/dominio-mvp.md) |
-| TB-EN-002 | Base, gateway e overlay integrados em infra #2/#3; critérios de execução demonstrados, encerramento em revisão na auditoria dos habilitadores | [Infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) |
+| TB-EN-002 | Concluído: base, gateway e overlay integrados em infra #2/#3; encerramento formal incorporado no discovery #23 | [Infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) |
 | TB-EN-003 | Captura SMTP de teste integrada; serviço e validação de produção pendentes | [Revisão dos habilitadores](entregas/revisao-habilitadores-2026-12-28.md) |
-| TB-EN-004 | Checks e imagens integrados; gate de schema/API proposto no backend #12. Proteções e demais critérios ainda pendentes | [Revisão dos habilitadores](entregas/revisao-habilitadores-2026-12-28.md) |
-| TB-EN-005 | 52 casos lógicos Chromium integrados; perfis, 78 destinos e gates propostos no E2E #10, com cinco coberturas parciais e homologação real pendente | [Revisão dos habilitadores](entregas/revisao-habilitadores-2026-12-28.md) |
+| TB-EN-004 | Checks/imagens e gate de schema/API incorporados pelo backend #12. Proteções e controles de promoção ainda pendentes | [Revisão dos habilitadores](entregas/revisao-habilitadores-2026-12-28.md) |
+| TB-EN-005 | Perfis, 78 destinos e gates incorporados no E2E #10. E2E #11 propõe recuperação SMTP/comunicação manual: 54 casos isolados e três coberturas parciais restantes, com homologação real pendente | [Recuperação SMTP e comunicação manual](entregas/tb-en-005-recuperacao-smtp-comunicacao.md) |
 | TB-EN-006 | Preparação de homologação/produção, backup e recuperação ainda não implementada | [Revisão dos habilitadores](entregas/revisao-habilitadores-2026-12-28.md) |
 | TB-US-001 | Cadastro/ativação/reenvio integrados em develop por merge commit, com testes individuais e três cenários de integração aprovados | [PRs e evidências](entregas/tb-us-001.md) |
 | TB-US-002 | Login, sessão, saída e recuperação integrados em develop por merge commit, com testes individuais e seis cenários integrados aprovados | [PRs e evidências](entregas/tb-us-002.md) e [contrato de acesso](api/acesso-organizador.md) |

@@ -63,10 +63,10 @@ As listas detalhadas permanecem em [Refinamento técnico posterior](jornadas-mvp
 
 As nove histórias funcionais estão integradas por merge commit. A [revisão dos seis habilitadores](entregas/revisao-habilitadores-2026-12-28.md) separa critérios demonstrados e pendências por item.
 
-1. Revisar o encerramento formal do TB-EN-002: Compose/gateway/TLS, isolamento e execução integrada já têm evidências dos PRs incorporados.
-2. Revisar o backend #12 no TB-EN-004: publicação de imagem passa a aguardar schema e API. A prova negativa deve bloquear a imagem; o estado final não contém migração de teste. O item completo permanece em andamento.
-3. Completar revisão cruzada de contratos/modelo e resolver as coberturas parciais do mapeamento dos 68 cenários/dez verificações proposto no E2E #10. Os 31 endpoints estão registrados e 52 casos de navegador passaram, mas essas contagens não certificam conformidade completa de schema nem a matriz inteira.
-4. Revisar os perfis Chromium/Firefox/WebKit/móvel, bloqueio por instabilidade e smoke separado de produção propostos no E2E #10; executar a homologação real após provisionamento e resolver as cinco coberturas parciais no TB-EN-005; aplicar/validar proteções e permissões dos repositórios no TB-EN-004.
+1. TB-EN-002 concluído pelo discovery #23. Backend #12 incorporou o gate de schema/API e E2E #10 incorporou os perfis, rastreabilidade e qualificação. Esses merges foram confirmados por merge commit.
+2. Revisar o [pacote E2E #11](entregas/tb-en-005-recuperacao-smtp-comunicacao.md): falha real de SMTP com reenvio pela tela e comunicação manual na apuração. A combinação do PR seleciona 110 execuções isoladas.
+3. Completar a revisão cruzada de contratos/modelo e a conformidade integral OpenAPI (TEC-009). A presença de 31 endpoints e os destinos do inventário não certificam todos os schemas.
+4. Resolver a comparação dos campos do PNG rasterizado (E2E-023), executar a captura e o controle de acesso na homologação real (TEC-010) após provisionamento e validar proteções/permissões e controles de promoção no TB-EN-004.
 5. Definir serviço/remetente de e-mail de produção e validar sua configuração no TB-EN-003. Servidor, endereços dos ambientes, políticas Access, runner, credenciais, cópias/alertas e testes medidos de recuperação permanecem no TB-EN-006.
 
 Nenhum ambiente foi implantado por esta revisão. Encerrar uma história funcional não encerra os habilitadores nem autoriza promover uma combinação sem os gates e a validação do ambiente.
