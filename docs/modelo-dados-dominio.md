@@ -2,6 +2,8 @@
 
 Data: 27/12/2026. Proposta técnica de TB-EN-001 para TB-US-003 a TB-US-009. Não é migração aplicada ou DDL executável.
 
+A [revisão cruzada de 29/12/2026](entregas/tb-en-001-revisao-modelo-consistencia.md) verifica as 23 tabelas e as nove jornadas contra o runtime. O backend #14 corrige a visibilidade após autorização com READ COMMITTED por transação, mantendo o bloqueio do bolão antes de ler ou alterar seus filhos. O encerramento técnico está em revisão até a integração dos PRs do pacote.
+
 Referências: [jornadas](jornadas-mvp.md), [contrato de domínio](api/dominio-mvp.md), [OpenAPI](api/openapi-dominio.json) e [modelo de acesso](modelo-dados-acesso.md).
 
 ## Convenções e isolamento
@@ -223,3 +225,4 @@ O DDL, ferramenta de migração, regras de serialização JSON, instrumentação
 - [MariaDB — FOR UPDATE](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/for-update): locks dentro de transação.
 - [Modelo de acesso](modelo-dados-acesso.md): conta, sessões e convenções de integridade.
 - [Contrato de domínio](api/dominio-mvp.md): transporte, erros, precisão e revisões.
+

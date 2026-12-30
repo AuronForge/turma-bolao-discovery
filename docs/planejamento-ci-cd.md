@@ -130,7 +130,7 @@ A promoção continua utilizando as mesmas imagens aprovadas em homologação, p
 
 O repositório de discovery mantém seu processo de documentação em branch própria com PR para `main`, conforme [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-O método de merge commit está aprovado. Proteções, permissões, nomes dos checks e a configuração das opções de merge serão detalhados na implementação. Esta decisão registra a política; não cria branches ou configura proteções nos repositórios de implementação nesta etapa.
+As proteções foram aplicadas e verificadas em 30/12/2026, conforme o registro abaixo. Os cinco repositórios permitem somente merge commit. A promoção dos ambientes continua pendente.
 
 ## Orquestração e execução aprovadas
 
@@ -402,7 +402,7 @@ Os nomes dos workflows, as permissões, o detalhamento dos eventos e as ferramen
 | Produção | Acionamento manual após incorporação à main e verificações aprovadas | Promoção dos artefatos homologados e smoke |
 | Correção urgente | `hotfix/<ID>-<descricao>` a partir de `main`, com PRs para `main` e `develop` | Validações e incorporação por merge commit nos dois destinos |
 
-O fluxo de branches, o uso de merge commit em todos os PRs de implementação e o acionamento manual de homologação e produção estão aprovados. Os eventos específicos dos workflows, as proteções, as permissões e os comandos e configurações dos checks continuam em refinamento.
+O fluxo de branches, o uso de merge commit em todos os PRs de implementação e o acionamento manual de homologação e produção estão aprovados. Os checks e as proteções estão configurados conforme o registro abaixo. A implantação e os controles de promoção permanecem pendentes.
 
 ## Pontos a fechar
 
@@ -413,7 +413,7 @@ O [backlog inicial do MVP](backlog-mvp.md) encaminha estes itens principalmente 
 - Instrumentação de cobertura, escopo de arquivos e eventuais exclusões justificadas, respeitando o mínimo aprovado de 85% em cada métrica.
 - Perfis de emulação móvel e seleção dos cenários por projeto, paralelismo e configuração da retenção de 30 dias das evidências; matriz de navegadores e política de até uma repetição para diagnóstico com bloqueio de testes instáveis em homologação aprovadas.
 - Autenticação e permissões de publicação/download no GHCR, acesso entre repositórios, nomes/tags dos pacotes e retenção; GHCR privado e promoção das mesmas imagens já estão escolhidos.
-- Planos e recursos disponíveis para repositórios privados, proteções e aprovações.
+- Concluir os controles de promoção e a configuração dos ambientes. Proteções ativas em repositórios privados verificadas em 30/12/2026; zero aprovações externas obrigatórias no fluxo atual de conta única.
 - Destinatário e mecanismo dos alertas por e-mail, implementação e periodicidade da detecção e critérios técnicos de validade das cópias; condições de alerta aprovadas: falha de backup, ausência de cópia válida nas últimas 24 horas e reprovação de teste de recuperação.
 - Procedimentos de migração, horário e ferramenta das cópias, caminhos e volumes no servidor, implementação da expiração, validação e tratamento de falhas dos backups, procedimentos de restabelecimento do serviço e critérios de compatibilidade entre versões. Aprovados para o MVP: RPO de até 24 horas, RTO de até 24 horas após a identificação do incidente, armazenamento somente no servidor, backup automático diário, cópia adicional antes de migrações que alterem o banco, retenção de 7 dias e validação da recuperação por testes antes da primeira publicação em produção, mensalmente em ambiente isolado e após mudanças no processo de backup ou restauração. Evolução do RPO para até 15 minutos em EVOL-004 e estudo de custos de armazenamento externo na próxima versão em EVOL-005. Recuperação manual após falha no smoke de produção aprovada.
 - Configuração e permissões do runner local de publicação, detalhamento da implantação no servidor e futura migração de hospedagem.
@@ -424,8 +424,36 @@ As jornadas e a matriz candidata estão em [jornadas-mvp.md](jornadas-mvp.md) e 
 
 O backend #12 propõe usar schema.yml por workflow_call dentro de API, no mesmo commit, e publicar a imagem apenas após sucesso de schema e verify. O schema conserva execução manual isolada e deixa de ter um segundo gatilho de PR. O job emitido é `schema / schema`; verify e image preservam seus nomes. A prova negativa e a positiva estão no registro da revisão.
 
-Essa alteração cobre o gate do backend, preservando runners hospedados, permissões mínimas e bloqueio de publicação por forks. Não implementa implantação de ambientes nem encerra o TB-EN-004. Os quatro repositórios de implementação apresentaram develop sem proteção e as opções de squash/rebase ainda habilitadas na leitura dos metadados de repositórios e branches. Aplicação e verificação das proteções, permissões e recursos do plano continuam pendentes; os merges executados no projeto mantiveram dois pais conforme a política aprovada.
+Essa alteração cobre o gate do backend, preservando runners hospedados, permissões mínimas e bloqueio de publicação por forks. Não implementa implantação de ambientes nem encerra o TB-EN-004. Na revisão anterior, develop estava sem proteção e squash/rebase estavam habilitados. Essa pendência foi resolvida em 30/12/2026, conforme o registro abaixo; os controles de promoção continuam pendentes.
 
 ## Preparação da qualificação E2E — TB-EN-005
 
 O E2E #10 propõe cinco perfis, mapeamento dos 68 cenários/dez verificações e seleção distinta de testes com escrita e smoke de produção apenas com GETs. O CI qualifica somente pilhas isoladas; homologação real exige origem, Access/TLS e marcador do gateway antes das escritas. O recibo bloqueia resultados ausentes, falhos, ignorados, instáveis ou de combinações diferentes. Não autoriza deploy nem certifica ambiente real. Evidências, comandos e cinco coberturas parciais constam no [registro do pacote](entregas/tb-en-005.md).
+
+## Proteções de branches aplicadas — TB-EN-004 — 30/12/2026
+
+As regras abaixo foram salvas no GitHub e relidas pela API. Todos os repositórios permanecem privados. São exigidos PR, resolução das conversas e merge commit; exclusão e force push são bloqueados. Não há atores de bypass, inclusive para a conta administradora atual. Histórico linear permanece desabilitado para permitir merge commits. Squash e rebase também foram desabilitados nas opções gerais dos cinco repositórios.
+
+| Repositório | Branches abrangidas | Checks obrigatórios (GitHub Actions) | Regra ativa |
+| --- | --- | --- | --- |
+| backend | `main`, `develop`, `release/**/*` | `verify`, `schema / schema` | [30899378](https://github.com/AuronForge/turma-bolao-backend/rules/30899378) |
+| frontend | `main`, `develop`, `release/**/*` | `verify` | [30899853](https://github.com/AuronForge/turma-bolao-frontend/rules/30899853) |
+| infra | `main`, `develop`, `release/**/*` | `local` | [30899999](https://github.com/AuronForge/turma-bolao-infra/rules/30899999) |
+| e2e | `main`, `develop`, `release/**/*` | `checks`, `qualification` | [30900124](https://github.com/AuronForge/turma-bolao-e2e/rules/30900124) |
+| discovery | `main` | Sem workflow de CI; PR e conversas obrigatórios | [30900226](https://github.com/AuronForge/turma-bolao-discovery/rules/30900226) |
+
+Os checks exigem branch atualizada com a base e não há dispensa na criação de branches. A criação de uma release deve partir de um commit elegível com os checks exigidos; não se autoriza bypass para criá-la. A cobertura mínima de 85% em cada métrica continua aplicada pelo verify de frontend/backend.
+
+O fluxo permanece feature/* → develop → release/* → main, com hotfix/* → main e develop. As regras atuam no destino: não restringem automaticamente o nome da branch de origem nem implementam deploy. A verificação de origem e a promoção por digest permanecem no escopo dos controles de entrega.
+
+São exigidas zero aprovações externas porque os PRs atuais são criados e operados pela mesma conta; isso não constitui revisão independente. A aprovação do responsável continua no processo do projeto. A inclusão de um segundo revisor permite elevar essa exigência posteriormente, por decisão explícita.
+
+Os filtros de pull_request foram ampliados para incluir `release/**`, preservando jobs, permissões e comandos existentes. Mudanças pendentes de merge: [backend #14](https://github.com/AuronForge/turma-bolao-backend/pull/14), [frontend #10](https://github.com/AuronForge/turma-bolao-frontend/pull/10), [infra #4](https://github.com/AuronForge/turma-bolao-infra/pull/4) e [E2E #14](https://github.com/AuronForge/turma-bolao-e2e/pull/14). Backend e E2E reutilizam os PRs abertos. O registro integra o [discovery #28](https://github.com/AuronForge/turma-bolao-discovery/pull/28).
+
+Validação desta alteração: leitura após gravação dos cinco rulesets e das opções gerais, sem bypass e somente merge commit; leitura dos quatro workflows confirmou alteração apenas no filtro de destino. Não foram executados pushes destrutivos para testar bloqueios. As execuções de CI acionadas pelos PRs precisam concluir; iniciar uma execução não comprova aprovação. O TB-EN-004 segue Em andamento, sem crédito parcial: implantação dos controles de promoção permanece pendente. Total mantido em 73/112 SP.
+
+### Impedimento do CI após a configuração
+
+Na consulta de 30/12/2026, os checks dos quatro PRs de implementação terminaram com falha. A [execução Frontend 52772226984](https://github.com/AuronForge/turma-bolao-frontend/actions/runs/52772226984) informa que o job verify não iniciou porque pagamentos recentes da conta falharam ou o limite de gastos precisa ser aumentado. A mensagem solicita verificar Billing & plans; não identifica qual dessas duas condições se aplica.
+
+É necessário regularizar a cobrança/limite do GitHub Actions antes de executar novamente os checks e integrar os ajustes de CI. Nenhum plano, limite, pagamento, bypass ou exigência de check foi alterado para contornar o bloqueio. As proteções permanecem ativas e o merge permanece bloqueado. A planilha mantém o TB-EN-004 Em andamento e 73/112 SP.

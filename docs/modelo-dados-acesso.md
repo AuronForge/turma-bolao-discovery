@@ -2,6 +2,8 @@
 
 Data: 27/12/2026. Proposta técnica de TB-EN-001 para TB-US-001/TB-US-002; não é migração executável nem modelo completo do MVP.
 
+A [revisão cruzada de 29/12/2026](entregas/tb-en-001-revisao-modelo-consistencia.md) confronta este modelo com o DDL, runtime e consumidores das nove jornadas. O backend #14 propõe READ COMMITTED por transação com os mesmos locks, além de revalidar prazos e limites após adquirir seus recursos. O encerramento do habilitador depende da revisão e integração desse pacote.
+
 Fontes: [contrato de acesso](api/acesso-organizador.md), [OpenAPI](api/openapi-acesso.json), [jornadas](jornadas-mvp.md) e [backlog](backlog-mvp.md).
 
 ## Convenções propostas
@@ -172,3 +174,4 @@ Esses agregados estão detalhados na proposta complementar de [modelo do domíni
 
 - [MariaDB — Foreign Keys](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys): integridade referencial em InnoDB.
 - [MariaDB — START TRANSACTION](https://mariadb.com/docs/server/reference/sql-statements/transactions/start-transaction): unidades de commit/rollback.
+
