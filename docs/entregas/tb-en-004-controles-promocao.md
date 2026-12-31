@@ -1,6 +1,6 @@
 # TB-EN-004 — Controles de CI e elegibilidade de promoção
 
-Data: 31/12/2026. Situação: **Bloqueado para encerramento pelo CI E2E**, apesar de o pacote de controles estar implementado e em revisão. Não houve deploy nem homologação de ambiente real.
+Data: 31/12/2026. Situação: **Concluído**, após aprovação do responsável, integração por merge commit e conferência dos quatro CIs pós-merge. Não houve deploy nem homologação de ambiente real.
 
 ## Critérios e implementação
 
@@ -49,7 +49,7 @@ O TB-EN-003 permanece responsável pela instalação da chave Brevo e pela valid
 
 ## Contabilização
 
-O acompanhamento registra o TB-EN-004 como **Bloqueado**, com seus cinco pontos ainda não entregues. Mantém **81/112 SP (72,3%)**. Após aprovação/integração e conferência das esteiras, o encerramento proposto elevará o total a **86/112 SP (76,8%)**. Não há crédito parcial nem encerramento automático dos TB-EN-003/005/006.
+O acompanhamento registra o TB-EN-004 como **Concluído**, com seus cinco pontos entregues. O total passa a **86/112 SP (76,8%)**, com 12 dos 15 itens concluídos. TB-EN-003/005 permanecem Em andamento e TB-EN-006 A fazer. O fechamento não certifica homologação ou produção reais.
 
 ## Prova de bloqueio e revisão final do fluxo
 
@@ -59,8 +59,25 @@ A política final exige exatamente feature → develop → release → main e ho
 
 Na conferência do pacote final, backend aprovou schema, 369 testes, build e imagem; frontend aprovou 189 testes, build e imagem; infraestrutura aprovou os 27 testes/políticas, Compose, Nginx, smoke local e bundle. Os links da tabela apontam para os heads finais. A qualificação E2E deve concluir limpa antes da integração; um resultado isolado não certifica homologação remota.
 
-## Resultado final e impedimento
+## Registro do impedimento anterior
 
 A [execução final E2E 52964380243](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52964380243), no head 07a620c5eeddfc9c9f6cc2c2263da6bd264c3466 do PR #15, voltou a reprovar participação por OCR. Desta vez, o WebKit móvel não leu um UUID exato no PNG de Quina com dez jogos; o caso passou apenas na repetição e foi classificado como flaky. Os demais repositórios do pacote aprovaram seus checks e imagens.
 
-O gate permanece bloqueado. Não há encerramento do TB-EN-004, crédito dos cinco pontos, bypass ou dispensa da qualificação. A dependência do TB-EN-004 em relação ao TB-EN-005 já consta no backlog. Para fechar, é necessário corrigir a instabilidade de leitura do UUID, obter qualificação limpa e integrar os PRs. O pacote não alterou gerador de PNG, OCR, digests, tolerâncias ou testes de aplicação para obter aprovação eventual.
+Naquela execução, o gate permaneceu bloqueado. Não houve crédito dos cinco pontos, bypass ou dispensa da qualificação. A dependência do TB-EN-004 em relação ao TB-EN-005 já consta no backlog. Naquele momento, era necessário corrigir a leitura do UUID e obter qualificação limpa. O pacote inicial de política não havia alterado o leitor nem as aplicações; a correção posterior do OCR e sua qualificação estão registradas no encerramento abaixo.
+
+## Encerramento confirmado — 31/12/2026
+
+O responsável aprovou o pacote. Backend #16, frontend #11, infra #5, E2E #15 e discovery #30 estão incorporados; os cinco commits de merge possuem dois pais. Não havia outro PR aberto a integrar. Este registro apenas formaliza o resultado do pacote já aprovado, sem nova decisão de produto ou alteração de implementação.
+
+A omissão de zeros foi corrigida no leitor do E2E #15, preservando a comparação exata e as imagens das aplicações. O leitor segmenta componentes de tinta, reconhece páginas individuais e exige um único UUID completo e inequívoco em duas configurações fixas de caixa, sem receber o valor esperado. As 14 regressões anteriores e os dois PNGs das falhas passam, além dos testes negativos de páginas ausentes, caracteres desconhecidos e leituras conflitantes.
+
+| Repositório | Merge commit | CI pós-merge aprovado |
+| --- | --- | --- |
+| Backend #16 | 0fa083518d6f84cc7b9fa115ef3e049496a2f669 | [API 52976351781](https://github.com/AuronForge/turma-bolao-backend/actions/runs/52976351781) |
+| Frontend #11 | 43c2b8eaee768f32e1f45846fdac35681a363237 | [Frontend 52976358221](https://github.com/AuronForge/turma-bolao-frontend/actions/runs/52976358221) |
+| Infra #5 | 328d97b69e740cf563d294e2eaf929896b241f15 | [Local infrastructure 52976367376](https://github.com/AuronForge/turma-bolao-infra/actions/runs/52976367376) |
+| E2E #15 | e780d705372aa7b19ca37a6df14c4f9fc8a2dafc | [MVP qualification 52980546639](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52980546639) |
+
+O discovery #30 foi incorporado por 8e7f4707d9563c7e9384a83d54a3d352c3ce594a. A qualificação pós-merge confirma 110 casos em 18 suítes sem falhas, skipped ou flaky. O run anterior de PR 52978296812 também foi aprovado. O fechamento usa a combinação fixada nos recibos; não implanta ambientes nem declara homologação remota.
+
+Os controles de CI, publicação e elegibilidade estão concluídos. O uso operacional continua exigindo RELEASE_READ_TOKEN, manifesto real revisado, produtor oficial de evidência de homologação e workflow manual de deploy dependente do gate, conforme os TB-EN-005/006. Essas entregas permanecem abertas e o gate recusa produção sem seus pré-requisitos. O fechamento entrega 5 SP e mantém os demais habilitadores no estado anterior.

@@ -1,6 +1,6 @@
 # Planejamento de CI/CD
 
-Situação: as nove histórias funcionais estão integradas e possuem evidências de CI. A [revisão dos habilitadores](entregas/revisao-habilitadores-2026-12-28.md) encaminha o encerramento da base local e corrige o encadeamento de schema/API no backend #12. Publicação de ambientes, promoção, e-mail de produção e recuperação permanecem pendentes.
+Situação: TB-EN-004 concluído em 31/12/2026, com controles de fluxo, checks, publicação de imagens e gate de elegibilidade integrados e quatro CIs pós-merge aprovados. As nove histórias funcionais permanecem integradas. A [evidência de encerramento](entregas/tb-en-004-controles-promocao.md) registra os commits e resultados. E-mail real, homologação remota, implantação/promoção operacional e recuperação permanecem nos TB-EN-003/005/006.
 
 ## Contexto confirmado
 
@@ -466,6 +466,12 @@ O pacote está em revisão nos PRs backend #16, frontend #11, infra #5, E2E #15 
 
 A situação corrente do acompanhamento é 81/112 SP; o acréscimo de 5 SP do TB-EN-004 depende de aprovação, checks e integração. Os registros anteriores de bloqueio de cobrança e PRs pendentes descrevem sua consulta histórica; as execuções desta etapa devem ser conferidas nos links do pacote atual.
 
-### Bloqueio do encerramento — 31/12/2026
+### Registro do bloqueio anterior — 31/12/2026
 
 Backend #16, frontend #11 e infra #5 aprovaram as esteiras finais. O E2E #15 reprovou por leitura intermitente do UUID em PNG, inclusive na execução final 52964380243. A qualificação permanece obrigatória; o [registro do pacote](entregas/tb-en-004-controles-promocao.md) preserva as duas falhas por instabilidade. TB-EN-004 fica Bloqueado pela dependência TB-EN-005, com 81/112 SP mantidos e sem acréscimo dos cinco pontos. Corrigir o OCR e obter execução limpa é pré-requisito do encerramento.
+
+## Fechamento do TB-EN-004 — 31/12/2026
+
+Os PRs backend #16, frontend #11, infra #5, E2E #15 e discovery #30 foram aprovados e incorporados por merge commit. Os quatro CIs dos commits integrados aprovaram; o E2E 52980546639 confirmou qualificação limpa de 110 casos em 18 suítes. A correção do leitor de UUID preserva as verificações exatas e conta com 16 PNGs de regressão. O impedimento de OCR relatado acima foi resolvido pelo E2E #15.
+
+O habilitador está Concluído, com 5 SP entregues e total de 86/112 SP (76,8%). O [registro de encerramento](entregas/tb-en-004-controles-promocao.md) discrimina os resultados e as fronteiras: TB-EN-003/005 continuam Em andamento e TB-EN-006 A fazer. Não houve implantação ou homologação real, e o gate continua bloqueando promoção sem seus pré-requisitos operacionais.

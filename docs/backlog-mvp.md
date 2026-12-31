@@ -17,7 +17,7 @@ Os 68 cenários E2E e dez verificações técnicas são candidatos. Referenciá-
 | TB-EN-001 | Em revisão: matriz das nove jornadas, 23 tabelas e correções de visibilidade/prazos no backend #14. Encerramento proposto após revisão e integração do pacote | [Revisão cruzada](entregas/tb-en-001-revisao-modelo-consistencia.md) |
 | TB-EN-002 | Concluído: base, gateway e overlay integrados em infra #2/#3; encerramento formal incorporado no discovery #23 | [Infra #2](https://github.com/AuronForge/turma-bolao-infra/pull/2), [infra #3](https://github.com/AuronForge/turma-bolao-infra/pull/3) |
 | TB-EN-003 | Em andamento. Brevo Free por API transacional no backend #15, com Secret BREVO_API_KEY nas Actions. Cadastro da chave, autenticação, injeção no servidor e entrega real pendentes. Mailpit mantido nos testes | [Configuração Brevo](entregas/tb-en-003-brevo.md) |
-| TB-EN-004 | Bloqueado para encerramento: controles implementados e CI aprovado em backend/frontend/infra; E2E #15 reprovado por OCR intermitente do UUID (dependência TB-EN-005). Sem crédito de pontos | [Controles e bloqueio](entregas/tb-en-004-controles-promocao.md) |
+| TB-EN-004 | Concluído em 31/12/2026: pacote aprovado e integrado por merge commit nos cinco repositórios; quatro CIs pós-merge aprovados, incluindo 110 casos E2E limpos. Implantação operacional permanece no TB-EN-006 | [Encerramento e evidências](entregas/tb-en-004-controles-promocao.md) |
 | TB-EN-005 | Em andamento. Comparação OCR e gate OpenAPI incorporados. Matriz PR de 110 execuções em 18 pilhas, uma verificação parcial (TEC-010) e homologação real pendente. E2E #14 qualifica a correção do backend #14 | [Conformidade OpenAPI](entregas/tb-en-005-conformidade-openapi.md), [revisão cruzada](entregas/tb-en-001-revisao-modelo-consistencia.md) |
 | TB-EN-006 | Preparação de homologação/produção, backup e recuperação ainda não implementada | [Revisão dos habilitadores](entregas/revisao-habilitadores-2026-12-28.md) |
 | TB-US-001 | Cadastro/ativação/reenvio integrados em develop por merge commit, com testes individuais e três cenários de integração aprovados | [PRs e evidências](entregas/tb-us-001.md) |
@@ -135,6 +135,8 @@ A ordem é uma proposta de planejamento, sem datas de entrega ou aprovação aut
 - Verificar recursos disponíveis do plano GitHub e definir permissões, proteções e nomes dos checks conforme o fluxo aprovado com merge commit.
 
 **Critério de conclusão:** Falha de qualquer check obrigatório impede elegibilidade para publicação; smoke aguarda resultado. Imagens elegíveis são identificadas por digest e nenhuma etapa de PR utiliza o runner de deploy.
+
+**Encerramento:** confirmado em 31/12/2026 após os merges e os quatro CIs pós-merge. A dependência do TB-EN-005 foi atendida quanto ao harness, guardas, qualificação isolada e evidências de CI. A regressão em homologação real e a conexão do gate ao runner de implantação continuam nos TB-EN-005/006; produção segue bloqueada enquanto esses pré-requisitos estiverem ausentes.
 
 ### TB-EN-005 — Preparar automação E2E e evidências
 
