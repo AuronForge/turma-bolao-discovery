@@ -457,3 +457,11 @@ Validação desta alteração: leitura após gravação dos cinco rulesets e das
 Na consulta de 30/12/2026, os checks dos quatro PRs de implementação terminaram com falha. A [execução Frontend 52772226984](https://github.com/AuronForge/turma-bolao-frontend/actions/runs/52772226984) informa que o job verify não iniciou porque pagamentos recentes da conta falharam ou o limite de gastos precisa ser aumentado. A mensagem solicita verificar Billing & plans; não identifica qual dessas duas condições se aplica.
 
 É necessário regularizar a cobrança/limite do GitHub Actions antes de executar novamente os checks e integrar os ajustes de CI. Nenhum plano, limite, pagamento, bypass ou exigência de check foi alterado para contornar o bloqueio. As proteções permanecem ativas e o merge permanece bloqueado. A planilha mantém o TB-EN-004 Em andamento e 73/112 SP.
+
+## Pacote de controles de promoção — TB-EN-004 — 31/12/2026
+
+Os [controles de elegibilidade](entregas/tb-en-004-controles-promocao.md) complementam as proteções já ativas com política de origem dos PRs nos checks obrigatórios, CI dos commits incorporados e recibos de digest/commit/execução/tentativa. O gate manual e reutilizável no infra exige o manifesto revisado e, para produção, a homologação real limpa da mesma combinação. Não reconstrói imagens nem implanta ambientes.
+
+O pacote está em revisão nos PRs backend #16, frontend #11, infra #5, E2E #15 e no registro de discovery correspondente. Execução real depende do Secret RELEASE_READ_TOKEN e do produtor remoto de evidência de homologação. Instalação do runner, conexão do gate ao workflow de deploy e operação dos ambientes continuam nos TB-EN-005/006. Nenhum recibo de CI isolado autoriza produção.
+
+A situação corrente do acompanhamento é 81/112 SP; o acréscimo de 5 SP do TB-EN-004 depende de aprovação, checks e integração. Os registros anteriores de bloqueio de cobrança e PRs pendentes descrevem sua consulta histórica; as execuções desta etapa devem ser conferidas nos links do pacote atual.
