@@ -14,7 +14,7 @@ Data: 31/12/2026. Situação: **Em revisão para encerramento**, condicionada ao
 | Isolamento de executores e credenciais | PRs/builds permanecem em runners hospedados; nenhum job usa runner local ou Secret de produção. Gate operacional tem leitura e contexto restrito a main/acionamento manual |
 | Fluxo de branches e merge commit | Política de origem dentro dos jobs já obrigatórios. Rulesets ativos relidos nos cinco repositórios, sem bypass, com PR, conversas resolvidas, checks estritos e somente merge commit |
 
-A política aceita feature de história para develop/release, release versionada para main e hotfix de história para main/develop. Nomes não comprovam o ponto de criação original de uma branch; a criação continua seguindo o processo aprovado. Para elegibilidade, a API confirma a inclusão dos commits na candidata e, em produção, na main; hotfix também exige inclusão na develop.
+A política aceita feature de história para develop, develop para release, release versionada para main e hotfix de história para main/develop. Nomes não comprovam o ponto de criação original de uma branch; a criação continua seguindo o processo aprovado. Para elegibilidade, a API confirma a inclusão dos commits na candidata e, em produção, na main; hotfix também exige inclusão na develop.
 
 Os workflows passam a executar também em pushes de develop/release/hotfix. Isso confere checks ao commit realmente integrado e permite criar releases protegidas a partir de commits elegíveis, sem confundir o SHA temporário de merge de um PR com o commit que será promovido. Imagens de PR continuam úteis ao teste isolado, mas o gate operacional aceita somente recibos de push verificado.
 
@@ -22,10 +22,10 @@ Os workflows passam a executar também em pushes de develop/release/hotfix. Isso
 
 | Repositório | PR | Execução do pacote |
 | --- | --- | --- |
-| Backend | [#16](https://github.com/AuronForge/turma-bolao-backend/pull/16) | [API 52963070732](https://github.com/AuronForge/turma-bolao-backend/actions/runs/52963070732) |
-| Frontend | [#11](https://github.com/AuronForge/turma-bolao-frontend/pull/11) | [Frontend 52963087293](https://github.com/AuronForge/turma-bolao-frontend/actions/runs/52963087293) |
-| Infraestrutura | [#5](https://github.com/AuronForge/turma-bolao-infra/pull/5) | [Local infrastructure 52963116760](https://github.com/AuronForge/turma-bolao-infra/actions/runs/52963116760) |
-| E2E | [#15](https://github.com/AuronForge/turma-bolao-e2e/pull/15) | [MVP qualification 52963130981](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52963130981) |
+| Backend | [#16](https://github.com/AuronForge/turma-bolao-backend/pull/16) | [API 52964346477](https://github.com/AuronForge/turma-bolao-backend/actions/runs/52964346477) |
+| Frontend | [#11](https://github.com/AuronForge/turma-bolao-frontend/pull/11) | [Frontend 52964354816](https://github.com/AuronForge/turma-bolao-frontend/actions/runs/52964354816) |
+| Infraestrutura | [#5](https://github.com/AuronForge/turma-bolao-infra/pull/5) | [Local infrastructure 52964366193](https://github.com/AuronForge/turma-bolao-infra/actions/runs/52964366193) |
+| E2E | [#15](https://github.com/AuronForge/turma-bolao-e2e/pull/15) | [MVP qualification 52964380243](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52964380243) |
 
 Links de execução identificam as evidências a conferir; o início do run não comprova aprovação. O encerramento exige sucesso dos checks e integração do pacote por merge commit.
 
@@ -50,3 +50,11 @@ O TB-EN-003 permanece responsável pela instalação da chave Brevo e pela valid
 ## Contabilização
 
 O acompanhamento passa o TB-EN-004 para **Em revisão**, com seus cinco pontos ainda não entregues. Mantém **81/112 SP (72,3%)**. Após aprovação/integração e conferência das esteiras, o encerramento proposto elevará o total a **86/112 SP (76,8%)**. Não há crédito parcial nem encerramento automático dos TB-EN-003/005/006.
+
+## Prova de bloqueio e revisão final do fluxo
+
+A [execução E2E inicial 52963130981](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52963130981) reprovou participação Firefox por leitura intermitente do UUID no PNG de Lotofácil com um jogo. O caso passou somente na repetição, foi classificado como flaky e qualification bloqueou a combinação. A evidência foi preservada em docs/promotion-ci.md no E2E; não se alteraram imagens, OCR, tolerâncias ou testes de aplicação. A instabilidade histórica continua no TB-EN-005.
+
+A política final exige exatamente feature → develop → release → main e hotfix → main/develop. Feature direta para release/main é recusada; develop para release é coberto por teste positivo. Os mesmos PRs recebem o ajuste, sem PRs paralelos para a mesma frente.
+
+Na conferência do pacote final, backend aprovou schema, 369 testes, build e imagem; frontend aprovou 189 testes, build e imagem; infraestrutura aprovou os 27 testes/políticas, Compose, Nginx, smoke local e bundle. Os links da tabela apontam para os heads finais. A qualificação E2E deve concluir limpa antes da integração; um resultado isolado não certifica homologação remota.
