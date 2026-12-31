@@ -465,3 +465,7 @@ Os [controles de elegibilidade](entregas/tb-en-004-controles-promocao.md) comple
 O pacote está em revisão nos PRs backend #16, frontend #11, infra #5, E2E #15 e no registro de discovery correspondente. Execução real depende do Secret RELEASE_READ_TOKEN e do produtor remoto de evidência de homologação. Instalação do runner, conexão do gate ao workflow de deploy e operação dos ambientes continuam nos TB-EN-005/006. Nenhum recibo de CI isolado autoriza produção.
 
 A situação corrente do acompanhamento é 81/112 SP; o acréscimo de 5 SP do TB-EN-004 depende de aprovação, checks e integração. Os registros anteriores de bloqueio de cobrança e PRs pendentes descrevem sua consulta histórica; as execuções desta etapa devem ser conferidas nos links do pacote atual.
+
+### Bloqueio do encerramento — 31/12/2026
+
+Backend #16, frontend #11 e infra #5 aprovaram as esteiras finais. O E2E #15 reprovou por leitura intermitente do UUID em PNG, inclusive na execução final 52964380243. A qualificação permanece obrigatória; o [registro do pacote](entregas/tb-en-004-controles-promocao.md) preserva as duas falhas por instabilidade. TB-EN-004 fica Bloqueado pela dependência TB-EN-005, com 81/112 SP mantidos e sem acréscimo dos cinco pontos. Corrigir o OCR e obter execução limpa é pré-requisito do encerramento.

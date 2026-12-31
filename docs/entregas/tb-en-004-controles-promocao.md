@@ -1,6 +1,6 @@
 # TB-EN-004 — Controles de CI e elegibilidade de promoção
 
-Data: 31/12/2026. Situação: **Em revisão para encerramento**, condicionada aos checks e à integração dos PRs deste pacote. Não houve deploy nem homologação de ambiente real.
+Data: 31/12/2026. Situação: **Bloqueado para encerramento pelo CI E2E**, apesar de o pacote de controles estar implementado e em revisão. Não houve deploy nem homologação de ambiente real.
 
 ## Critérios e implementação
 
@@ -49,7 +49,7 @@ O TB-EN-003 permanece responsável pela instalação da chave Brevo e pela valid
 
 ## Contabilização
 
-O acompanhamento passa o TB-EN-004 para **Em revisão**, com seus cinco pontos ainda não entregues. Mantém **81/112 SP (72,3%)**. Após aprovação/integração e conferência das esteiras, o encerramento proposto elevará o total a **86/112 SP (76,8%)**. Não há crédito parcial nem encerramento automático dos TB-EN-003/005/006.
+O acompanhamento registra o TB-EN-004 como **Bloqueado**, com seus cinco pontos ainda não entregues. Mantém **81/112 SP (72,3%)**. Após aprovação/integração e conferência das esteiras, o encerramento proposto elevará o total a **86/112 SP (76,8%)**. Não há crédito parcial nem encerramento automático dos TB-EN-003/005/006.
 
 ## Prova de bloqueio e revisão final do fluxo
 
@@ -58,3 +58,9 @@ A [execução E2E inicial 52963130981](https://github.com/AuronForge/turma-bolao
 A política final exige exatamente feature → develop → release → main e hotfix → main/develop. Feature direta para release/main é recusada; develop para release é coberto por teste positivo. Os mesmos PRs recebem o ajuste, sem PRs paralelos para a mesma frente.
 
 Na conferência do pacote final, backend aprovou schema, 369 testes, build e imagem; frontend aprovou 189 testes, build e imagem; infraestrutura aprovou os 27 testes/políticas, Compose, Nginx, smoke local e bundle. Os links da tabela apontam para os heads finais. A qualificação E2E deve concluir limpa antes da integração; um resultado isolado não certifica homologação remota.
+
+## Resultado final e impedimento
+
+A [execução final E2E 52964380243](https://github.com/AuronForge/turma-bolao-e2e/actions/runs/52964380243), no head 07a620c5eeddfc9c9f6cc2c2263da6bd264c3466 do PR #15, voltou a reprovar participação por OCR. Desta vez, o WebKit móvel não leu um UUID exato no PNG de Quina com dez jogos; o caso passou apenas na repetição e foi classificado como flaky. Os demais repositórios do pacote aprovaram seus checks e imagens.
+
+O gate permanece bloqueado. Não há encerramento do TB-EN-004, crédito dos cinco pontos, bypass ou dispensa da qualificação. A dependência do TB-EN-004 em relação ao TB-EN-005 já consta no backlog. Para fechar, é necessário corrigir a instabilidade de leitura do UUID, obter qualificação limpa e integrar os PRs. O pacote não alterou gerador de PNG, OCR, digests, tolerâncias ou testes de aplicação para obter aprovação eventual.
