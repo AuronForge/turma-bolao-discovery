@@ -87,7 +87,7 @@ Os dois ambientes compartilham CPU, memória, disco e disponibilidade do servido
 
 Em desenvolvimento, no CI e em homologação, as mensagens de ativação e recuperação de senha serão capturadas em uma caixa de testes consultável pela equipe, sem entrega externa. A validação dos links e das falhas usa dados sintéticos.
 
-Em produção, as mensagens serão enviadas aos destinatários reais pela Brevo no plano Free, escolhida em 29/12/2026. O [registro do TB-EN-003](entregas/tb-en-003-brevo.md) documenta SMTP, quota e pendências. Remetente informado: AuronForge <auron.forge@gmail.com>, verificado na Brevo conforme responsável e sujeito à substituição de endereço gratuito pela Brevo. Armazenamento/injeção dos segredos, validação real e acesso à caixa de homologação permanecem na implementação.
+Em produção, as mensagens serão enviadas aos destinatários reais pela Brevo no plano Free, escolhida em 29/12/2026. O [registro do TB-EN-003](entregas/tb-en-003-brevo.md), atualizado em 30/12/2026, documenta a API transacional, o repository Secret BREVO_API_KEY e as validações pendentes. Remetente informado: AuronForge <auron.forge@gmail.com>, verificado na Brevo conforme responsável. O endereço efetivo será conferido na entrega real. Armazenamento/injeção dos segredos, validação real e acesso à caixa de homologação permanecem na implementação.
 
 A política de alertas técnicos de backup permanece na seção correspondente; esta separação trata dos e-mails de ativação e recuperação da aplicação.
 
